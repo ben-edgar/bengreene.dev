@@ -7,6 +7,7 @@ import { Menu } from 'lucide-react';
 import { Github, Linkedin } from '@/components/icons/BrandIcons';
 import { navLinks } from '@/lib/navigation';
 import { MobileMenu } from './MobileMenu';
+import { PlayGame } from './PlayGame';
 
 const SOCIAL_LINK =
   'rounded-lg p-2 text-on-cloth-muted transition-colors duration-200 hover:bg-on-cloth/10 hover:text-on-cloth';
@@ -30,11 +31,11 @@ export function Header() {
         }`}
       >
         <nav className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="font-display text-[1.75rem] leading-none text-on-cloth">
+          <Link href="/" className="whitespace-nowrap font-display text-2xl leading-none text-on-cloth sm:text-[1.75rem]">
             Ben Greene
           </Link>
 
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-4 md:flex lg:gap-7">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
 
@@ -56,11 +57,12 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-1">
+            <PlayGame />
             <a
               href="https://github.com/ben-edgar"
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:block ${SOCIAL_LINK}`}
+              className={`hidden lg:block ${SOCIAL_LINK}`}
               aria-label="GitHub"
             >
               <Github className="h-[18px] w-[18px]" />
@@ -69,7 +71,7 @@ export function Header() {
               href="https://www.linkedin.com/in/ben-greene-dev/"
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:block ${SOCIAL_LINK}`}
+              className={`hidden lg:block ${SOCIAL_LINK}`}
               aria-label="LinkedIn"
             >
               <Linkedin className="h-[18px] w-[18px]" />
