@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // A copy of the game from the space-shooter repo, vendored libraries included.
+    "public/huebreaker/**",
   ]),
 ]);
 
