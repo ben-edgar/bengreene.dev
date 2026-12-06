@@ -11,14 +11,12 @@ source_repo="${1:-$site_root/../space-shooter}"
 ref="${2:-origin/main}"
 target="$site_root/public/huebreaker"
 
-# Fail before deleting anything if the ref is not there.
-git -C "$source_repo" rev-parse --verify --quiet "$ref^{commit}" >/dev/null
+# Build the new copy aside, so a failure leaves the current one untouched.
+staging="$(mktemp -d)"
+trap 'rm -rf "$staging"' EXIT
+git -C "$source_repo" archive "$ref" index.html src vendor | tar -x -C "$staging"
 
-rm -rf "$target/index.html" "$target/src" "$target/vendor"
-mkdir -p "$target"
-git -C "$source_repo" archive "$ref" index.html src vendor | tar -x -C "$target"
-
-python3 - "$target/index.html" <<'PY'
+python3 - "$staging/index.html" <<'PY'
 import sys
 
 path = sys.argv[1]
@@ -39,5 +37,9 @@ if old not in html:
     sys.exit(f"{path}: expected {old}; update scripts/sync-huebreaker.sh")
 open(path, "w", encoding="utf-8").write(html.replace(old, new))
 PY
+
+mkdir -p "$target"
+rm -rf "$target/index.html" "$target/src" "$target/vendor"
+mv "$staging/index.html" "$staging/src" "$staging/vendor" "$target/"
 
 echo "Copied HUEBREAKER at $(git -C "$source_repo" rev-parse --short "$ref")"
