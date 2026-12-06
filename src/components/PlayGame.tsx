@@ -20,6 +20,9 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
     const restoreSiblings = overlayRef.current ? inertSiblings(overlayRef.current) : undefined;
 
     document.body.style.overflow = 'hidden';
+    // Keeps the keyboard in here while the game loads. The container, not the
+    // Close button, so a repeated Enter or Space cannot close what just opened.
+    overlayRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -35,11 +38,12 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="HUEBREAKER"
+      tabIndex={-1}
       // Only reaches here from the bar: inside the game, Escape is a game control.
       onKeyDown={(event) => {
         if (event.key === 'Escape') onClose();
       }}
-      className="fixed inset-x-0 top-0 z-[100] flex h-dvh flex-col bg-black"
+      className="fixed inset-x-0 top-0 z-[100] flex h-dvh flex-col bg-black outline-none"
     >
       <div className="flex shrink-0 items-center justify-between px-3 py-1 text-white">
         <span className="font-display text-xl leading-none">HUEBREAKER</span>

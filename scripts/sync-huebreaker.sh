@@ -38,6 +38,11 @@ if old not in html:
 open(path, "w", encoding="utf-8").write(html.replace(old, new))
 PY
 
+# An export-ignore attribute in the game repo can leave files out of the archive.
+for needed in src/main.js $(sed -n 's/.*<script src="\([^"]*\)".*/\1/p' "$staging/index.html"); do
+  [ -f "$staging/$needed" ] || { echo "Missing from the archive: $needed" >&2; exit 1; }
+done
+
 mkdir -p "$target"
 rm -rf "$target/index.html" "$target/src" "$target/vendor"
 mv "$staging/index.html" "$staging/src" "$staging/vendor" "$target/"
