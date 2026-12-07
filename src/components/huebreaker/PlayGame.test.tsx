@@ -3,42 +3,71 @@ import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { enterFullscreen, exitFullscreen, GAME_PATH, inertSiblings } from '@/lib/game';
+import { enterFullscreen, exitFullscreen, inertSiblings } from '@/lib/game';
+import { HUEBREAKER_VERSIONS, huebreakerGamePath } from '@/lib/huebreaker';
 import { GameOverlay, PlayGame } from './PlayGame';
+import { legacyGameRedirectTarget } from './LegacyGameRedirect';
 
-// On disk, which a deployment base path in GAME_PATH has no part in.
-const GAME_DIR = join(process.cwd(), 'public', 'huebreaker');
+// On disk, which a deployment base path in the game path has no part in.
+const GAMES_DIR = join(process.cwd(), 'public', 'games', 'huebreaker');
 
 describe('PlayGame', () => {
-  it('is a real link to the game, so it works before hydration and in a new tab', () => {
-    const markup = renderToStaticMarkup(<PlayGame />);
+  it('is a real link to that version, so it works before hydration and in a new tab', () => {
+    const markup = renderToStaticMarkup(<PlayGame version="v1">Play v1</PlayGame>);
 
-    expect(markup).toContain(`href="${GAME_PATH}"`);
-    expect(markup).toContain('Play Huebreaker');
+    expect(markup).toContain(`href="${huebreakerGamePath('v1')}"`);
+    expect(markup).toContain('Play v1');
     expect(markup).not.toContain('<iframe');
   });
 
-  it('points at a game file that ships with the site', () => {
-    expect(GAME_PATH.endsWith('/huebreaker/index.html')).toBe(true);
-    expect(existsSync(join(GAME_DIR, 'index.html'))).toBe(true);
-  });
+  it('frames the chosen version with a way back to the site', () => {
+    const markup = renderToStaticMarkup(<GameOverlay version="v2" onClose={() => {}} />);
 
-  it('has a title and preview image for people who are sent the link', () => {
-    const page = readFileSync(join(GAME_DIR, 'index.html'), 'utf8');
-
-    expect(page).toContain('<title>HUEBREAKER</title>');
-    expect(page).toContain('content="https://bengreene.dev/huebreaker/preview.png"');
-    expect(existsSync(join(GAME_DIR, 'preview.png'))).toBe(true);
-  });
-
-  it('frames the game with a way back to the site', () => {
-    const markup = renderToStaticMarkup(<GameOverlay onClose={() => {}} />);
-
-    expect(markup).toContain(`src="${GAME_PATH}"`);
+    expect(markup).toContain(`src="${huebreakerGamePath('v2')}"`);
+    expect(markup).toContain('HUEBREAKER v2');
     expect(markup).toContain('allow="fullscreen"');
     expect(markup).toContain('Close game');
     // A <dialog> would sit under the fullscreen page when the grant lands late.
     expect(markup).not.toContain('<dialog');
+  });
+});
+
+describe.each(HUEBREAKER_VERSIONS.map((version) => version.id))('the %s build', (id) => {
+  const dir = join(GAMES_DIR, id);
+
+  it('ships with the site where the page points', () => {
+    expect(huebreakerGamePath(id).endsWith(`/games/huebreaker/${id}/index.html`)).toBe(true);
+    expect(existsSync(join(dir, 'index.html'))).toBe(true);
+    expect(existsSync(join(dir, 'src', 'main.js'))).toBe(true);
+  });
+
+  it('loads only files that are in its folder', () => {
+    const page = readFileSync(join(dir, 'index.html'), 'utf8');
+    const scripts = [...page.matchAll(/<script[^>]* src="([^"]+)"/g)].map((match) => match[1]);
+
+    expect(scripts).toContain('src/main.js');
+    for (const script of scripts) {
+      expect(script.startsWith('/') || script.includes('//')).toBe(false);
+      expect(existsSync(join(dir, script))).toBe(true);
+    }
+  });
+
+  it('has a title and preview image for people who are sent the link', () => {
+    const page = readFileSync(join(dir, 'index.html'), 'utf8');
+
+    expect(page).toContain(`<title>HUEBREAKER ${id}</title>`);
+    expect(page).toContain('content="https://bengreene.dev/games/huebreaker/preview.png"');
+    expect(existsSync(join(GAMES_DIR, 'preview.png'))).toBe(true);
+  });
+});
+
+describe('the old game address', () => {
+  it.each(['/huebreaker/', '/huebreaker/index.html'])('sends %s on to the game at /huebreaker', (path) => {
+    expect(legacyGameRedirectTarget(path)).toBe('/huebreaker');
+  });
+
+  it.each(['/huebreaker', '/nope', '/games/huebreaker/v1/x'])('leaves %s alone', (path) => {
+    expect(legacyGameRedirectTarget(path)).toBeNull();
   });
 });
 

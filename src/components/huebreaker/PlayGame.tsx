@@ -1,9 +1,10 @@
 'use client';
 
-import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Gamepad2, X } from 'lucide-react';
-import { enterFullscreen, exitFullscreen, GAME_PATH, inertSiblings } from '@/lib/game';
+import { X } from 'lucide-react';
+import { enterFullscreen, exitFullscreen, inertSiblings } from '@/lib/game';
+import { type HuebreakerVersion, huebreakerGamePath } from '@/lib/huebreaker';
 
 /**
  * The game over the whole window, with a bar that leads back to the site.
@@ -11,9 +12,10 @@ import { enterFullscreen, exitFullscreen, GAME_PATH, inertSiblings } from '@/lib
  * Deliberately not a <dialog>: showModal() uses the browser's top layer, where a
  * fullscreen grant that lands afterwards covers the dialog with the page.
  */
-export function GameOverlay({ onClose }: { onClose: () => void }) {
+export function GameOverlay({ version, onClose }: { version: HuebreakerVersion['id']; onClose: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const label = `HUEBREAKER ${version}`;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -37,7 +39,7 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
-      aria-label="HUEBREAKER"
+      aria-label={label}
       tabIndex={-1}
       // Only reaches here from the bar: inside the game, Escape is a game control.
       onKeyDown={(event) => {
@@ -46,7 +48,7 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
       className="fixed inset-x-0 top-0 z-[100] flex h-dvh flex-col bg-black outline-none"
     >
       <div className="flex shrink-0 items-center justify-between px-3 py-1 text-white">
-        <span className="font-display text-xl leading-none">HUEBREAKER</span>
+        <span className="font-display text-xl leading-none">{label}</span>
         <button
           type="button"
           onClick={onClose}
@@ -58,8 +60,8 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
       </div>
       <iframe
         ref={frameRef}
-        src={GAME_PATH}
-        title="HUEBREAKER game"
+        src={huebreakerGamePath(version)}
+        title={`${label} game`}
         // Lets the game's own F key and button fill the screen with just the game.
         allow="fullscreen"
         // The game reads the keyboard from its own window.
@@ -70,8 +72,19 @@ export function GameOverlay({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** Header button that launches HUEBREAKER full screen. */
-export function PlayGame() {
+/**
+ * A link that opens one version of HUEBREAKER full screen over the page. It is a
+ * real link to the game, so it works before hydration and in a new tab.
+ */
+export function PlayGame({
+  version,
+  className,
+  children,
+}: {
+  version: HuebreakerVersion['id'];
+  className?: string;
+  children: ReactNode;
+}) {
   const [isPlaying, setIsPlaying] = useState(false);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const wantsGame = useRef(false);
@@ -117,16 +130,10 @@ export function PlayGame() {
 
   return (
     <>
-      <a
-        ref={linkRef}
-        href={GAME_PATH}
-        onClick={play}
-        className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-on-cloth/40 px-2 py-1.5 text-xs font-medium text-on-cloth transition-colors duration-200 hover:border-on-cloth hover:bg-on-cloth/10 sm:px-3 sm:text-sm"
-      >
-        <Gamepad2 className="hidden h-4 w-4 sm:block" />
-        Play Huebreaker
+      <a ref={linkRef} href={huebreakerGamePath(version)} onClick={play} className={className}>
+        {children}
       </a>
-      {isPlaying && createPortal(<GameOverlay onClose={close} />, document.body)}
+      {isPlaying && createPortal(<GameOverlay version={version} onClose={close} />, document.body)}
     </>
   );
 }
