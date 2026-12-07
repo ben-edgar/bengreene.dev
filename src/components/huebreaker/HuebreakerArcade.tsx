@@ -110,7 +110,7 @@ export function HuebreakerArcade() {
             {selected.touch ? (
               <>
                 <Smartphone className="h-4 w-4 shrink-0" />
-                Keyboard or touch. Fills the screen; Close game or Back returns here.
+                Keyboard or touch.
               </>
             ) : (
               <>

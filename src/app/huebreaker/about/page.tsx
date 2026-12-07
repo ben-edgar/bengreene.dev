@@ -15,7 +15,7 @@ function readContent(version: HuebreakerVersion, kind: 'prompt' | 'agents'): str
 const SETUP: { label: string; body: string }[] = [
   {
     label: 'Model',
-    body: 'Qwen4-35B-A3B, a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF. It ran with high thinking, even though pi’s setting read medium.',
+    body: 'Qwen4-35B-A3B, a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF, with high thinking.',
   },
   {
     label: 'Machine',
@@ -23,7 +23,7 @@ const SETUP: { label: string; body: string }[] = [
   },
   {
     label: 'Harness',
-    body: 'The pi coding agent. The main agent ran the milestones in order and handed each one to subagents on the same model: a worker built it, a reviewer checked it, and a worker fixed what the reviewer found. Neither night needed to compact its context.',
+    body: 'The pi coding agent. The main agent ran the milestones in order and handed each one to subagents on the same model: a worker built it, a reviewer checked it, and a worker fixed what the reviewer found.',
   },
   {
     label: 'Unattended',
@@ -31,11 +31,11 @@ const SETUP: { label: string; body: string }[] = [
   },
   {
     label: 'Where Claude came in',
-    body: 'Claude Code (Opus) set up Splash and pi, scaffolded the repo with Phaser and a sound library checked in so the run needed no internet, and helped me write the prompts and the standing rules. It also built the test tools. Claude wrote none of the game.',
+    body: 'Claude Code (Opus) set up Splash and pi, scaffolded the repo, and helped me write the prompts and the standing rules. It also built the test tools. Claude wrote none of the game.',
   },
   {
     label: 'Between the nights',
-    body: 'v1 shipped a title screen where Space did nothing, because nothing in the run ever pressed a key. So before v2, Claude built a headless Chrome driver that presses keys, taps, drags, resizes the screen and checks the game’s state, and the v2 prompt made the model use it on every milestone.',
+    body: 'v1 shipped a title screen where Space did nothing, because nothing in the run ever pressed a key. So before v2, Claude built a headless Chrome driver that plays the game and checks its state, and the v2 prompt made the model use it on every milestone.',
   },
 ];
 
