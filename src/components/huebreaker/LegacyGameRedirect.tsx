@@ -6,7 +6,7 @@ import { basePath } from '@/lib/basePath';
 /**
  * The game used to live at /huebreaker/, and that link has been shared. Each version
  * now lives under /games/huebreaker/, which leaves the old address to the 404
- * page. This sends it on to the /huebreaker page, which has a Play button.
+ * page. This sends it on to /huebreaker, which plays the newest version.
  */
 export function legacyGameRedirectTarget(pathname: string): string | null {
   const path = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname;

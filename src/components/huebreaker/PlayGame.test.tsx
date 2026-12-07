@@ -62,7 +62,7 @@ describe.each(HUEBREAKER_VERSIONS.map((version) => version.id))('the %s build', 
 });
 
 describe('the old game address', () => {
-  it.each(['/huebreaker/', '/huebreaker/index.html'])('sends %s on to the Huebreaker page', (path) => {
+  it.each(['/huebreaker/', '/huebreaker/index.html'])('sends %s on to the game at /huebreaker', (path) => {
     expect(legacyGameRedirectTarget(path)).toBe('/huebreaker');
   });
 

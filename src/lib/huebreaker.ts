@@ -5,8 +5,8 @@ import { getAssetPath } from '@/lib/basePath';
  *
  * To add a version: copy it in with
  *   scripts/sync-huebreaker.sh v3 origin/overnight-v3 OVERNIGHT-v3.md
- * then add an entry here. The /huebreaker page, its version picker and the
- * notes and prompt for each version all come from this list.
+ * then add an entry at the top. /huebreaker plays the first entry, and the
+ * /huebreaker/about picker, notes and prompts all come from this list.
  */
 export type HuebreakerVersion = {
   /** Folder under public/games/huebreaker and file prefix in src/content/huebreaker. */

@@ -17,7 +17,7 @@ function versionFromUrl(): HuebreakerVersion | undefined {
 }
 
 /**
- * The game's screen at the top of /huebreaker: pick a version, then play it full
+ * The game screen at the top of /huebreaker/about: pick a version, then play it full
  * screen. Defaults to the newest version.
  */
 export function HuebreakerArcade() {
