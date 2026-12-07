@@ -7,7 +7,6 @@ import { Menu } from 'lucide-react';
 import { Github, Linkedin } from '@/components/icons/BrandIcons';
 import { navLinks } from '@/lib/navigation';
 import { MobileMenu } from './MobileMenu';
-import { PlayGame } from './PlayGame';
 
 const SOCIAL_LINK =
   'rounded-lg p-2 text-on-cloth-muted transition-colors duration-200 hover:bg-on-cloth/10 hover:text-on-cloth';
@@ -57,7 +56,6 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-1">
-            <PlayGame />
             <a
               href="https://github.com/ben-edgar"
               target="_blank"

@@ -1,9 +1,11 @@
 import { Button } from '@/components/Button';
 import { Header } from '@/components/Header';
+import { LegacyGameRedirect } from '@/components/huebreaker/LegacyGameRedirect';
 
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col">
+      <LegacyGameRedirect />
       <Header />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-14 sm:px-6 md:py-20 lg:px-8">
