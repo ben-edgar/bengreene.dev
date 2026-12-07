@@ -15,7 +15,7 @@ function readContent(version: HuebreakerVersion, kind: 'prompt' | 'agents'): str
 const SETUP: { label: string; body: string }[] = [
   {
     label: 'Model',
-    body: 'Qwen4-35B-A3B, a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF. Thinking set to medium.',
+    body: 'Qwen4-35B-A3B, a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF. It ran with high thinking, even though pi’s setting read medium.',
   },
   {
     label: 'Machine',
