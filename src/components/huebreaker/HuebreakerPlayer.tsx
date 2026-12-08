@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Info } from 'lucide-react';
-import { inertSiblings } from '@/lib/game';
+import { fitToVisualViewport, inertSiblings } from '@/lib/game';
 import { type HuebreakerVersion, huebreakerGamePath } from '@/lib/huebreaker';
 
 /**
@@ -20,6 +20,7 @@ export function HuebreakerPlayer({ version }: { version: HuebreakerVersion['id']
     const previousOverflow = document.body.style.overflow;
     // The stage covers the site footer; keep it out of reach of Tab and the page from scrolling.
     const restoreSiblings = stageRef.current ? inertSiblings(stageRef.current) : undefined;
+    const unfit = stageRef.current ? fitToVisualViewport(stageRef.current) : undefined;
     document.body.style.overflow = 'hidden';
 
     // The game reads the keyboard from its own window. Covers a game that loaded
@@ -29,6 +30,7 @@ export function HuebreakerPlayer({ version }: { version: HuebreakerVersion['id']
     return () => {
       document.body.style.overflow = previousOverflow;
       restoreSiblings?.();
+      unfit?.();
     };
   }, []);
 
