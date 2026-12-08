@@ -3,7 +3,7 @@
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import { enterFullscreen, exitFullscreen, fitToVisualViewport, inertSiblings } from '@/lib/game';
+import { enterFullscreen, exitFullscreen, inertSiblings } from '@/lib/game';
 import { type HuebreakerVersion, huebreakerGamePath } from '@/lib/huebreaker';
 
 /**
@@ -20,7 +20,6 @@ export function GameOverlay({ version, onClose }: { version: HuebreakerVersion['
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     const restoreSiblings = overlayRef.current ? inertSiblings(overlayRef.current) : undefined;
-    const unfit = overlayRef.current ? fitToVisualViewport(overlayRef.current) : undefined;
 
     document.body.style.overflow = 'hidden';
     // Keeps the keyboard in here while the game loads. The container, not the
@@ -30,7 +29,6 @@ export function GameOverlay({ version, onClose }: { version: HuebreakerVersion['
     return () => {
       document.body.style.overflow = previousOverflow;
       restoreSiblings?.();
-      unfit?.();
       // Covers closing the game and leaving the page with it still open.
       exitFullscreen(document);
     };
