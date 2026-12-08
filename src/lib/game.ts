@@ -32,3 +32,28 @@ export function inertSiblings(keep: Element): () => void {
     });
   };
 }
+
+/**
+ * Keeps a full-window stage the height of what is actually on screen. Firefox for
+ * Android can make 100dvh and full-height fixed boxes taller than the screen, which
+ * pushes the bottom of the game out of view; the visual viewport is what is seen.
+ */
+export function fitToVisualViewport(stage: HTMLElement): () => void {
+  const viewport = window.visualViewport;
+  if (!viewport) return () => {};
+
+  const fit = () => {
+    stage.style.height = `${viewport.height}px`;
+    stage.style.top = `${viewport.offsetTop}px`;
+  };
+  fit();
+  viewport.addEventListener('resize', fit);
+  viewport.addEventListener('scroll', fit);
+
+  return () => {
+    viewport.removeEventListener('resize', fit);
+    viewport.removeEventListener('scroll', fit);
+    stage.style.height = '';
+    stage.style.top = '';
+  };
+}
