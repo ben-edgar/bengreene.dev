@@ -27,6 +27,22 @@ export type HuebreakerVersion = {
 
 export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
+    id: 'v3',
+    builtOn: 'Dec 6–8, 2026',
+    summary:
+      'The third run fixed what playing v2 turned up, then went deep: bosses, a real upgrade build, ship abilities and music.',
+    highlights: [
+      'Uses the whole screen width, and no enemy can fire a shot you can’t dodge.',
+      'A boss every fifth wave, three new enemy types and elites from wave 10.',
+      'Upgrades that level up and evolve in pairs, plus an active ability for each ship.',
+      'A hue chain that multiplies your score, synthesized music, missions and a daily run.',
+      'A first-run tutorial and a colorblind mode that marks each hue with a shape.',
+    ],
+    stats: ['12 milestones', '460 unit tests', '170 browser tests'],
+    promptFile: 'OVERNIGHT-v3.md',
+    touch: true,
+  },
+  {
     id: 'v2',
     builtOn: 'Dec 5–6, 2026',
     summary:

@@ -118,10 +118,10 @@ export default function HuebreakerAboutPage() {
 
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="versions">
           <h2 id="versions" className="font-display text-4xl md:text-5xl">
-            One night, one version
+            One run, one version
           </h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-on-cloth-muted">
-            Each version is a single unattended run. Here is what each night produced, and the exact prompt and rules it started from.
+            Each version is a single unattended run. Here is what each run produced, and the exact prompt and rules it started from.
           </p>
 
           <div className="mt-10 space-y-12">
