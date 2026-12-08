@@ -3,7 +3,7 @@ import { SITE_CANONICAL_URL } from '@/lib/constants';
 
 const TITLE = 'About HUEBREAKER – a game a local AI model built overnight';
 const DESCRIPTION =
-  'Play HUEBREAKER, a neon arcade space shooter that Qwen built unattended on a laptop in two overnight runs. Every version, the prompts behind them and the setup.';
+  'Play HUEBREAKER, a neon arcade space shooter that Qwen built unattended on a laptop in three unattended runs. Every version, the prompts behind them and the setup.';
 
 export const metadata: Metadata = {
   title: TITLE,

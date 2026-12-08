@@ -30,6 +30,7 @@ describe('Huebreaker about page', () => {
   it('shows the prompts themselves, not a summary', () => {
     expect(markup).toContain('You are running UNATTENDED overnight.');
     expect(markup).toContain('Overnight run 2: HUEBREAKER v2');
+    expect(markup).toContain('Overnight run 3: HUEBREAKER v3');
   });
 
   it('describes the local setup', () => {
