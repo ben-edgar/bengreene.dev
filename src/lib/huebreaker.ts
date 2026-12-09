@@ -4,7 +4,7 @@ import { getAssetPath } from '@/lib/basePath';
  * Every playable HUEBREAKER build on the site, newest first.
  *
  * To add a version: copy it in with
- *   scripts/sync-huebreaker.sh v3 origin/overnight-v3 OVERNIGHT-v3.md
+ *   scripts/sync-huebreaker.sh v4 origin/main OVERNIGHT-v4.md
  * then add an entry at the top. /huebreaker plays the first entry, and the
  * /huebreaker/about picker, notes and prompts all come from this list.
  */
@@ -26,6 +26,22 @@ export type HuebreakerVersion = {
 };
 
 export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
+  {
+    id: 'v4',
+    builtOn: 'Dec 8–9, 2026',
+    summary:
+      'The fourth run fixed what v3 turned up, made the game easier to learn and gave every sector and boss its own music.',
+    highlights: [
+      'Fits what is actually on screen, which fixes a Firefox for Android layout bug, plus four bugs found in review.',
+      'The tutorial teaches your ship’s ability, and the readout says when it’s ready.',
+      'Bosses are named on their warning card, and new enemies are introduced the first time you meet them.',
+      'Pauses when you leave, vibrates on phones and shares your run with friends.',
+      'A new soundtrack: a theme for each sector and each boss, with stings and background motifs.',
+    ],
+    stats: ['17 hr 40 min', '12 milestones', '569 unit tests', '204 browser tests'],
+    promptFile: 'OVERNIGHT-v4.md',
+    touch: true,
+  },
   {
     id: 'v3',
     builtOn: 'Dec 6–8, 2026',
