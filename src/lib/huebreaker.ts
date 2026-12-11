@@ -27,6 +27,22 @@ export type HuebreakerVersion = {
 
 export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
+    id: 'v5',
+    builtOn: 'Dec 9–11, 2026',
+    summary:
+      'The fifth run fixed what v4 turned up, then made the game harder and deeper: a real difficulty curve, five new bosses, five new ships and a codex.',
+    highlights: [
+      'Nine bugs found in review, fixed first.',
+      'Difficulty that keeps climbing, upgrades that reward flipping hue and fairer layouts on phones.',
+      'Four new enemy types and five new bosses, each with a phase bar and its own theme.',
+      'Five new ships with their own abilities, plus more feel to every shot and every move.',
+      'A codex of everything you’ve met, a recap after every run and menus that feel finished.',
+    ],
+    stats: ['30 hr 40 min', '15 milestones', '809 unit tests', '314 browser tests'],
+    promptFile: 'OVERNIGHT-v5.md',
+    touch: true,
+  },
+  {
     id: 'v4',
     builtOn: 'Dec 8–9, 2026',
     summary:
@@ -54,7 +70,7 @@ export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
       'A hue chain that multiplies your score, synthesized music, missions and a daily run.',
       'A first-run tutorial and a colorblind mode that marks each hue with a shape.',
     ],
-    stats: ['12 milestones', '460 unit tests', '170 browser tests'],
+    stats: ['32 hr 10 min', '12 milestones', '460 unit tests', '170 browser tests'],
     promptFile: 'OVERNIGHT-v3.md',
     touch: true,
   },

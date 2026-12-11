@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUEBREAKER v5</title>
+  <meta name="description" content="A neon arcade space shooter. Match your hue to break the drones.">
+  <link rel="canonical" href="https://bengreene.dev/huebreaker">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HUEBREAKER v5">
+  <meta property="og:description" content="A neon arcade space shooter. Match your hue to break the drones.">
+  <meta property="og:url" content="https://bengreene.dev/games/huebreaker/v5/">
+  <meta property="og:image" content="https://bengreene.dev/games/huebreaker/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- No flex centering: with Scale.EXPAND the canvas fills the whole shell;
+       the 540x960 base play area is centred inside it by the game code.
+       #game-shell is the canvas parent (v4-M1): src/ui/viewportSizing.js
+       sizes it to the VISIBLE viewport (window.visualViewport), which on
+       some browser states is smaller than the layout viewport — the canvas
+       then always sits inside what is actually on screen. -->
+  <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}
+    #game-shell{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden}</style>
+  <script>
+    // Record uncaught errors on <body data-errors> so scripts/shot.sh can report them.
+    const recordError = (msg) => {
+      const b = document.body; if (!b) return;
+      b.dataset.errors = ((b.dataset.errors || '') + ' | ' + msg).slice(0, 2000);
+    };
+    window.addEventListener('error', (e) => recordError(e.message));
+    window.addEventListener('unhandledrejection', (e) => recordError(String(e.reason)));
+  </script>
+  <script src="vendor/phaser-3.90.0.min.js"></script>
+  <script src="vendor/riffwave.js"></script>
+  <script src="vendor/sfxr.js"></script>
+</head>
+<body>
+  <div id="game-shell"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -32,6 +32,7 @@ describe('Huebreaker about page', () => {
     expect(markup).toContain('Overnight run 2: HUEBREAKER v2');
     expect(markup).toContain('Overnight run 3: HUEBREAKER v3');
     expect(markup).toContain('Overnight run 4: HUEBREAKER v4');
+    expect(markup).toContain('Overnight run 5: HUEBREAKER v5');
   });
 
   it('describes the local setup', () => {
