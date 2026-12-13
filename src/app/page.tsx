@@ -90,8 +90,8 @@ export default function Home() {
                 name="DadTrack"
                 href="/dadtrack"
                 availability="Live on iOS &amp; Android"
-                description="A dad-focused parenting journal with a shared family timeline, partner sharing, voice journaling, AI tips, monthly recaps, and cloud-backed memories that are easy to revisit."
-                screenshot="/images/dadtrack/01-home-feed.webp"
+                description="A dad-focused parenting journal with a shared family timeline, partner sharing, voice journaling, monthly recaps, and a hardcover yearbook of your year, with cloud-backed memories that are easy to revisit."
+                screenshot="/images/dadtrack/04-home-feed.webp"
                 screenshotAlt="DadTrack home timeline, with taped polaroids of two children"
               >
                 {storeCtas.map((cta, index) => (
@@ -108,8 +108,8 @@ export default function Home() {
                 name="MomTrack"
                 href="/momtrack"
                 availability="Live on iOS"
-                description="A mom-focused companion with the same shared family timeline, partner sharing, voice journaling, AI tips, and memory-keeping foundation."
-                screenshot="/images/momtrack/01-home-feed.webp"
+                description="A mom-focused companion with the same shared family timeline, partner sharing, voice journaling, yearbooks, and memory-keeping foundation."
+                screenshot="/images/momtrack/04-home-feed.webp"
                 screenshotAlt="MomTrack home timeline, with taped polaroids of two children"
                 tone="momtrack"
               >

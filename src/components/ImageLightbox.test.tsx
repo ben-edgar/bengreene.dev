@@ -52,8 +52,8 @@ const LONG_DESCRIPTION =
   'Your days, gathered into monthly chapters on a paper scrapbook, with taped polaroids of your kids up top. Link with your partner to share one family timeline, keep any entry private, and pick Compact, Standard, or Large cards.';
 
 const images = [
-  { src: '/images/dadtrack/01-home-feed.webp', alt: 'Home', title: 'A scrapbook family timeline', description: LONG_DESCRIPTION },
-  { src: '/images/dadtrack/02-milestone-tracker.webp', alt: 'Milestones', title: 'Milestone Tracker', description: 'Short.' },
+  { src: '/images/dadtrack/04-home-feed.webp', alt: 'Home', title: 'A scrapbook family timeline', description: LONG_DESCRIPTION },
+  { src: '/images/dadtrack/05-milestone-tracker.webp', alt: 'Milestones', title: 'Milestone Tracker', description: 'Short.' },
 ];
 
 function render(props: Partial<React.ComponentProps<typeof ImageLightbox>> = {}) {
@@ -95,7 +95,7 @@ describe('ImageLightbox', () => {
     const markup = render();
     const photo = photoSection(markup);
 
-    expect(photo).toContain('src="/images/dadtrack/01-home-feed.webp"');
+    expect(photo).toContain('src="/images/dadtrack/04-home-feed.webp"');
     expect(photo).not.toContain(LONG_DESCRIPTION);
     expect(markup).toContain(LONG_DESCRIPTION);
     // The old caption was an absolutely positioned card laid over the photo.

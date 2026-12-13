@@ -11,7 +11,7 @@ import {
   DADTRACK_FEATURES,
   DADTRACK_KEY_POINTS,
   DADTRACK_PAGE_THEME,
-  PRODUCT_COMING_SOON,
+  DADTRACK_UP_NEXT,
   PRODUCT_EXTRAS,
 } from '@/lib/productContent';
 import { getTrackedStoreCtas, useDetectedStorePlatform } from '@/lib/storeLinks';
@@ -23,7 +23,7 @@ const softwareApplicationSchema = {
   applicationCategory: 'LifestyleApplication',
   operatingSystem: 'iOS, Android',
   description:
-    'A dad-focused journaling app for capturing memories, moods, and milestones with AI-powered insights.',
+    'A dad-focused journaling app for capturing memories, moods, and milestones, with AI-powered recaps and a printable yearbook of your year.',
   url: `${SITE_CANONICAL_URL}/dadtrack`,
   image: `${SITE_CANONICAL_URL}/opengraph-image.png`,
   offers: {
@@ -73,11 +73,11 @@ export default function DadTrack() {
     availability: 'Available now on iOS and Android.',
     tagline: 'A journal that remembers the moments, the moods, and who you spent them with.',
     lead:
-      'DadTrack helps dads capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
+      'DadTrack helps dads capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread. At the end of the year, it turns them into a hardcover yearbook you can hold. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
     features: DADTRACK_FEATURES,
     extras: PRODUCT_EXTRAS,
     keyPoints: DADTRACK_KEY_POINTS,
-    comingSoon: PRODUCT_COMING_SOON,
+    upNext: DADTRACK_UP_NEXT,
     feedbackHref: '/feedback',
     feedbackPrefix: 'Have feedback or ideas?',
     feedbackLinkLabel: 'Share your thoughts',

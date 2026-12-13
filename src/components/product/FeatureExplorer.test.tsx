@@ -65,9 +65,9 @@ describe('FeatureExplorer', () => {
     expect(markup).toContain('hidden lg:grid');
     expect(markup).toContain('lg:hidden');
 
-    // 8 list buttons + 1 desktop phone + 8 rail phones + 2 chevrons + 8 dots.
-    expect(markup.match(/aria-label="Open [^"]+ screenshot"/g)).toHaveLength(9);
-    expect(markup.match(/aria-label="Go to [^"]+"/g)).toHaveLength(8);
+    // 1 desktop phone + 10 rail phones open the lightbox; 10 dots go to a slide.
+    expect(markup.match(/aria-label="Open [^"]+ screenshot"/g)).toHaveLength(11);
+    expect(markup.match(/aria-label="Go to [^"]+"/g)).toHaveLength(10);
     expect(markup).toContain('aria-label="Previous screen"');
     expect(markup).toContain('aria-label="Next screen"');
   });
@@ -75,7 +75,7 @@ describe('FeatureExplorer', () => {
   it('renders every screenshot once per layout', () => {
     const markup = render();
 
-    expect(markup.match(/<img/g)).toHaveLength(16);
+    expect(markup.match(/<img/g)).toHaveLength(20);
 
     // Once in the desktop stack, once in the mobile rail. (React also hoists a
     // deduplicated <link rel="preload"> per image, which is why we match on src.)
@@ -105,17 +105,20 @@ describe('FeatureExplorer', () => {
     const newExtras = PRODUCT_EXTRAS.filter((extra) => extra.isNew);
 
     expect(newFeatures).toHaveLength(3);
-    expect(newExtras).toHaveLength(2);
+    expect(newExtras).toHaveLength(1);
 
     // Each new feature is tagged in the desktop list and the mobile rail; each new extra once.
     expect(markup.match(/>New</g)).toHaveLength(newFeatures.length * 2 + newExtras.length);
-    expect(markup.match(/>Milestone Tracker<span[^>]*>New</g)).toHaveLength(2);
+    expect(markup.match(/>Yearbooks<span[^>]*>New</g)).toHaveLength(2);
+    expect(markup.match(/>Dad Stats<span[^>]*>New</g)).toHaveLength(2);
     expect(markup).toMatch(/Home screen widgets<span[^>]*>New</);
-    expect(markup).toMatch(/Made for iPad, too<span[^>]*>New</);
+    expect(markup).not.toMatch(/Made for iPad, too<span[^>]*>New</);
+    expect(markup).not.toMatch(/Milestone Tracker<span[^>]*>New</);
 
     // Features and extras that are not new never carry the tag.
     expect(markup).not.toMatch(/Find a memory<span[^>]*>New</);
+    expect(markup).not.toMatch(/Monthly recaps<span[^>]*>New</);
     expect(markup).not.toMatch(/Voice-to-text<span[^>]*>New</);
-    expect(markup).toContain('Eight screens from version 1.4, as they look on an iPhone today.');
+    expect(markup).toContain('Ten screens from version 1.4.2, as they look on an iPhone today.');
   });
 });
