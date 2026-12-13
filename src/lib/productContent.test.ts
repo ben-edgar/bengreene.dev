@@ -74,7 +74,11 @@ describe('product content', () => {
       const stickers = features.find((feature) => feature.image.endsWith('09-partner-entry.webp'));
       const yearbook = features.find((feature) => feature.image.endsWith('01-yearbook-book.webp'));
       const stats = features.find((feature) => feature.image.endsWith('02-year-stats-photos.webp'));
-      // The yearly recap's automatic trigger is off in release builds.
+      // The yearly recap ships dormant: none exists until January, so no copy sells it.
+      // (The Home screenshot's alt text still names the card it shows.)
+      for (const feature of features) {
+        expect(`${feature.title} ${feature.description}`).not.toMatch(/yearly recap/i);
+      }
       expect(`${recap?.title} ${recap?.description}`).not.toMatch(/yearly/i);
       // Partner notifications are not yet delivered on iOS.
       expect(stickers?.description).not.toMatch(/notif/i);
@@ -83,6 +87,7 @@ describe('product content', () => {
       expect(yearbook?.description).not.toMatch(/order (it )?in the app|we ship/i);
       // Stats are only in the app in December and January.
       expect(stats?.description).toContain('every December and January');
+      expect(stats?.description).toContain('14 days');
     }
   });
 
@@ -181,6 +186,8 @@ describe('product content', () => {
     // The height chart is a keepsake, never medical advice.
     expect(DADTRACK_UP_NEXT[0].items[1].description).not.toMatch(/percentile|healthy|growth curve/i);
     expect(MOMTRACK_UP_NEXT[0].items[2].description).not.toContain('DadTrack');
+    // A shared photo joins that day's entry when there is one, so never promise a new entry.
+    expect(DADTRACK_UP_NEXT[0].items[2].description).toContain('that day’s entry');
   });
 
   it('defines DadTrack key points with the private-by-default copy', () => {

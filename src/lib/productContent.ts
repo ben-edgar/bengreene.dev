@@ -91,7 +91,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: (parent) => `${parent} Stats`,
     description: () =>
-      'Your year in numbers, every December and January: the days you showed up, your longest streak, the words you wrote, your top mood, your photos, your firsts, and your crew. Share any card as an image.',
+      'Your year in numbers, every December and January once you’ve journaled on 14 days that year: the days you showed up, your longest streak, the words you wrote, your top mood, your photos, your firsts, and your crew. Share any card as an image.',
     file: '02-year-stats-photos',
     alt: (app, parent) => `${app} ${parent} Stats card counting 486 photos saved this year, shown as a pile of taped polaroids`,
     iconKey: 'stats',
@@ -296,7 +296,7 @@ function buildUpNext(app: string): ProductUpNextGroup[] {
         },
         {
           title: `Share photos into ${app}`,
-          description: `Pick photos in your camera roll or another app, tap Share, choose ${app}, and a new entry opens with them already added.`,
+          description: `Pick photos in your camera roll or another app, tap Share, and choose ${app}. They land in that day’s entry, or a new one, ready for a few words.`,
           iconKey: 'share',
         },
       ],
