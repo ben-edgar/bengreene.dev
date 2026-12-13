@@ -74,17 +74,20 @@ import {
   SITE_CANONICAL_URL,
 } from '@/lib/constants';
 
+const metadataTitle = 'MomTrack: Parenting Journal App for Moms (iOS)';
 const metadataDescription =
-  'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones, and turning your year into a printable hardcover yearbook. Now available to download on the App Store.';
+  'MomTrack is a free parenting journal for moms. Capture photos, voice notes, moods and milestones, share a family timeline, and make a hardcover yearbook.';
+const shareDescription =
+  'A free parenting journal for moms, on the App Store. Capture everyday moments and turn the year into a hardcover yearbook.';
 
 describe('MomTrack product route', () => {
   it('defines MomTrack metadata and renders layout children', () => {
-    expect(metadata.title).toBe('MomTrack — Mom Journaling App');
+    expect(metadata.title).toBe(metadataTitle);
     expect(metadata.description).toBe(metadataDescription);
     expect(metadata.metadataBase?.toString()).toBe('https://bengreene.dev/');
     expect(metadata.alternates?.canonical).toBe('/momtrack');
-    expect(metadata.openGraph?.title).toBe('MomTrack — Mom Journaling App');
-    expect(metadata.openGraph?.description).toBe(metadataDescription);
+    expect(metadata.openGraph?.title).toBe(metadataTitle);
+    expect(metadata.openGraph?.description).toBe(shareDescription);
     expect((metadata.openGraph as { type?: string } | null | undefined)?.type).toBe('website');
     expect(metadata.openGraph?.url).toBe('/momtrack');
     expect(metadata.openGraph?.images).toEqual(
@@ -95,8 +98,8 @@ describe('MomTrack product route', () => {
       ]),
     );
     expect((metadata.twitter as { card?: string } | null | undefined)?.card).toBe('summary');
-    expect(metadata.twitter?.title).toBe('MomTrack — Mom Journaling App');
-    expect(metadata.twitter?.description).toBe(metadataDescription);
+    expect(metadata.twitter?.title).toBe(metadataTitle);
+    expect(metadata.twitter?.description).toBe(shareDescription);
     expect(metadata.twitter?.images).toEqual(
       expect.arrayContaining([MOMTRACK_SHARE_IMAGE]),
     );
@@ -197,7 +200,10 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('Have feedback?');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).not.toContain('md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]');
-    expect(markup).toContain('SoftwareApplication');
+    expect(markup).toContain('"@type":"MobileApplication"');
+    expect(markup).toContain('"@type":"FAQPage"');
+    expect(markup).toContain('Is MomTrack on Android?');
+    expect(markup).toMatch(/<a [^>]*href="\/dadtrack"[^>]*>DadTrack<\/a>/);
     expect(markup).toContain('MomTrack');
     expect(markup).toContain('iOS');
     expect(markup).toSatisfy((renderedMarkup: string) =>

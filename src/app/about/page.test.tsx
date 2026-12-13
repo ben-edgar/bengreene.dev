@@ -20,4 +20,13 @@ describe('About page', () => {
     expect(markup).toContain('Reach out on LinkedIn');
     expect(markup).toContain('w-full sm:w-auto');
   });
+
+  it('links to each project and marks the page as Ben’s profile', () => {
+    const markup = renderToStaticMarkup(<About />);
+
+    expect(markup).toMatch(/href="\/dadtrack"[^>]*>DadTrack<\/a>/);
+    expect(markup).toMatch(/href="\/momtrack"[^>]*>MomTrack<\/a>/);
+    expect(markup).toMatch(/href="\/huebreaker\/about"[^>]*>Huebreaker<\/a>/);
+    expect(markup).toContain('"@type":"ProfilePage"');
+  });
 });

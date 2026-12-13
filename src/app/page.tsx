@@ -13,6 +13,9 @@ import { getAssetPath } from '@/lib/basePath';
 import { MOMTRACK_STORE_CTA } from '@/lib/productContent';
 import { getTrackedStoreCtas, useDetectedStorePlatform } from '@/lib/storeLinks';
 
+const TEXT_LINK =
+  'font-medium text-ink underline decoration-ink-accent decoration-2 underline-offset-4 hover:text-ink-accent';
+
 interface ProjectProps {
   name: string;
   href: string;
@@ -51,10 +54,7 @@ function Project({
         <h3 className="font-display text-4xl text-ink md:text-5xl">{name}</h3>
         <p className="mt-2 font-medium text-ink-accent">{availability}</p>
         <p className="mt-4 leading-relaxed text-ink-muted">{description}</p>
-        <Link
-          href={href}
-          className="mt-4 inline-block font-medium text-ink underline decoration-ink-accent decoration-2 underline-offset-4 hover:text-ink-accent"
-        >
+        <Link href={href} className={`mt-4 inline-block ${TEXT_LINK}`}>
           Learn more about {name}
         </Link>
       </div>
@@ -116,6 +116,25 @@ export default function Home() {
                 <StoreButton cta={MOMTRACK_STORE_CTA} surface="paper" tone="momtrack" />
               </Project>
             </div>
+
+            {/* The side project, as a strip along the bottom of the open book. */}
+            <article className="flex flex-col gap-4 border-t border-ink/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-10 xl:px-12">
+              <div className="max-w-2xl">
+                <h3 className="font-display text-3xl text-ink md:text-4xl">Huebreaker</h3>
+                <p className="mt-2 leading-relaxed text-ink-muted">
+                  A neon arcade space shooter you play in your browser. A local AI model on my
+                  laptop wrote every line of it, one unattended overnight run per version.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
+                <Link href="/huebreaker" className={TEXT_LINK}>
+                  Play Huebreaker
+                </Link>
+                <Link href="/huebreaker/about" className={TEXT_LINK}>
+                  How it was built
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
 

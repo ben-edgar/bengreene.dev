@@ -1,35 +1,14 @@
 import type { Metadata } from 'next';
-import { SITE_CANONICAL_URL } from '@/lib/constants';
 
-export const metadata: Metadata = {
-  title: 'About Ben Greene',
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'About Ben Greene – Engineering Leader, Builder, Dad',
   description:
-    'Learn about Ben Greene, an engineering leader focused on mentorship, product thinking, strong engineering judgment, and AI-driven software development.',
-  metadataBase: new URL(SITE_CANONICAL_URL),
-  alternates: {
-    canonical: '/about',
-  },
-  openGraph: {
-    title: 'About Ben Greene',
-    description: 'Engineering leader blending mentorship, product thinking, and AI-driven software development.',
-    type: 'website',
-    url: '/about',
-    images: [
-      {
-        url: '/opengraph-image.png',
-        width: 1024,
-        height: 1024,
-        alt: 'DadTrack app icon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary',
-    title: 'About Ben Greene',
-    description: 'Engineering leader blending mentorship, product thinking, and AI-driven software development.',
-    images: ['/twitter-image.png'],
-  },
-};
+    'Ben Greene is a senior engineering manager who mentors engineers and builds with AI. Outside work he makes DadTrack and MomTrack, journaling apps for parents.',
+  shareDescription: 'Engineering leader blending mentorship, product thinking, and AI-driven software development.',
+  path: '/about',
+});
 
 export default function AboutLayout({
   children,

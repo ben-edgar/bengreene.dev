@@ -177,6 +177,16 @@ describe('DadTrack page', () => {
     expect(markup).toContain('id="download"');
     expect(markup).toContain('Get DadTrack today');
     expect(markup).toContain('Free on iOS and Android.');
-    expect(markup).toContain('SoftwareApplication');
+    expect(markup).toContain('"@type":"MobileApplication"');
+    expect(markup).toContain('"@type":"FAQPage"');
+  });
+
+  it('answers common questions and links to MomTrack', () => {
+    const markup = renderToStaticMarkup(<DadTrack />);
+
+    expect(markup).toContain('Common questions');
+    expect(markup).toContain('Is DadTrack free?');
+    expect(markup).toContain('Is there a version for moms?');
+    expect(markup).toMatch(/<a [^>]*href="\/momtrack"[^>]*>MomTrack<\/a>/);
   });
 });

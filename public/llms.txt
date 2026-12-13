@@ -1,0 +1,29 @@
+# Ben Greene
+
+> Personal site of Ben Greene, an engineering leader and dad. He builds DadTrack and MomTrack, free parenting journal apps, and runs Huebreaker, a browser space shooter that a local AI model wrote in unattended overnight runs.
+
+## DadTrack and MomTrack
+
+DadTrack (for dads, on iOS and Android) and MomTrack (for moms, on iOS) are parenting journals. Both are free, with no ads and no tracking, and keep entries private by default. You capture everyday moments with photos, voice-to-text and moods. The app turns them into scrapbook monthly recaps, keeps a shelf of milestones, shares one family timeline with your partner, and at the end of the year turns the year into a hardcover yearbook you can order from Lulu. AI features are off until you turn them on.
+
+- [DadTrack](https://bengreene.dev/dadtrack): features, screenshots, questions and download links
+- [MomTrack](https://bengreene.dev/momtrack): the mom version, with the same features
+- [DadTrack on the App Store](https://apps.apple.com/us/app/dadtrack-parenting-journal/id6757777807)
+- [DadTrack on Google Play](https://play.google.com/store/apps/details?id=dev.bengreene.dadtrack)
+- [MomTrack on the App Store](https://apps.apple.com/us/app/momtrack-parenting-journal/id6758920295)
+- [Feedback](https://bengreene.dev/feedback): send feedback on either app
+
+## Huebreaker
+
+A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Ben set the goals and wrote the prompts with Claude's help; Qwen, a local model running on his laptop, wrote every line of the game, one unattended run per version.
+
+- [Play Huebreaker](https://bengreene.dev/huebreaker): the latest version
+- [How Huebreaker was built](https://bengreene.dev/huebreaker/about): every version, the exact prompts and the local setup
+
+## Ben Greene
+
+Senior engineering manager who leads teams, mentors engineers and helps teams use AI tools well. University of Virginia computer science graduate.
+
+- [About Ben Greene](https://bengreene.dev/about)
+- [LinkedIn](https://www.linkedin.com/in/ben-greene-dev/)
+- [GitHub](https://github.com/ben-edgar)

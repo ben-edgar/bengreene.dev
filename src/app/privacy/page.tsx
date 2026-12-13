@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Header } from '@/components/Header';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy — bengreene.dev',
   description:
     'What bengreene.dev collects, why, and how to opt out. Covers this website only; the DadTrack and MomTrack apps have their own privacy policy.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 const LAST_UPDATED = 'July 28, 2026';
 
