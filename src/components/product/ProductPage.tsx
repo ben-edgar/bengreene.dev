@@ -1,18 +1,19 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { Compass, PanelBottom, Quote, Ruler, Share, type LucideIcon } from 'lucide-react';
 
 import { Header } from '@/components/Header';
 import { ImageLightbox } from '@/components/ImageLightbox';
 import { getAssetPath } from '@/lib/basePath';
 import type {
-  ProductComingSoon,
   ProductExtra,
   ProductFeature,
   ProductKeyPoint,
   ProductPageTheme,
+  ProductUpNextGroup,
+  ProductUpNextIconKey,
 } from '@/lib/productContent';
 import { FeatureExplorer } from './FeatureExplorer';
 import { PhoneFrame } from './PhoneFrame';
@@ -27,7 +28,7 @@ export type ProductPageConfig = {
   features: ProductFeature[];
   extras: ProductExtra[];
   keyPoints: ProductKeyPoint[];
-  comingSoon: ProductComingSoon;
+  upNext: ProductUpNextGroup[];
   feedbackHref: string;
   feedbackPrefix?: string;
   feedbackLinkLabel: string;
@@ -48,7 +49,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     features,
     extras,
     keyPoints,
-    comingSoon,
+    upNext,
     feedbackHref,
     feedbackPrefix,
     feedbackLinkLabel,
@@ -148,20 +149,38 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           </div>
         </section>
 
-        {/* Coming soon */}
+        {/* Up next */}
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
-          <div className="grid items-center gap-12 md:grid-cols-[minmax(0,260px)_1fr] md:gap-16">
-            <YearbookCover name={name} theme={theme} />
+          <div className="grid items-start gap-12 md:grid-cols-[minmax(0,220px)_1fr] md:gap-16">
+            <DoorFrame />
             <div>
-              <h2 className="font-display text-4xl md:text-5xl">Coming soon</h2>
-              <p className="mt-2 text-on-cloth-muted">What I’m building next.</p>
-              <h3 className="mt-8 font-display text-3xl">{comingSoon.title}</h3>
-              <p className="mt-2 text-lg text-on-cloth">{comingSoon.summary}</p>
-              <ul className="mt-5 max-w-[65ch] list-disc space-y-3 pl-5 leading-relaxed text-on-cloth-muted marker:text-accent">
-                {comingSoon.items.map((item) => (
-                  <li key={item}>{item}</li>
+              <h2 className="font-display text-4xl md:text-5xl">Up next</h2>
+              <p className="mt-2 text-on-cloth-muted">What I’m building for {name} right now.</p>
+              <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-12">
+                {upNext.map((group) => (
+                  <div key={group.heading}>
+                    <h3 className="font-display text-3xl">{group.heading}</h3>
+                    <p className="mt-1 text-sm text-on-cloth-faint">{group.note}</p>
+                    <ul className="mt-5 space-y-5">
+                      {group.items.map((item) => {
+                        const Icon = UP_NEXT_ICONS[item.iconKey];
+
+                        return (
+                          <li key={item.title} className="flex items-start gap-3">
+                            <Icon className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                            <div>
+                              <p className="font-semibold text-on-cloth">{item.title}</p>
+                              <p className="mt-1 max-w-[60ch] leading-relaxed text-on-cloth-muted">
+                                {item.description}
+                              </p>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -202,46 +221,52 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
   );
 }
 
+const UP_NEXT_ICONS: Record<ProductUpNextIconKey, LucideIcon> = {
+  quote: Quote,
+  ruler: Ruler,
+  share: Share,
+  composer: PanelBottom,
+  tour: Compass,
+};
+
+const PENCIL_MARKS = [
+  { top: '24%', label: 'Mia, 3' },
+  { top: '37%', label: 'Mia, 2' },
+  { top: '58%', label: 'Leo, 1' },
+  { top: '70%', label: 'Leo, 6 mo' },
+];
+
 /**
- * A small hardcover drawn in CSS: cloth cover, a taped photo, the title
- * stamped below it, and page edges peeking out on the fore-edge.
+ * A door frame drawn in CSS, with pencil marks climbing the trim: a nod to
+ * the height chart in the next update.
  */
-function YearbookCover({ name, theme }: { name: string; theme: ProductPageTheme }) {
+function DoorFrame() {
   return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-[220px] md:max-w-none">
-      <div className="relative rotate-[-3deg]">
-        {/* Page block peeking out on the fore-edge and bottom */}
-        <div className="absolute inset-0 translate-x-[6px] translate-y-[5px] rounded-r-md bg-[repeating-linear-gradient(90deg,#efe8da_0px,#efe8da_2px,#d9d0bd_2px,#d9d0bd_3px)]" />
-        <div
-          className={`relative aspect-[8.5/11] overflow-hidden rounded-r-md rounded-l-sm shadow-[0_30px_50px_-20px_rgba(0,0,0,0.8)] ${theme.bookCloth}`}
-        >
-          {/* Cloth grain and the hinge along the spine */}
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.025)_0px,rgba(255,255,255,0.025)_1px,transparent_1px,transparent_3px)]" />
-          <div className="absolute inset-y-0 left-0 w-[9%] bg-gradient-to-r from-black/45 via-black/15 to-white/5" />
-          <div className="absolute inset-y-0 left-[9%] w-px bg-black/30" />
+    <div aria-hidden="true" className="mx-auto w-full max-w-[200px] md:max-w-none">
+      <div className="relative aspect-[3/5] rotate-[-2deg] overflow-hidden rounded-sm bg-paper shadow-[0_30px_50px_-20px_rgba(0,0,0,0.8)]">
+        {/* Painted wall */}
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.018)_0px,rgba(0,0,0,0.018)_1px,transparent_1px,transparent_4px)]" />
 
-          <div className="absolute inset-x-[16%] top-[13%]">
-            <div className="relative rotate-[2deg] bg-[#fbf8f1] p-[6%] pb-[16%] shadow-[0_8px_16px_-8px_rgba(0,0,0,0.7)]">
-              <div className="relative aspect-[37/39] overflow-hidden">
-                <Image
-                  src={getAssetPath('/images/shared/yearbook-cover-photo.webp')}
-                  alt=""
-                  fill
-                  sizes="200px"
-                  className="object-cover"
-                />
-              </div>
-              <span className="absolute -top-[7%] left-1/2 h-[12%] w-[38%] -translate-x-1/2 rotate-[-4deg] bg-white/55 shadow-sm backdrop-blur-[1px]" />
-            </div>
-          </div>
-
-          <div className="absolute inset-x-[12%] bottom-[9%] text-center">
-            <p className="font-display text-[clamp(1.6rem,3.4vw,2.25rem)] leading-none text-[#f3ead8]/90">
-              Our year
-            </p>
-            <p className="mt-2 text-[10px] font-medium tracking-[0.2em] text-[#f3ead8]/55">{name}</p>
-          </div>
+        {/* Door trim, with grain and a shadow where it meets the wall */}
+        <div className="absolute inset-y-0 left-[10%] w-[24%] bg-[linear-gradient(90deg,#b8956a_0%,#dcc197_30%,#e6cfa6_55%,#cfb184_85%,#a98559_100%)] shadow-[4px_0_8px_-4px_rgba(0,0,0,0.35)]">
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(120,80,40,0.08)_0px,rgba(120,80,40,0.08)_1px,transparent_1px,transparent_5px)]" />
         </div>
+
+        {/* Baseboard */}
+        <div className="absolute inset-x-0 bottom-0 h-[6%] bg-[linear-gradient(180deg,#e6cfa6,#c4a577)] shadow-[0_-2px_6px_-3px_rgba(0,0,0,0.35)]" />
+
+        {PENCIL_MARKS.map((mark, index) => (
+          <div key={mark.label} className="absolute left-[8%] right-[6%] flex items-center" style={{ top: mark.top }}>
+            <span className={`h-[2px] rounded-full bg-[#3d3a36]/75 ${index % 2 === 0 ? 'w-[34%]' : 'w-[31%]'}`} />
+            <span
+              className={`ml-[6%] whitespace-nowrap font-hand text-[clamp(1.1rem,2.2vw,1.5rem)] leading-none text-ink ${
+                index % 2 === 0 ? 'rotate-[-3deg]' : 'rotate-[2deg]'
+              }`}
+            >
+              {mark.label}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

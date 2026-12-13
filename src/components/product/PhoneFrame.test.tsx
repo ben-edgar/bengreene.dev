@@ -18,9 +18,9 @@ describe('PhoneFrame', () => {
   });
 
   it('renders the screenshot with its alt text', () => {
-    const markup = renderToStaticMarkup(<PhoneFrame src="/images/dadtrack/01-home-feed.webp" alt="DadTrack home" />);
+    const markup = renderToStaticMarkup(<PhoneFrame src="/images/dadtrack/04-home-feed.webp" alt="DadTrack home" />);
 
-    expect(markup).toContain('src="/images/dadtrack/01-home-feed.webp"');
+    expect(markup).toContain('src="/images/dadtrack/04-home-feed.webp"');
     expect(markup).toContain('alt="DadTrack home"');
     expect(markup.match(/<img/g)).toHaveLength(1);
   });

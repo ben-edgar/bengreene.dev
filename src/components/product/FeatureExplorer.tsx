@@ -6,13 +6,14 @@ import {
   Baby,
   BellRing,
   BookHeart,
+  BookOpen,
+  ChartColumn,
   CalendarHeart,
   ChevronLeft,
   ChevronRight,
   Cloud,
   FileArchive,
   Flame,
-  ImageDown,
   Images,
   LayoutGrid,
   Mic,
@@ -25,6 +26,7 @@ import {
   Sticker,
   Tablet,
   Users,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -38,6 +40,9 @@ import type {
 import { PHONE_OUTLINE_RADIUS, PhoneFrame } from './PhoneFrame';
 
 const FEATURE_ICONS: Record<ProductFeatureIconKey, LucideIcon> = {
+  yearbook: BookOpen,
+  stats: ChartColumn,
+  together: UsersRound,
   timeline: BookHeart,
   milestone: Star,
   entry: NotebookPen,
@@ -59,7 +64,7 @@ const EXTRA_ICONS: Record<ProductExtraIconKey, LucideIcon> = {
   bell: BellRing,
   tablet: Tablet,
   cloud: Cloud,
-  imageDown: ImageDown,
+  search: Search,
   fileArchive: FileArchive,
 };
 
@@ -217,7 +222,7 @@ export function FeatureExplorer({ features, extras, onOpenLightbox }: FeatureExp
           <header className="max-w-2xl">
             <h2 className="font-display text-4xl text-ink md:text-5xl">What’s included</h2>
             <p className="mt-3 leading-relaxed text-ink-muted">
-              Eight screens from version 1.4, as they look on an iPhone today.
+              Ten screens from version 1.4.2, as they look on an iPhone today.
             </p>
           </header>
 

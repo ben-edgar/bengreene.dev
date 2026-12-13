@@ -4,7 +4,7 @@ import { SITE_CANONICAL_URL } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'DadTrack – Dad Life Companion App',
   description:
-    'DadTrack helps dads capture daily moments with their kids: photos, voice journaling, moods, milestones, and scrapbook-style monthly recaps. Available on iOS and Android.',
+    'DadTrack helps dads capture daily moments with their kids: photos, voice journaling, moods, milestones, and scrapbook-style monthly recaps, then turns the year into a printable hardcover yearbook. Available on iOS and Android.',
   metadataBase: new URL(SITE_CANONICAL_URL),
   alternates: {
     canonical: '/dadtrack',

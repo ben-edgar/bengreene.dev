@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'MomTrack — Mom Journaling App',
   description:
-    'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones. Now available to download on the App Store.',
+    'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones, and turning your year into a printable hardcover yearbook. Now available to download on the App Store.',
   metadataBase: new URL(SITE_CANONICAL_URL),
   alternates: {
     canonical: '/momtrack',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MomTrack — Mom Journaling App',
     description:
-      'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones. Now available to download on the App Store.',
+      'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones, and turning your year into a printable hardcover yearbook. Now available to download on the App Store.',
     type: 'website',
     url: '/momtrack',
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'MomTrack — Mom Journaling App',
     description:
-      'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones. Now available to download on the App Store.',
+      'MomTrack is the mom-focused journaling app for capturing memories, moods, and milestones, and turning your year into a printable hardcover yearbook. Now available to download on the App Store.',
     images: [MOMTRACK_SHARE_IMAGE],
   },
 };
