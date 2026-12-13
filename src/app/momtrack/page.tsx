@@ -3,37 +3,15 @@
 import { ProductPage, type ProductPageConfig } from '@/components/product/ProductPage';
 import { StoreButton } from '@/components/StoreButton';
 import {
-  MOMTRACK_APP_STORE_URL,
-  MOMTRACK_SHARE_IMAGE,
-  SITE_CANONICAL_URL,
-} from '@/lib/constants';
-import {
   MOMTRACK_FEATURES,
   MOMTRACK_KEY_POINTS,
   MOMTRACK_PAGE_THEME,
   MOMTRACK_STORE_CTA,
+  MOMTRACK_FAQ,
   MOMTRACK_UP_NEXT,
   PRODUCT_EXTRAS,
 } from '@/lib/productContent';
-
-const softwareApplicationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'MomTrack',
-  applicationCategory: 'LifestyleApplication',
-  operatingSystem: 'iOS',
-  description:
-    'A mom-focused journaling app for capturing memories, moods, and milestones, and turning your year into a printable yearbook. Now available to download on the App Store.',
-  url: `${SITE_CANONICAL_URL}/momtrack`,
-  image: `${SITE_CANONICAL_URL}${MOMTRACK_SHARE_IMAGE}`,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  sameAs: [MOMTRACK_APP_STORE_URL],
-  downloadUrl: MOMTRACK_APP_STORE_URL,
-};
+import { momTrackSchema, faqSchema } from '@/lib/seo';
 
 export default function MomTrack() {
   const renderStoreCtas = (keyPrefix = '') => (
@@ -52,12 +30,14 @@ export default function MomTrack() {
     extras: PRODUCT_EXTRAS,
     keyPoints: MOMTRACK_KEY_POINTS,
     upNext: MOMTRACK_UP_NEXT,
+    faq: MOMTRACK_FAQ,
+    sisterApp: { prompt: 'For dads, and on Android, there’s', name: 'DadTrack', href: '/dadtrack' },
     feedbackHref: '/feedback?app=momtrack',
     feedbackLinkLabel: 'Have feedback?',
     downloadHeading: 'Get MomTrack today',
     downloadLine: 'Free on the App Store.',
     renderStoreCtas,
-    schema: softwareApplicationSchema,
+    schema: [momTrackSchema(MOMTRACK_FEATURES), faqSchema('/momtrack', MOMTRACK_FAQ)],
   };
 
   return <ProductPage config={config} />;

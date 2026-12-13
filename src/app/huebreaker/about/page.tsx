@@ -3,9 +3,11 @@ import { join } from 'node:path';
 import { ChevronDown, Play } from 'lucide-react';
 
 import { Header } from '@/components/Header';
+import { JsonLd } from '@/components/JsonLd';
 import { HuebreakerArcade } from '@/components/huebreaker/HuebreakerArcade';
 import { PlayGame } from '@/components/huebreaker/PlayGame';
-import { HUEBREAKER_VERSIONS, type HuebreakerVersion } from '@/lib/huebreaker';
+import { HUEBREAKER_VERSIONS, LATEST_HUEBREAKER, type HuebreakerVersion } from '@/lib/huebreaker';
+import { huebreakerSchema } from '@/lib/seo';
 
 /** Copied from the game repo by scripts/sync-huebreaker.sh; read at build time. */
 function readContent(version: HuebreakerVersion, kind: 'prompt' | 'agents'): string {
@@ -100,6 +102,8 @@ export default function HuebreakerAboutPage() {
       <Header />
 
       <main className="flex-1">
+        <JsonLd data={huebreakerSchema(LATEST_HUEBREAKER.id)} />
+
         <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-14 lg:px-8">
           <div>
             <h1 className="font-display text-[clamp(3.5rem,8.5vw,6.5rem)] leading-[0.98] tracking-[-0.02em]">

@@ -75,6 +75,14 @@ describe('Home page', () => {
     expect(markup).not.toContain('Join the Beta');
   });
 
+  it('links to Huebreaker from the projects sheet', () => {
+    const markup = renderToStaticMarkup(<Home />);
+
+    expect(markup).toContain('>Huebreaker</h3>');
+    expect(markup).toMatch(/href="\/huebreaker"[^>]*>Play Huebreaker/);
+    expect(markup).toMatch(/href="\/huebreaker\/about"[^>]*>How it was built/);
+  });
+
   it('gives the MomTrack project its own tone on the spruce page', () => {
     const markup = renderToStaticMarkup(<Home />);
 

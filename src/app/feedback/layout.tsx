@@ -1,35 +1,14 @@
 import type { Metadata } from 'next';
-import { SITE_CANONICAL_URL } from '@/lib/constants';
 
-export const metadata: Metadata = {
-  title: 'Submit DadTrack Feedback',
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = pageMetadata({
+  title: 'Send Feedback on DadTrack and MomTrack',
   description:
-    'Share your thoughts, ideas, and feedback about DadTrack. Help us build the best dad life companion app.',
-  metadataBase: new URL(SITE_CANONICAL_URL),
-  alternates: {
-    canonical: '/feedback',
-  },
-  openGraph: {
-    title: 'Submit DadTrack Feedback',
-    description: 'Share your thoughts and help us improve DadTrack.',
-    type: 'website',
-    url: '/feedback',
-    images: [
-      {
-        url: '/opengraph-image.png',
-        width: 1024,
-        height: 1024,
-        alt: 'DadTrack app icon',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary',
-    title: 'Submit DadTrack Feedback',
-    description: 'Share your thoughts and help us improve DadTrack.',
-    images: ['/twitter-image.png'],
-  },
-};
+    'Share a feature idea, a bug report, or a note about DadTrack or MomTrack. Your thoughts shape what gets built next in both apps.',
+  shareDescription: 'Share your thoughts and help shape DadTrack and MomTrack.',
+  path: '/feedback',
+});
 
 export default function FeedbackLayout({
   children,

@@ -3,37 +3,15 @@
 import { ProductPage, type ProductPageConfig } from '@/components/product/ProductPage';
 import { StoreButton } from '@/components/StoreButton';
 import {
-  DADTRACK_APP_STORE_URL,
-  DADTRACK_GOOGLE_PLAY_URL,
-  SITE_CANONICAL_URL,
-} from '@/lib/constants';
-import {
+  DADTRACK_FAQ,
   DADTRACK_FEATURES,
   DADTRACK_KEY_POINTS,
   DADTRACK_PAGE_THEME,
   DADTRACK_UP_NEXT,
   PRODUCT_EXTRAS,
 } from '@/lib/productContent';
+import { dadTrackSchema, faqSchema } from '@/lib/seo';
 import { getTrackedStoreCtas, useDetectedStorePlatform } from '@/lib/storeLinks';
-
-const softwareApplicationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'DadTrack',
-  applicationCategory: 'LifestyleApplication',
-  operatingSystem: 'iOS, Android',
-  description:
-    'A dad-focused journaling app for capturing memories, moods, and milestones, with AI-powered recaps and a printable yearbook of your year.',
-  url: `${SITE_CANONICAL_URL}/dadtrack`,
-  image: `${SITE_CANONICAL_URL}/opengraph-image.png`,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  sameAs: [DADTRACK_APP_STORE_URL, DADTRACK_GOOGLE_PLAY_URL],
-  downloadUrl: [DADTRACK_APP_STORE_URL, DADTRACK_GOOGLE_PLAY_URL],
-};
 
 export default function DadTrack() {
   const platform = useDetectedStorePlatform();
@@ -78,13 +56,15 @@ export default function DadTrack() {
     extras: PRODUCT_EXTRAS,
     keyPoints: DADTRACK_KEY_POINTS,
     upNext: DADTRACK_UP_NEXT,
+    faq: DADTRACK_FAQ,
+    sisterApp: { prompt: 'For moms, there’s', name: 'MomTrack', href: '/momtrack' },
     feedbackHref: '/feedback',
     feedbackPrefix: 'Have feedback or ideas?',
     feedbackLinkLabel: 'Share your thoughts',
     downloadHeading: 'Get DadTrack today',
     downloadLine: 'Free on iOS and Android.',
     renderStoreCtas,
-    schema: softwareApplicationSchema,
+    schema: [dadTrackSchema(DADTRACK_FEATURES), faqSchema('/dadtrack', DADTRACK_FAQ)],
   };
 
   return <ProductPage config={config} />;

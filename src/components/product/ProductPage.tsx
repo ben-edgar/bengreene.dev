@@ -6,9 +6,11 @@ import { Compass, PanelBottom, Quote, Ruler, Share, type LucideIcon } from 'luci
 
 import { Header } from '@/components/Header';
 import { ImageLightbox } from '@/components/ImageLightbox';
+import { JsonLd } from '@/components/JsonLd';
 import { getAssetPath } from '@/lib/basePath';
 import type {
   ProductExtra,
+  ProductFaqItem,
   ProductFeature,
   ProductKeyPoint,
   ProductPageTheme,
@@ -29,13 +31,17 @@ export type ProductPageConfig = {
   extras: ProductExtra[];
   keyPoints: ProductKeyPoint[];
   upNext: ProductUpNextGroup[];
+  faq: ProductFaqItem[];
+  /** The other app, linked from the download section. */
+  sisterApp: { prompt: string; name: string; href: string };
   feedbackHref: string;
   feedbackPrefix?: string;
   feedbackLinkLabel: string;
   downloadHeading: string;
   downloadLine: string;
   renderStoreCtas: (keyPrefix: string) => ReactNode;
-  schema: Record<string, unknown>;
+  /** JSON-LD objects for the page, each rendered as its own script. */
+  schema: Record<string, unknown>[];
 };
 
 export function ProductPage({ config }: { config: ProductPageConfig }) {
@@ -50,6 +56,8 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     extras,
     keyPoints,
     upNext,
+    faq,
+    sisterApp,
     feedbackHref,
     feedbackPrefix,
     feedbackLinkLabel,
@@ -82,10 +90,9 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
       <Header />
 
       <main className="flex-1">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        {schema.map((data, index) => (
+          <JsonLd key={index} data={data} />
+        ))}
 
         {/* Hero */}
         <section className="overflow-hidden pb-16 pt-8 md:pb-24 md:pt-14">
@@ -185,6 +192,21 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           </div>
         </section>
 
+        {/* Questions people search for, answered in plain words */}
+        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8" aria-labelledby="faq">
+          <h2 id="faq" className="font-display text-4xl md:text-5xl">
+            Common questions
+          </h2>
+          <dl className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            {faq.map((item) => (
+              <div key={item.question} className="border-t border-on-cloth/20 pt-5">
+                <dt className="font-display text-[1.75rem] leading-tight">{item.question}</dt>
+                <dd className="mt-3 max-w-[60ch] leading-relaxed text-on-cloth-muted">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {/* Download CTA */}
         <section id="download" className="bg-cloth-raised py-16 md:py-20">
           <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
@@ -196,6 +218,13 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
                 <Link href={feedbackHref} className="text-accent underline underline-offset-4 hover:text-on-cloth">
                   {feedbackLinkLabel}
                 </Link>
+              </p>
+              <p className="mt-2 text-on-cloth-muted">
+                {sisterApp.prompt}{' '}
+                <Link href={sisterApp.href} className="text-accent underline underline-offset-4 hover:text-on-cloth">
+                  {sisterApp.name}
+                </Link>
+                .
               </p>
             </div>
             <div className="flex flex-wrap gap-3">{renderStoreCtas('download-')}</div>

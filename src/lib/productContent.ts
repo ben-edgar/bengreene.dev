@@ -342,3 +342,50 @@ export const MOMTRACK_STORE_CTA = {
   badgeLead: 'Download on the',
   badgeName: 'App Store',
 } as const;
+
+export type ProductFaqItem = {
+  question: string;
+  answer: string;
+};
+
+/**
+ * Plain questions people search for and ask AI assistants, answered on the page and in
+ * FAQPage structured data. Every answer restates what the feature copy above already says.
+ */
+function buildFaq(app: string, sister: { question: string; answer: string }): ProductFaqItem[] {
+  return [
+    {
+      question: `Is ${app} free?`,
+      answer: `Yes. ${app} is free to download, with no ads. Making a yearbook is free too. You only pay Lulu if you order a printed copy.`,
+    },
+    {
+      question: 'Can my partner and I share one journal?',
+      answer:
+        'Yes. Link with your partner to share one family timeline, react to each other’s entries with stickers and margin notes, and keep any entry private. You can make a yearbook together, too.',
+    },
+    {
+      question: `Is my ${app} journal private?`,
+      answer: `Yes, by default. ${app} is local-first, with no ads and no tracking. AI stays off until you turn it on, and cloud backup and partner sharing are there only when you want them.`,
+    },
+    {
+      question: 'How do I print a yearbook?',
+      answer: `${app} turns a child’s year, or the whole family’s, into a hardcover book you can flip through and edit. It gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, and AI features turned on.`,
+    },
+    {
+      question: 'Does it work with more than one kid?',
+      answer:
+        'Yes. Each child gets their own timeline and streak alongside the family’s, and a yearbook can cover one child or the whole family.',
+    },
+    sister,
+  ];
+}
+
+export const DADTRACK_FAQ: ProductFaqItem[] = buildFaq('DadTrack', {
+  question: 'Is there a version for moms?',
+  answer: 'Yes. MomTrack has the same features, written for moms, and it’s on the App Store.',
+});
+
+export const MOMTRACK_FAQ: ProductFaqItem[] = buildFaq('MomTrack', {
+  question: 'Is MomTrack on Android?',
+  answer: 'MomTrack is on the App Store for iPhone and iPad. Its sister app, DadTrack, is on both iOS and Android.',
+});

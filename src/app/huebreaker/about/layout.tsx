@@ -1,38 +1,13 @@
 import type { Metadata } from 'next';
-import { SITE_CANONICAL_URL } from '@/lib/constants';
+import { HUEBREAKER_SHARE_IMAGE, pageMetadata } from '@/lib/seo';
 
-const TITLE = 'About HUEBREAKER – a game a local AI model built overnight';
-const DESCRIPTION =
-  'Play HUEBREAKER, a neon arcade space shooter that Qwen built on a laptop, one unattended run per version. Every version, the prompts behind them and the setup.';
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  metadataBase: new URL(SITE_CANONICAL_URL),
-  alternates: {
-    canonical: '/huebreaker/about',
-  },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    type: 'website',
-    url: '/huebreaker/about',
-    images: [
-      {
-        url: '/games/huebreaker/preview.png',
-        width: 1200,
-        height: 630,
-        alt: 'HUEBREAKER in neon magenta and cyan over a starfield',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ['/games/huebreaker/preview.png'],
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'How Huebreaker Was Built: A Game a Local AI Model Wrote Overnight',
+  description:
+    'Play HUEBREAKER, a neon arcade space shooter that Qwen, a local LLM, built on a laptop, one unattended run per version. Every version, its prompt and the setup.',
+  path: '/huebreaker/about',
+  image: HUEBREAKER_SHARE_IMAGE,
+});
 
 export default function HuebreakerAboutLayout({
   children,

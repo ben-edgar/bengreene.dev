@@ -3,7 +3,9 @@ import { Caveat, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { SITE_CANONICAL_URL } from "@/lib/constants";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
+import { pageMetadata, SITE_SCHEMA } from "@/lib/seo";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -32,40 +34,22 @@ export const viewport: Viewport = {
   themeColor: "#15303a",
 };
 
+const TITLE = "Ben Greene – Engineering Leader and Maker of DadTrack & MomTrack";
+const DESCRIPTION =
+  "Ben Greene is an engineering leader and the dad behind DadTrack and MomTrack, free parenting journal apps, and Huebreaker, a game written by a local AI.";
+
 export const metadata: Metadata = {
-  title: "Ben Greene – DadTrack & MomTrack App Portfolio",
-  description: "Ben Greene's portfolio and the ParentTrack apps: DadTrack (iOS & Android) and MomTrack (iOS) — journaling apps for parents who want to capture everyday memories.",
-  metadataBase: new URL(SITE_CANONICAL_URL),
-  alternates: {
-    canonical: "/",
-  },
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/' }),
+  applicationName: 'Ben Greene',
+  authors: [{ name: 'Ben Greene', url: SITE_CANONICAL_URL }],
+  creator: 'Ben Greene',
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png" },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png' },
     ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
-    shortcut: ["/favicon.ico"],
-  },
-  openGraph: {
-    title: "Ben Greene – DadTrack & MomTrack App Portfolio",
-    description: "Ben Greene's portfolio and the ParentTrack apps: DadTrack (iOS & Android) and MomTrack (iOS) — journaling apps for parents who want to capture everyday memories.",
-    type: "website",
-    url: "/",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1024,
-        height: 1024,
-        alt: "DadTrack app icon",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-    title: "Ben Greene – DadTrack & MomTrack",
-    description: "DadTrack (iOS & Android) and MomTrack (iOS) — journaling apps for parents, built by a dad.",
-    images: ["/twitter-image.png"],
+    apple: [{ url: '/apple-icon.png', type: 'image/png' }],
+    shortcut: ['/favicon.ico'],
   },
 };
 
@@ -81,6 +65,7 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${caveat.variable}`}
     >
       <body className="antialiased">
+        <JsonLd data={SITE_SCHEMA} />
         {/* Before page content on purpose: effects fire in tree order, and /get needs
             window.gtag to exist by the time its own effect runs. */}
         <Analytics />

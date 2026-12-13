@@ -1,8 +1,14 @@
 'use client';
 
+import Link from 'next/link';
+
 import { Button } from '@/components/Button';
+import { JsonLd } from '@/components/JsonLd';
 import { Header } from '@/components/Header';
+import { ABOUT_SCHEMA } from '@/lib/seo';
 import { getPrimaryTrackedStoreCta, useDetectedStorePlatform } from '@/lib/storeLinks';
+
+const TEXT_LINK = 'text-accent underline underline-offset-4 hover:text-on-cloth';
 
 const SKILLS = [
   'Flutter & Dart',
@@ -30,6 +36,8 @@ export default function About() {
       <Header />
 
       <main className="flex-1">
+        <JsonLd data={ABOUT_SCHEMA} />
+
         {/* Introduction */}
         <section className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20 lg:px-8">
           <h1 className="max-w-4xl font-display text-[clamp(3.5rem,8.5vw,7rem)] leading-[0.98] tracking-[-0.02em]">
@@ -40,7 +48,10 @@ export default function About() {
               I&apos;m an engineering leader who likes building strong teams, shipping useful software, and staying close to the work. I focus on helping engineers grow, guiding product and technical decisions, and creating the conditions for teams to move quickly without losing quality.
             </p>
             <p className="text-lg leading-relaxed text-on-cloth-muted">
-              Beyond work, I&apos;m a dad building DadTrack — an app that lets me stay hands-on with product, UX, and AI-driven development while creating something meaningful for other dads.
+              Beyond work, I&apos;m a dad building{' '}
+              <Link href="/dadtrack" className={TEXT_LINK}>DadTrack</Link> and{' '}
+              <Link href="/momtrack" className={TEXT_LINK}>MomTrack</Link>, journaling apps for parents. They let me stay hands-on with product, UX, and AI-driven development while creating something meaningful for other families. I also run{' '}
+              <Link href="/huebreaker/about" className={TEXT_LINK}>Huebreaker</Link>, a game that a local AI model on my laptop builds overnight.
             </p>
           </div>
         </section>
