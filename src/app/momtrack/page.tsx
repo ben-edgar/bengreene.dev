@@ -47,7 +47,7 @@ export default function MomTrack() {
     availability: 'Available now on the App Store.',
     tagline: 'A journal that remembers the moments, the moods, and who you spent them with.',
     lead:
-      'MomTrack helps moms capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread and, at the end of the year, a hardcover yearbook you can hold. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
+      'MomTrack helps moms capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread. At the end of the year, it turns them into a hardcover yearbook you can hold. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
     features: MOMTRACK_FEATURES,
     extras: PRODUCT_EXTRAS,
     keyPoints: MOMTRACK_KEY_POINTS,

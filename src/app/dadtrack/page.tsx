@@ -73,7 +73,7 @@ export default function DadTrack() {
     availability: 'Available now on iOS and Android.',
     tagline: 'A journal that remembers the moments, the moods, and who you spent them with.',
     lead:
-      'DadTrack helps dads capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread and, at the end of the year, a hardcover yearbook you can hold. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
+      'DadTrack helps dads capture everyday moments with photos, voice-to-text, and moods, then turns them into scrapbook recaps you’ll actually reread. At the end of the year, it turns them into a hardcover yearbook you can hold. Keep a shelf of milestones, share a family timeline with your partner, and keep every memory private by default.',
     features: DADTRACK_FEATURES,
     extras: PRODUCT_EXTRAS,
     keyPoints: DADTRACK_KEY_POINTS,
