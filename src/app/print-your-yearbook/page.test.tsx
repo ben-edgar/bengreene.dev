@@ -30,10 +30,10 @@ describe('Print your yearbook page', () => {
 
   it('renders every step title in order inside an ordered list of 9 steps', () => {
     const expectedTitles = [
-      'Start a print book',
+      'Start your book at Lulu',
       'Pick Print Book',
-      'Print it for yourself',
-      'Name the project',
+      'Pick Print Your Book',
+      'Add a title and category',
       'Upload the interior',
       'Set the print options',
       'Upload the cover',
@@ -56,11 +56,11 @@ describe('Print your yearbook page', () => {
     const aside = markup.slice(markup.indexOf('<aside'), markup.indexOf('</aside>'));
     for (const v of [
       'Print Book',
-      'Print Copies for Your Own Use',
+      'Print Your Book',
       'US Letter (8.5 x 11 in), portrait',
       'Premium Color',
-      '80# Coated White',
-      'Case Wrap (hardcover)',
+      '80# White — Coated',
+      'Hardcover Case Wrap',
       'Glossy',
       'Upload Your Cover',
     ]) {
@@ -85,6 +85,20 @@ describe('Print your yearbook page', () => {
 
   it('mentions DadTrack or MomTrack once in the page body', () => {
     expect(markup.split('DadTrack or MomTrack')).toHaveLength(2);
+  });
+
+  it('links to the pre-configured Lulu start page in a new tab', () => {
+    const href =
+      'https://www.lulu.com/account/wizard/draft/start/print-book?pcPodPackageId=0850X1100.FC.PRE.CW.080CW444.GXX';
+    expect(markup).toMatch(new RegExp(`<a[^>]*href="${href.replace(/[.?]/g, '\\$&')}"[^>]*>`));
+    const tag = markup.match(
+      new RegExp(`<a[^>]*href="${href.replace(/[.?]/g, '\\$&')}"[^>]*>`),
+    )![0];
+    expect(tag).toContain('target="_blank"');
+  });
+
+  it('warns about the Hardcover Linen Wrap near-miss', () => {
+    expect(markup).toContain('Hardcover Linen Wrap');
   });
 
   it('links to feedback and Lulu', () => {

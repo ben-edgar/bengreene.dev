@@ -9,7 +9,8 @@ export type GuideIllustration =
   | { kind: 'upload'; heading: string; fileName: string; note?: string }
   | { kind: 'specs'; rows: { label: string; options: string[]; selected: string }[] }
   | { kind: 'preview' }
-  | { kind: 'project'; title: string; button: string };
+  | { kind: 'project'; title: string; button: string }
+  | { kind: 'button'; label: string; button: string };
 
 export type GuideStep = {
   id: string;
@@ -17,6 +18,7 @@ export type GuideStep = {
   body: string[];
   choose?: string;
   avoid?: string;
+  link?: { href: string; label: string };
   illustration: GuideIllustration;
 };
 
@@ -27,11 +29,11 @@ export const PRINT_GUIDE_LEAD =
 
 export const PRINT_GUIDE_SPECS: { label: string; value: string }[] = [
   { label: 'Product type', value: 'Print Book' },
-  { label: 'Goal', value: 'Print Copies for Your Own Use' },
+  { label: 'Goal', value: 'Print Your Book' },
   { label: 'Book size', value: 'US Letter (8.5 x 11 in), portrait' },
   { label: 'Interior color', value: 'Premium Color' },
-  { label: 'Paper type', value: '80# Coated White' },
-  { label: 'Binding', value: 'Case Wrap (hardcover)' },
+  { label: 'Paper type', value: '80# White — Coated' },
+  { label: 'Binding', value: 'Hardcover Case Wrap' },
   { label: 'Cover finish', value: 'Glossy' },
   { label: 'Cover', value: 'Upload Your Cover' },
 ];
@@ -39,63 +41,70 @@ export const PRINT_GUIDE_SPECS: { label: string; value: string }[] = [
 export const PRINT_GUIDE_STEPS: GuideStep[] = [
   {
     id: 'start',
-    title: 'Start a print book',
+    title: 'Start your book at Lulu',
     body: [
-      'Sign in at lulu.com. Open the Create menu, choose Print Books, then click Start Your Print Book.',
+      'Open Lulu’s start page for this book. Sign in or create a free Lulu account if asked.',
+      'Or go to lulu.com and click Start A New Project.',
     ],
-    choose: 'Create, then Print Books',
-    illustration: {
-      kind: 'menu',
-      label: 'Create',
-      items: ['Print Books', 'Ebooks', 'Wall Calendars'],
-      selected: 'Print Books',
-      button: 'Start Your Print Book',
+    link: {
+      href: 'https://www.lulu.com/account/wizard/draft/start/print-book?pcPodPackageId=0850X1100.FC.PRE.CW.080CW444.GXX',
+      label: 'Start your book at Lulu',
     },
+    illustration: { kind: 'button', label: 'lulu.com', button: 'Start A New Project' },
   },
   {
     id: 'product-type',
     title: 'Pick Print Book',
     body: [
-      'Lulu lists several kinds of book. Your files are made for Print Book.',
-      'Lulu’s Yearbook option is for schools, and Photo Book is set up differently. Neither fits your files.',
+      'Lulu’s Start Your Project page has three parts. Steps 2 to 4 are all on this one page. If you used the link above, Print Book and Print Your Book are already picked.',
+      'Under Select a Product Type, pick Print Book. Lulu’s Yearbook is for schools, and Photo Book is set up differently. Neither fits your files.',
     ],
     choose: 'Print Book',
     avoid: 'Photo Book and Yearbook',
     illustration: {
       kind: 'choices',
-      heading: 'Choose a product type',
-      options: ['Print Book', 'Photo Book', 'Comic Book', 'Magazine', 'Yearbook', 'Ebook'],
+      heading: 'Select a Product Type',
+      options: [
+        'Print Book',
+        'Photo Book',
+        'Comic Book',
+        'Magazine',
+        'Yearbook',
+        'Calendar',
+        'Ebook',
+      ],
       selected: 'Print Book',
     },
   },
   {
     id: 'goal',
-    title: 'Print it for yourself',
+    title: 'Pick Print Your Book',
     body: [
-      'Lulu asks what you want to do with the book. Printing for yourself skips the ISBN, pricing and tax forms that selling needs.',
+      'Under Select a Goal, pick Print Your Book. It puts the files in your account so you can buy copies. Publish Your Book is for selling.',
     ],
-    choose: 'Print Copies for Your Own Use',
+    choose: 'Print Your Book',
     avoid: 'Publish Your Book',
     illustration: {
       kind: 'choices',
-      heading: 'What are your publishing goals?',
-      options: ['Print Copies for Your Own Use', 'Publish Your Book'],
-      selected: 'Print Copies for Your Own Use',
+      heading: 'Select a Goal',
+      options: ['Publish Your Book', 'Print Your Book'],
+      selected: 'Print Your Book',
     },
   },
   {
     id: 'details',
-    title: 'Name the project',
+    title: 'Add a title and category',
     body: [
-      'Type a project title. Only you see it. Then pick a language and any category that fits; neither changes the printed book.',
-      'If Lulu asks for a book title and author later, use your yearbook’s title and your name.',
+      'Under Book Details, type a Project Title. Only you see it. Pick any Book category that fits, like Family & Relationships. Neither changes the printed book.',
+      'Then click Design Your Project.',
     ],
+    choose: 'Design Your Project',
     illustration: {
       kind: 'form',
       fields: [
         { label: 'Project Title', value: 'Our family yearbook' },
-        { label: 'Language', value: 'English' },
-        { label: 'Category', value: 'Family' },
+        { label: 'Book language (Optional)', value: 'English' },
+        { label: 'Book category', value: 'Family & Relationships' },
       ],
     },
   },
@@ -103,41 +112,54 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     id: 'interior',
     title: 'Upload the interior',
     body: [
-      'On the Design step, upload Interior PDF first. Lulu reads the page size and counts the pages from it.',
-      'Check that the book size shows US Letter (8.5 x 11 in), not US Letter Landscape.',
+      'On the Design page, the first section is Interior File Upload. Upload the interior PDF there.',
+      'Until it uploads, everything below is greyed out and says Option not available. That’s normal.',
+      'Lulu reads the size and page count from the file, so there’s no size to pick. Check that Book Size and Page Count shows US Letter (8.5 x 11 in), not US Letter Landscape.',
     ],
     choose: 'Interior PDF',
     illustration: {
       kind: 'upload',
-      heading: 'Interior',
+      heading: 'Interior File Upload',
       fileName: 'yearbook-interior.pdf',
-      note: 'Book size: US Letter (8.5 x 11 in)',
+      note: 'Book Size and Page Count: US Letter (8.5 x 11 in)',
     },
   },
   {
     id: 'specs',
     title: 'Set the print options',
     body: [
-      'Pick the options below. They match how your files were made.',
-      'If Case Wrap isn’t offered, Lulu may have the wrong file. Use Replace your PDF and upload the interior again. Don’t pick another binding; your cover only fits Case Wrap.',
+      'Under Book Specifications, pick the options below. They match how your files were made. If any are already set, check each one.',
+      'For Binding Type, pick Hardcover Case Wrap, not Hardcover Linen Wrap.',
+      'If Hardcover Case Wrap isn’t offered, Lulu may have the wrong file. Upload the interior again. Don’t pick another binding; your cover only fits Hardcover Case Wrap.',
     ],
     illustration: {
       kind: 'specs',
       rows: [
         {
           label: 'Interior Color',
-          options: ['Premium B&W', 'Standard B&W', 'Premium Color', 'Standard Color'],
+          options: [
+            'Premium Black & White',
+            'Standard Black & White',
+            'Premium Color',
+            'Standard Color',
+          ],
           selected: 'Premium Color',
         },
         {
           label: 'Paper Type',
-          options: ['60# Uncoated Cream', '60# Uncoated White', '80# Coated White'],
-          selected: '80# Coated White',
+          options: ['60# Cream — Uncoated', '60# White — Uncoated', '80# White — Coated'],
+          selected: '80# White — Coated',
         },
         {
-          label: 'Book Binding',
-          options: ['Perfect Bound', 'Coil Bound', 'Case Wrap', 'Linen Wrap'],
-          selected: 'Case Wrap',
+          label: 'Binding Type',
+          options: [
+            'Paperback Coil Bound',
+            'Hardcover Case Wrap',
+            'Paperback Perfect Bound',
+            'Paperback Saddle Stitch',
+            'Hardcover Linen Wrap',
+          ],
+          selected: 'Hardcover Case Wrap',
         },
         { label: 'Cover Finish', options: ['Glossy', 'Matte'], selected: 'Glossy' },
       ],
@@ -147,15 +169,15 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     id: 'cover',
     title: 'Upload the cover',
     body: [
-      'Under the book cover section, choose Upload Your Cover and upload Cover PDF.',
-      'Skip Lulu’s cover tool. Your cover is already designed, with the spine sized for your page count.',
+      'Under Book Cover Design, Upload Your Cover is usually already picked. Upload the cover PDF there.',
+      'Skip Download Template and Create Your Cover. Your cover is already designed, with the spine sized for your page count.',
     ],
     choose: 'Upload Your Cover',
-    avoid: 'The cover creation tool',
+    avoid: 'Create Your Cover',
     illustration: {
       kind: 'choices',
-      heading: 'Book Cover',
-      options: ['Upload Your Cover', 'Cover Creation Tool'],
+      heading: 'Book Cover Design',
+      options: ['Upload Your Cover', 'Create Your Cover'],
       selected: 'Upload Your Cover',
     },
   },
@@ -172,7 +194,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     id: 'order',
     title: 'Finish and order',
     body: [
-      'Click through to the last step and confirm. Then open My Projects and click Add to Cart next to your book.',
+      'Go to Review Book and confirm. It says Some Steps Are Incomplete until every step is done. Then open My Projects and click Add to Cart next to your book.',
       'Enter your shipping address and pay at checkout. The app showed you an estimate; Lulu shows the final price, with shipping, before you pay.',
     ],
     choose: 'Add to Cart',
@@ -205,6 +227,6 @@ export const PRINT_GUIDE_TROUBLE: { question: string; answer: string }[] = [
   {
     question: 'The print options don’t match',
     answer:
-      'The interior may not have uploaded right. Use Replace your PDF and upload Interior PDF again.',
+      'The interior may not have uploaded right. Upload the interior PDF again in Interior File Upload.',
   },
 ];

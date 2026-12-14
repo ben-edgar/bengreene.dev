@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ArrowUpRight } from 'lucide-react';
+import { Fragment } from 'react';
 import Link from 'next/link';
 
 import { Header } from '@/components/Header';
@@ -100,8 +102,22 @@ export default function PrintYourYearbook() {
                         {step.title}
                       </h3>
                       <div className="mt-3 space-y-3 leading-relaxed text-on-cloth-muted">
-                        {step.body.map((p) => (
-                          <p key={p}>{p}</p>
+                        {step.body.map((p, i) => (
+                          <Fragment key={p}>
+                            <p>{p}</p>
+                            {/* A step's link follows its first paragraph, before any fallback. */}
+                            {i === 0 && step.link && (
+                              <p>
+                                <External href={step.link.href}>
+                                  {step.link.label}
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="ml-0.5 inline size-4 align-text-bottom"
+                                  />
+                                </External>
+                              </p>
+                            )}
+                          </Fragment>
                         ))}
                         {step.choose && (
                           <p>

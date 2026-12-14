@@ -16,6 +16,8 @@ function describe(i: GuideIllustration): string {
       return `Drawing of the print options: ${i.rows.map((r) => `${r.label} set to ${r.selected}`).join(', ')}`;
     case 'preview':
       return 'Drawing of the book preview, an open book with dashed trim lines inset from the page edges';
+    case 'button':
+      return `Drawing of ${i.label} with the ${i.button} button`;
     case 'project':
       return `Drawing of the project ${i.title} with the ${i.button} button`;
   }
@@ -137,6 +139,13 @@ function Body({ i }: { i: GuideIllustration }) {
             ))}
           </div>
           <p className="mt-2 text-center text-xs text-ink-muted">‹ ›</p>
+        </div>
+      );
+    case 'button':
+      return (
+        <div>
+          <p className="mb-2 text-xs text-ink-muted">{i.label}</p>
+          <Pill>{i.button}</Pill>
         </div>
       );
     case 'project':
