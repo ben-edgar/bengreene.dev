@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -40,27 +43,48 @@ describe('Print your yearbook page', () => {
     expect(PRINT_GUIDE_STEPS.map((s) => s.title)).toEqual(expectedTitles);
     let last = -1;
     for (const title of expectedTitles) {
-      const at = markup.indexOf(`>${title}</h2>`);
+      const at = markup.indexOf(`${title}</h3>`);
       expect(at, title).toBeGreaterThan(last);
       last = at;
     }
     const ol = markup.slice(markup.indexOf('<ol'), markup.indexOf('</ol>'));
-    expect(ol.match(/<li /g)).toHaveLength(9);
+    expect(ol.match(/<li id=/g)).toHaveLength(9);
     for (const step of PRINT_GUIDE_STEPS) expect(ol).toContain(`id="${step.id}"`);
   });
 
   it('renders every spec value', () => {
-    for (const spec of PRINT_GUIDE_SPECS) expect(markup).toContain(spec.value);
+    const aside = markup.slice(markup.indexOf('<aside'), markup.indexOf('</aside>'));
     for (const v of [
       'Print Book',
-      'US Letter (8.5 x 11 in)',
+      'Print Copies for Your Own Use',
+      'US Letter (8.5 x 11 in), portrait',
       'Premium Color',
       '80# Coated White',
       'Case Wrap (hardcover)',
       'Glossy',
+      'Upload Your Cover',
     ]) {
-      expect(markup).toContain(v);
+      expect(aside, v).toContain(v);
     }
+    expect(PRINT_GUIDE_SPECS).toHaveLength(8);
+  });
+
+  it('troubleshooting section has the expiry facts and a feedback link', () => {
+    const start = markup.indexOf('If something looks wrong');
+    expect(start).toBeGreaterThan(-1);
+    const section = markup.slice(start);
+    for (const v of ['7 days', '30 days', 'Rebuild files', 'href="/feedback"']) {
+      expect(section, v).toContain(v);
+    }
+  });
+
+  it('is not mentioned in llms.txt', () => {
+    const llms = readFileSync(join(process.cwd(), 'public/llms.txt'), 'utf8');
+    expect(llms).not.toContain('print-your-yearbook');
+  });
+
+  it('mentions DadTrack or MomTrack once in the page body', () => {
+    expect(markup.split('DadTrack or MomTrack')).toHaveLength(2);
   });
 
   it('links to feedback and Lulu', () => {

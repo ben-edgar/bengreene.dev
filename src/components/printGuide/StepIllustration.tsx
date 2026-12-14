@@ -17,7 +17,7 @@ function describe(i: GuideIllustration): string {
     case 'preview':
       return 'Drawing of the book preview, an open book with dashed trim lines inset from the page edges';
     case 'project':
-      return `Drawing of the project ${i.title} with an ${i.button} button`;
+      return `Drawing of the project ${i.title} with the ${i.button} button`;
   }
 }
 
@@ -60,7 +60,7 @@ function Body({ i }: { i: GuideIllustration }) {
                       : 'block px-2 py-1 text-ink-muted'
                   }
                 >
-                  {item === i.selected && <Check className="size-3.5" />}
+                  {item === i.selected && <Check aria-hidden="true" className="size-3.5" />}
                   {item}
                 </span>
               </li>

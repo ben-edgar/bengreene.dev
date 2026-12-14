@@ -83,41 +83,47 @@ export default function PrintYourYearbook() {
               </div>
             </aside>
 
-            <ol className="mt-14 space-y-14 lg:col-start-1 lg:row-start-2">
-              {PRINT_GUIDE_STEPS.map((step, index) => (
-                <li key={step.id} id={step.id} className="flex gap-4 sm:gap-5">
-                  <span
-                    aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full border border-on-cloth/30 font-display text-2xl text-on-cloth"
-                  >
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="font-display text-3xl text-on-cloth">{step.title}</h2>
-                    <div className="mt-3 space-y-3 leading-relaxed text-on-cloth-muted">
-                      {step.body.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                      {step.choose && (
-                        <p>
-                          <span className="font-medium text-accent">Choose:</span>{' '}
-                          <span className="text-on-cloth">{step.choose}</span>
-                        </p>
-                      )}
-                      {step.avoid && (
-                        <p>
-                          <span className="font-medium text-on-cloth-faint">Skip:</span>{' '}
-                          <span className="text-on-cloth-faint">{step.avoid}</span>
-                        </p>
-                      )}
+            <section className="mt-14 lg:col-start-1 lg:row-start-2">
+              <h2 className="sr-only">Steps</h2>
+              <ol role="list" className="space-y-14">
+                {PRINT_GUIDE_STEPS.map((step, index) => (
+                  <li key={step.id} id={step.id} className="flex gap-4 sm:gap-5">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full border border-on-cloth/30 font-display text-2xl text-on-cloth"
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-display text-3xl text-on-cloth">
+                        <span className="sr-only">Step {index + 1}: </span>
+                        {step.title}
+                      </h3>
+                      <div className="mt-3 space-y-3 leading-relaxed text-on-cloth-muted">
+                        {step.body.map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                        {step.choose && (
+                          <p>
+                            <span className="font-medium text-accent">Choose:</span>{' '}
+                            <span className="text-on-cloth">{step.choose}</span>
+                          </p>
+                        )}
+                        {step.avoid && (
+                          <p>
+                            <span className="font-medium text-on-cloth-faint">Skip:</span>{' '}
+                            <span className="text-on-cloth-faint">{step.avoid}</span>
+                          </p>
+                        )}
+                      </div>
+                      <div className="mt-5 max-w-xl">
+                        <StepIllustration illustration={step.illustration} />
+                      </div>
                     </div>
-                    <div className="mt-5 max-w-xl">
-                      <StepIllustration illustration={step.illustration} />
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
             <section className="mt-14 lg:col-start-1 lg:row-start-3">
               <h2 className="font-display text-4xl text-on-cloth">After you order</h2>
@@ -150,9 +156,8 @@ export default function PrintYourYearbook() {
                 </div>
               </dl>
               <p className="mt-10 text-sm text-on-cloth-faint">
-                Lulu updates its site now and then, so its screens may look a little different
-                from these drawings. Last checked {PRINT_GUIDE_LAST_CHECKED}. Lulu is a separate
-                company.
+                Lulu updates its site now and then, so its screens may look a little different from
+                these drawings. Last checked {PRINT_GUIDE_LAST_CHECKED}. Lulu is a separate company.
               </p>
             </section>
           </div>

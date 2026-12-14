@@ -28,7 +28,7 @@ export const PRINT_GUIDE_LEAD =
 export const PRINT_GUIDE_SPECS: { label: string; value: string }[] = [
   { label: 'Product type', value: 'Print Book' },
   { label: 'Goal', value: 'Print Copies for Your Own Use' },
-  { label: 'Book size', value: 'US Letter (8.5 x 11 in)' },
+  { label: 'Book size', value: 'US Letter (8.5 x 11 in), portrait' },
   { label: 'Interior color', value: 'Premium Color' },
   { label: 'Paper type', value: '80# Coated White' },
   { label: 'Binding', value: 'Case Wrap (hardcover)' },
@@ -47,7 +47,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     illustration: {
       kind: 'menu',
       label: 'Create',
-      items: ['Print Books', 'Ebooks', 'Calendars'],
+      items: ['Print Books', 'Ebooks', 'Wall Calendars'],
       selected: 'Print Books',
       button: 'Start Your Print Book',
     },
@@ -57,7 +57,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     title: 'Pick Print Book',
     body: [
       'Lulu lists several kinds of book. Your files are made for Print Book.',
-      'Lulu’s Yearbook option is for schools, and Photo Book uses different paper. Neither fits your files.',
+      'Lulu’s Yearbook option is for schools, and Photo Book is set up differently. Neither fits your files.',
     ],
     choose: 'Print Book',
     avoid: 'Photo Book and Yearbook',
@@ -104,13 +104,13 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     title: 'Upload the interior',
     body: [
       'On the Design step, upload Interior PDF first. Lulu reads the page size and counts the pages from it.',
-      'Check that the book size shows US Letter (8.5 x 11 in).',
+      'Check that the book size shows US Letter (8.5 x 11 in), not US Letter Landscape.',
     ],
     choose: 'Interior PDF',
     illustration: {
       kind: 'upload',
       heading: 'Interior',
-      fileName: 'Interior PDF',
+      fileName: 'yearbook-interior.pdf',
       note: 'Book size: US Letter (8.5 x 11 in)',
     },
   },
@@ -119,7 +119,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     title: 'Set the print options',
     body: [
       'Pick the options below. They match how your files were made.',
-      'If Case Wrap isn’t offered, the book is too short for a hardcover. It needs at least 24 pages.',
+      'If Case Wrap isn’t offered, Lulu may have the wrong file. Use Replace your PDF and upload the interior again. Don’t pick another binding; your cover only fits Case Wrap.',
     ],
     illustration: {
       kind: 'specs',
@@ -155,7 +155,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
     illustration: {
       kind: 'choices',
       heading: 'Book Cover',
-      options: ['Upload Your Cover', 'Design Your Cover'],
+      options: ['Upload Your Cover', 'Cover Creation Tool'],
       selected: 'Upload Your Cover',
     },
   },
@@ -181,7 +181,7 @@ export const PRINT_GUIDE_STEPS: GuideStep[] = [
 ];
 
 export const PRINT_GUIDE_NEED: string[] = [
-  'The two links the app sent you, Interior PDF and Cover PDF. Open each one on this computer and save the file.',
+  'The two links the app sent you, Interior PDF and Cover PDF. Open both on the computer you’ll use for Lulu and save the files. One has “interior” in its name, the other “cover”.',
   'A free account at lulu.com.',
   'About 10 minutes.',
 ];
@@ -195,7 +195,7 @@ export const PRINT_GUIDE_TROUBLE: { question: string; answer: string }[] = [
   {
     question: 'The links don’t open anymore',
     answer:
-      'Download links work for up to 7 days. To get new ones, open the yearbook in the app and send the files again. If the print files have expired, the yearbook preview shows Rebuild files. Rebuilding is free.',
+      'Download links work for up to 7 days. For new ones, open the yearbook in the app, tap Order from Lulu, then Send to my computer. The app keeps the print files for 30 days. After that, the yearbook preview shows Rebuild files. Rebuilding is free.',
   },
   {
     question: 'Lulu shows a warning',
@@ -203,7 +203,7 @@ export const PRINT_GUIDE_TROUBLE: { question: string; answer: string }[] = [
       'Lulu checks every upload and sometimes flags things like images near the page edge. Your files include the bleed Lulu asks for. Look at the preview; if the pages look right, carry on.',
   },
   {
-    question: 'The options in step 6 don’t match',
+    question: 'The print options don’t match',
     answer:
       'The interior may not have uploaded right. Use Replace your PDF and upload Interior PDF again.',
   },
