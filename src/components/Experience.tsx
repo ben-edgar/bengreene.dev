@@ -10,15 +10,17 @@ interface Role {
 const ROLES: Role[] = [
     {
         company: 'Arcadia',
-        role: 'Senior Engineering Manager',
+        role: 'Senior Engineering Manager, Group Lead',
         period: '2022–Present',
-        description: 'I lead teams building our core utility data platform while balancing delivery, technical quality, and long-term platform thinking. My role spans team leadership, product collaboration, design doc review, and helping engineers turn ambiguous problems into shippable work.',
+        description: 'I lead a group of six engineering teams across the US, India, and Chile, and manage the four engineering managers who help run them. Together we own Arcadia’s utility bill data pipeline: extracting data from bills with AI and code, auditing it for accuracy, and delivering it to customers. I stepped into the group role in May 2026 after three years leading the Utility Data Platform team, and the group grew from two teams to six that year.',
         achievements: [
-            'Help teams adopt AI-driven development thoughtfully, including documentation and workflows that make agent-driven work more effective',
-            'Guide engineers from interns to senior staff through mentoring, feedback, and career growth',
-            'Partner closely with product and domain experts to shape roadmap, review product specs, and refine high-impact platform work',
+            'Coach engineering managers and, through them, engineers from early career through staff level, and wrote org-wide performance review guidance grounded in our career framework',
+            'Helped ship Arcadia’s first AI bill extraction pipeline to production, with a staged rollout and a quality bar each model had to meet',
+            'Founded and lead the AI Driven Development Guild (60+ members), and wrote the AI development training curriculum for Engineering',
+            'Raised new integration throughput by 20% by moving a team’s bill extraction work to AI agents with reusable skills',
+            'Co-founded an engineering mentorship program with 25+ mentor and mentee pairs across engineering and product',
         ],
-        technologies: ['AI-Driven Development', 'Cursor', 'Claude Code', 'dbt', 'Snowflake', 'Java', 'Spring Boot', 'AWS'],
+        technologies: ['AI-Driven Development', 'Claude Code', 'Java', 'Spring Boot', 'Python', 'AWS', 'Postgres', 'Snowflake', 'dbt'],
     },
     {
         company: 'Shift',
