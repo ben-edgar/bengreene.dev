@@ -8,6 +8,7 @@ describe('About page', () => {
     const markup = renderToStaticMarkup(<About />);
 
     expect(markup).toContain('How I lead and build');
+    expect(markup).toContain('I lead a group of six engineering teams across the US, India, and Chile.');
     expect(markup).toContain('The work I enjoy most sits at the intersection of people, product, and engineering.');
     expect(markup).toContain('I care a lot about mentorship and team health.');
     expect(markup).toContain('AI tools well');

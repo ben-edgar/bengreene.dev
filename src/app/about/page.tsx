@@ -45,7 +45,7 @@ export default function About() {
           </h1>
           <div className="mt-8 grid max-w-5xl gap-6 md:grid-cols-2 md:gap-12">
             <p className="text-lg leading-relaxed text-on-cloth-muted">
-              I&apos;m an engineering leader who likes building strong teams, shipping useful software, and staying close to the work. I focus on helping engineers grow, guiding product and technical decisions, and creating the conditions for teams to move quickly without losing quality.
+              I&apos;m an engineering leader who likes building strong teams, shipping useful software, and staying close to the work. At Arcadia I lead a group of six engineering teams across the US, India, and Chile. I focus on helping managers and engineers grow, guiding product and technical decisions, and creating the conditions for teams to move quickly without losing quality.
             </p>
             <p className="text-lg leading-relaxed text-on-cloth-muted">
               Beyond work, I&apos;m a dad building{' '}
@@ -66,7 +66,7 @@ export default function About() {
                   The work I enjoy most sits at the intersection of people, product, and engineering. I like helping teams clarify ambiguous problems, turn rough ideas into solid designs, and keep a high bar through thoughtful code reviews and design feedback.
                 </p>
                 <p>
-                  I care a lot about mentorship and team health. I&apos;ve put this into practice through formal mentoring programs, day-to-day coaching, and creating spaces where engineers can learn from each other. Most recently, I&apos;ve focused heavily on helping teams use AI tools well: not as a shortcut around engineering judgment, but as a way to improve execution when paired with strong context, documentation, and review discipline.
+                  I care a lot about mentorship and team health. I&apos;ve put this into practice by coaching engineering managers, co-founding a mentorship program, and creating spaces where engineers can learn from each other. Most recently, I&apos;ve focused heavily on helping teams use AI tools well: not as a shortcut around engineering judgment, but as a way to improve execution when paired with strong context, documentation, and review discipline.
                 </p>
               </div>
             </article>

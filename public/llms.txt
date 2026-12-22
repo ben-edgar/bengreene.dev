@@ -22,7 +22,7 @@ A free neon arcade space shooter you play in the browser. Your shots are magenta
 
 ## Ben Greene
 
-Senior engineering manager who leads teams, mentors engineers and helps teams use AI tools well. University of Virginia computer science graduate.
+Senior engineering manager at Arcadia who leads a group of six engineering teams, coaches managers and engineers, and helps teams use AI tools well. University of Virginia computer science graduate.
 
 - [About Ben Greene](https://bengreene.dev/about)
 - [LinkedIn](https://www.linkedin.com/in/ben-greene-dev/)
