@@ -7,7 +7,7 @@ import {
   MOMTRACK_SHARE_IMAGE,
   SITE_CANONICAL_URL,
 } from './constants';
-import type { ProductFaqItem, ProductFeature } from './productContent';
+import type { ProductFaqItem, ProductFeature, ProductNote } from './productContent';
 
 /**
  * Structured data (JSON-LD) shared across the site. Search engines and AI assistants read
@@ -122,6 +122,7 @@ type AppSchemaInput = {
   image: string;
   storeUrls: string[];
   features: ProductFeature[];
+  highlights: ProductNote[];
 };
 
 function appSchema({
@@ -133,6 +134,7 @@ function appSchema({
   image,
   storeUrls,
   features,
+  highlights,
 }: AppSchemaInput) {
   return {
     '@context': 'https://schema.org',
@@ -147,7 +149,7 @@ function appSchema({
     applicationCategory: 'LifestyleApplication',
     applicationSubCategory: 'Parenting journal',
     operatingSystem,
-    featureList: features.map((feature) => feature.title),
+    featureList: [...features, ...highlights].map((entry) => entry.title),
     isAccessibleForFree: true,
     offers: {
       '@type': 'Offer',
@@ -161,31 +163,33 @@ function appSchema({
   };
 }
 
-export function dadTrackSchema(features: ProductFeature[]) {
+export function dadTrackSchema(features: ProductFeature[], highlights: ProductNote[]) {
   return appSchema({
     name: 'DadTrack',
     storeName: 'DadTrack: Parenting Journal',
     path: '/dadtrack',
     description:
-      'A free parenting journal for dads. Capture photos, voice-to-text entries, moods and milestones, share a family timeline with your partner, and turn the year into a hardcover yearbook.',
+      'A free parenting journal for dads. Capture photos, voice-to-text entries, moods, milestones and heights, share a family timeline with your partner, and turn the year into a hardcover yearbook.',
     operatingSystem: 'iOS, Android',
     image: '/opengraph-image.png',
     storeUrls: [DADTRACK_APP_STORE_URL, DADTRACK_GOOGLE_PLAY_URL],
     features,
+    highlights,
   });
 }
 
-export function momTrackSchema(features: ProductFeature[]) {
+export function momTrackSchema(features: ProductFeature[], highlights: ProductNote[]) {
   return appSchema({
     name: 'MomTrack',
     storeName: 'MomTrack: Parenting Journal',
     path: '/momtrack',
     description:
-      'A free parenting journal for moms. Capture photos, voice-to-text entries, moods and milestones, share a family timeline with your partner, and turn the year into a hardcover yearbook.',
+      'A free parenting journal for moms. Capture photos, voice-to-text entries, moods, milestones and heights, share a family timeline with your partner, and turn the year into a hardcover yearbook.',
     operatingSystem: 'iOS',
     image: MOMTRACK_SHARE_IMAGE,
     storeUrls: [MOMTRACK_APP_STORE_URL],
     features,
+    highlights,
   });
 }
 

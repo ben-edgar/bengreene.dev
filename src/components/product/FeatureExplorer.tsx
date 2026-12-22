@@ -31,11 +31,12 @@ import {
 } from 'lucide-react';
 
 import { getAssetPath } from '@/lib/basePath';
-import type {
-  ProductExtra,
-  ProductExtraIconKey,
-  ProductFeature,
-  ProductFeatureIconKey,
+import {
+  PRODUCT_VERSION,
+  type ProductExtra,
+  type ProductExtraIconKey,
+  type ProductFeature,
+  type ProductFeatureIconKey,
 } from '@/lib/productContent';
 import { PHONE_OUTLINE_RADIUS, PhoneFrame } from './PhoneFrame';
 
@@ -222,7 +223,7 @@ export function FeatureExplorer({ features, extras, onOpenLightbox }: FeatureExp
           <header className="max-w-2xl">
             <h2 className="font-display text-4xl text-ink md:text-5xl">What’s included</h2>
             <p className="mt-3 leading-relaxed text-ink-muted">
-              Ten screens from version 1.4.2, as they look on an iPhone today.
+              Ten screens from version {PRODUCT_VERSION}, as they look on an iPhone today.
             </p>
           </header>
 
