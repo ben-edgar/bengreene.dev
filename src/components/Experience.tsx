@@ -1,5 +1,7 @@
 interface Role {
     company: string;
+    /** A dated title within the role, shown beside the company. */
+    companyNote?: string;
     role: string;
     period: string;
     description: string;
@@ -10,9 +12,10 @@ interface Role {
 const ROLES: Role[] = [
     {
         company: 'Arcadia',
+        companyNote: 'Engineering Group Lead since May 2026',
         role: 'Senior Engineering Manager, Group Lead',
         period: '2022–Present',
-        description: 'I lead a group of six engineering teams across the US, India, and Chile, and manage the four engineering managers who help run them. Together we own Arcadia’s utility bill data pipeline: extracting data from bills with AI and code, auditing it for accuracy, and delivering it to customers. I stepped into the group role in May 2026 after three years leading the Utility Data Platform team, and the group grew from two teams to six that year.',
+        description: 'I lead a group of six engineering teams across the US, India, and Chile, and manage the four engineering managers who help run them. Together we own Arcadia’s utility bill data pipeline: extracting data from bills with AI and code, auditing it for accuracy, and delivering it to customers. I took on the group after three years leading the Utility Data Platform team, and it grew from two teams to six in 2026.',
         achievements: [
             'Coach engineering managers and, through them, engineers from early career through staff level, and wrote org-wide performance review guidance grounded in our career framework',
             'Helped ship Arcadia’s first AI bill extraction pipeline to production, with a staged rollout and a quality bar each model had to meet',
@@ -68,7 +71,12 @@ export default function Experience() {
                                 </h3>
                                 <p className="shrink-0 tabular-nums text-on-cloth-muted">{role.period}</p>
                             </div>
-                            <p className="mt-1 font-medium text-accent">{role.company}</p>
+                            <p className="mt-1 font-medium text-accent">
+                                {role.company}
+                                {role.companyNote ? (
+                                    <span className="font-normal text-on-cloth-muted">, {role.companyNote}</span>
+                                ) : null}
+                            </p>
                             <p className="mt-4 max-w-[68ch] leading-relaxed text-on-cloth-muted">
                                 {role.description}
                             </p>
