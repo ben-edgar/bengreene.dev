@@ -147,7 +147,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Monthly recaps',
     description: (app) =>
-      `Each month, ${app} writes a scrapbook recap of your journaling: a taped photo collage, stat stamps, the month’s moods, and the story told in order, plus a card you can share.`,
+      `Each month, ${app} writes a scrapbook recap of your journaling: a taped photo collage, stat stamps, the month’s moods, and the story told in order, plus a card you can share. It needs AI features turned on and at least five entries that month.`,
     file: '07-monthly-recap',
     alt: (app) => `${app} monthly recap with a taped photo collage, the month’s theme, and stat stamps`,
     iconKey: 'recap',
@@ -163,9 +163,9 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Yearbooks, made together',
     description: () =>
-      'Share a book with your partner so they can view it or edit it with you, and change your mind any time. Books your partner shares with you sit on your shelf, too.',
+      'Share a book with your partner so they can view it or edit it with you, and change your mind any time. Books your partner shares with you show up in your list, too.',
     file: '09-yearbooks-list',
-    alt: (app) => `${app} yearbooks shelf with a book shared with a partner who can edit it, and one shared by the partner`,
+    alt: (app) => `${app} yearbooks list with a book shared with a partner who can edit it, and one shared by the partner`,
     iconKey: 'together',
   },
   {
@@ -198,7 +198,7 @@ function buildHighlights(app: string): ProductNote[] {
     {
       title: 'A door-frame height chart',
       description:
-        'Add a height, a weight, or both, and watch each kid’s pencil marks climb a door frame. Put everyone on one frame to compare them at the same age, and see the marks your partner adds. It’s a keepsake, not a growth chart.',
+        'Add a height, a weight, or both, and watch each kid’s pencil marks climb a door frame. Put everyone on one frame to compare them at the same age. Link with your partner and you see each other’s marks, too. It’s a keepsake, not a growth chart.',
       iconKey: 'ruler',
     },
     {
@@ -209,7 +209,7 @@ function buildHighlights(app: string): ProductNote[] {
     },
     {
       title: `Share photos into ${app}`,
-      description: `Pick photos in your camera roll or another app, tap Share, and choose ${app}. They land in the entry for the day they were taken, ready for a few words.`,
+      description: `Pick photos in your camera roll or another app, tap Share, and choose ${app}. An entry opens on the day they were taken, ready for a few words.`,
       iconKey: 'share',
     },
     {
@@ -348,7 +348,7 @@ export const PRODUCT_UP_NEXT: ProductUpNextGroup[] = [
       {
         title: 'Drafts that save themselves',
         description:
-          'If you get pulled away halfway through, your words and photos are waiting the next time you tap New entry.',
+          'If you get pulled away from a new entry, your words and photos are waiting the next time you tap New entry.',
         iconKey: 'draft',
       },
     ],
@@ -360,12 +360,12 @@ export const PRODUCT_UP_NEXT: ProductUpNextGroup[] = [
       {
         title: 'Birthday mornings',
         description:
-          'On your child’s birthday, Journal hangs bunting, puts a party hat on their photo, and brings back an entry from around their last birthday.',
+          'On your child’s birthday, Journal hangs bunting, puts a party hat on their photo, and brings back an entry from around their last birthday, if you wrote one.',
         iconKey: 'party',
       },
       {
         title: 'Surprise me',
-        description: 'Roll the die in Journal and an older memory drops onto the page.',
+        description: 'Once your journal has some history, roll the die and an older memory drops onto the page.',
         iconKey: 'dice',
       },
       {
