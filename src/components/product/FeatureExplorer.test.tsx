@@ -104,21 +104,21 @@ describe('FeatureExplorer', () => {
     const newFeatures = DADTRACK_FEATURES.filter((feature) => feature.isNew);
     const newExtras = PRODUCT_EXTRAS.filter((extra) => extra.isNew);
 
-    expect(newFeatures).toHaveLength(3);
+    expect(newFeatures).toHaveLength(2);
     expect(newExtras).toHaveLength(1);
 
     // Each new feature is tagged in the desktop list and the mobile rail; each new extra once.
     expect(markup.match(/>New</g)).toHaveLength(newFeatures.length * 2 + newExtras.length);
-    expect(markup.match(/>Yearbooks<span[^>]*>New</g)).toHaveLength(2);
-    expect(markup.match(/>Dad Stats<span[^>]*>New</g)).toHaveLength(2);
-    expect(markup).toMatch(/Home screen widgets<span[^>]*>New</);
-    expect(markup).not.toMatch(/Made for iPad, too<span[^>]*>New</);
+    expect(markup.match(/>A composer built for busy hands<span[^>]*>New</g)).toHaveLength(2);
+    expect(markup).toMatch(/Tablets &amp; foldables<span[^>]*>New</);
+    expect(markup).not.toMatch(/>Yearbooks<span[^>]*>New</);
+    expect(markup).not.toMatch(/Home screen widgets<span[^>]*>New</);
     expect(markup).not.toMatch(/Milestone Tracker<span[^>]*>New</);
 
     // Features and extras that are not new never carry the tag.
     expect(markup).not.toMatch(/Find a memory<span[^>]*>New</);
     expect(markup).not.toMatch(/Monthly recaps<span[^>]*>New</);
     expect(markup).not.toMatch(/Voice-to-text<span[^>]*>New</);
-    expect(markup).toContain('Ten screens from version 1.4.2, as they look on an iPhone today.');
+    expect(markup).toContain('Ten screens from version 1.4.3, as they look on an iPhone today.');
   });
 });

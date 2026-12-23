@@ -4,7 +4,7 @@
 
 ## DadTrack and MomTrack
 
-DadTrack (for dads, on iOS and Android) and MomTrack (for moms, on iOS) are parenting journals. Both are free, with no ads and no tracking, and keep entries private by default. You capture everyday moments with photos, voice-to-text and moods. The app turns them into scrapbook monthly recaps, keeps a shelf of milestones, shares one family timeline with your partner, and at the end of the year turns the year into a hardcover yearbook you can order from Lulu. AI features are off until you turn them on.
+DadTrack (for dads, on iOS and Android) and MomTrack (for moms, on iOS) are parenting journals. Both are free, with no ads and no tracking, and keep entries private by default. You capture everyday moments with photos, voice-to-text and moods. The app turns them into scrapbook monthly recaps, keeps a shelf of milestones, saves your kids' quotes word for word, marks their heights on a door frame, shares one family timeline with your partner, and at the end of the year turns the year into a hardcover yearbook you can order from Lulu. AI features are off until you turn them on.
 
 - [DadTrack](https://bengreene.dev/dadtrack): features, screenshots, questions and download links
 - [MomTrack](https://bengreene.dev/momtrack): the mom version, with the same features

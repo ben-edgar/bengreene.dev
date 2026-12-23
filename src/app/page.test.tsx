@@ -68,8 +68,8 @@ describe('Home page', () => {
     expect(markup).toContain('Learn more about DadTrack');
     expect(markup).toContain('Learn more about MomTrack');
     expect(markup).toContain(MOMTRACK_APP_STORE_URL);
-    expect(markup).toContain('/images/dadtrack/04-home-feed.webp');
-    expect(markup).toContain('/images/momtrack/04-home-feed.webp');
+    expect(markup).toContain('/images/dadtrack/01-home-feed.webp');
+    expect(markup).toContain('/images/momtrack/01-home-feed.webp');
     expect(markup).not.toContain('TestFlight');
     expect(markup).not.toContain('Now in Beta');
     expect(markup).not.toContain('Join the Beta');

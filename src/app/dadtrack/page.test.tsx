@@ -91,29 +91,28 @@ describe('DadTrack page', () => {
     );
 
     for (const file of [
-      '01-yearbook-book',
-      '02-year-stats-photos',
-      '03-yearbooks-list',
-      '04-home-feed',
+      '01-home-feed',
+      '02-yearbook-book',
+      '03-journal-composer',
+      '04-partner-entry',
       '05-milestone-tracker',
       '06-journal-entry-detail-magazine',
-      '07-journal-composer',
-      '08-monthly-recap',
-      '09-partner-entry',
+      '07-monthly-recap',
+      '08-year-stats-photos',
+      '09-yearbooks-list',
       '10-streak',
     ]) {
       expect(markup).toContain(`/images/dadtrack/${file}.webp`);
     }
     expect(markup).not.toContain('/images/dadtrack/07-cloud-pending.png');
     for (const file of [
-      '01-home-feed',
-      '02-milestone-tracker',
-      '03-journal-entry-detail-magazine',
-      '04-journal-composer',
-      '05-monthly-recap',
-      '06-partner-entry',
-      '07-streak',
-      '08-search',
+      '01-yearbook-book',
+      '02-year-stats-photos',
+      '03-yearbooks-list',
+      '04-home-feed',
+      '07-journal-composer',
+      '08-monthly-recap',
+      '09-partner-entry',
     ]) {
       expect(markup).not.toContain(`/images/dadtrack/${file}.webp`);
     }
@@ -136,7 +135,7 @@ describe('DadTrack page', () => {
 
     expect(markup).toContain('page-sheet');
     expect(markup).toContain('What’s included');
-    expect(markup).toContain('Ten screens from version 1.4.2, as they look on an iPhone today.');
+    expect(markup).toContain('Ten screens from version 1.4.3, as they look on an iPhone today.');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open Yearbooks screenshot"');
     expect(markup).toContain('Tap to enlarge');
@@ -158,20 +157,17 @@ describe('DadTrack page', () => {
     expect(markup).not.toContain('Coming soon');
     expect(markup).toContain('Up next');
     expect(markup).toContain('What I’m building for DadTrack right now.');
-    expect(markup).toContain('Coming in the next update');
+    expect(markup).toContain('Coming in 1.5');
     expect(markup).toContain('On the workbench');
-    expect(markup).toContain('Things they said');
-    expect(markup).toContain('A door-frame height chart');
-    expect(markup).toContain('Share photos into DadTrack');
-    expect(markup).toContain('A quicker composer');
-    expect(markup).toContain('A first look around Home');
+    expect(markup).toContain('Tabs along the bottom');
+    expect(markup).toContain('Surprise me');
     expect(markup).not.toContain('Turn a year of your journal into a printed hardcover book.');
     expect(markup).not.toContain('/images/shared/yearbook-cover-photo.webp');
     expect(markup).not.toContain('Smarter recaps');
     expect(markup).not.toContain('A refreshed look');
     expect(markup).not.toContain('In beta now, rolling out to everyone next.');
     expect(markup).toContain('Home screen widgets');
-    expect(markup).toContain('Made for iPad, too');
+    expect(markup).toContain('Tablets &amp; foldables');
     expect(markup).not.toContain('Child Information Hub');
 
     expect(markup).toContain('id="download"');
@@ -179,6 +175,16 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Free on iOS and Android.');
     expect(markup).toContain('"@type":"MobileApplication"');
     expect(markup).toContain('"@type":"FAQPage"');
+  });
+
+  it('leads with what 1.4.3 added, ahead of the full feature list', () => {
+    const markup = renderToStaticMarkup(<DadTrack />);
+    const highlights = markup.slice(markup.indexOf('New in 1.4.3'), markup.indexOf('What’s included'));
+
+    expect(highlights).toContain('A door-frame height chart');
+    expect(highlights).toContain('Things they said');
+    expect(highlights).toContain('Share photos into DadTrack');
+    expect(highlights).toContain('Your year, told back to you');
   });
 
   it('answers common questions and links to MomTrack', () => {

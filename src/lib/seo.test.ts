@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
-import { DADTRACK_FAQ, DADTRACK_FEATURES, MOMTRACK_FAQ } from '@/lib/productContent';
+import { DADTRACK_FAQ, DADTRACK_FEATURES, DADTRACK_HIGHLIGHTS, MOMTRACK_FAQ } from '@/lib/productContent';
 import {
   AI_CRAWLERS,
   dadTrackSchema,
@@ -50,7 +50,7 @@ describe('structured data', () => {
     const person = SITE_SCHEMA['@graph'].find((node) => node['@type'] === 'Person');
 
     expect(person).toMatchObject({ '@id': PERSON_ID, name: 'Ben Greene' });
-    expect(dadTrackSchema(DADTRACK_FEATURES)).toMatchObject({
+    expect(dadTrackSchema(DADTRACK_FEATURES, DADTRACK_HIGHLIGHTS)).toMatchObject({
       '@type': 'MobileApplication',
       name: 'DadTrack',
       author: { '@id': PERSON_ID },
@@ -59,7 +59,7 @@ describe('structured data', () => {
   });
 
   it('claims no ratings or download counts the site cannot back up', () => {
-    const json = toJsonLd(dadTrackSchema(DADTRACK_FEATURES));
+    const json = toJsonLd(dadTrackSchema(DADTRACK_FEATURES, DADTRACK_HIGHLIGHTS));
 
     expect(json).not.toMatch(/aggregateRating|ratingValue|reviewCount|interactionCount/);
   });

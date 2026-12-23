@@ -161,29 +161,28 @@ describe('MomTrack product route', () => {
     expect(markup).not.toContain('Get it on Google Play');
 
     for (const file of [
-      '01-yearbook-book',
-      '02-year-stats-photos',
-      '03-yearbooks-list',
-      '04-home-feed',
+      '01-home-feed',
+      '02-yearbook-book',
+      '03-journal-composer',
+      '04-partner-entry',
       '05-milestone-tracker',
       '06-journal-entry-detail-magazine',
-      '07-journal-composer',
-      '08-monthly-recap',
-      '09-partner-entry',
+      '07-monthly-recap',
+      '08-year-stats-photos',
+      '09-yearbooks-list',
       '10-streak',
     ]) {
       expect(markup).toContain(`/images/momtrack/${file}.webp`);
     }
     expect(markup).not.toContain('/images/momtrack/07-cloud-pending.png');
     for (const file of [
-      '01-home-feed',
-      '02-milestone-tracker',
-      '03-journal-entry-detail-magazine',
-      '04-journal-composer',
-      '05-monthly-recap',
-      '06-partner-entry',
-      '07-streak',
-      '08-search',
+      '01-yearbook-book',
+      '02-year-stats-photos',
+      '03-yearbooks-list',
+      '04-home-feed',
+      '07-journal-composer',
+      '08-monthly-recap',
+      '09-partner-entry',
     ]) {
       expect(markup).not.toContain(`/images/momtrack/${file}.webp`);
     }

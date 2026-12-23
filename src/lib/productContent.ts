@@ -50,18 +50,30 @@ export type ProductKeyPoint = {
   description: string;
 };
 
-export type ProductUpNextIconKey = 'quote' | 'ruler' | 'share' | 'composer' | 'tour';
+export type ProductNoteIconKey =
+  | 'quote'
+  | 'ruler'
+  | 'share'
+  | 'recap'
+  | 'tabs'
+  | 'shelf'
+  | 'cake'
+  | 'draft'
+  | 'party'
+  | 'dice'
+  | 'baby';
 
-export type ProductUpNextItem = {
+/** An icon, a title and a few words: a highlight of this release, or something up next. */
+export type ProductNote = {
   title: string;
   description: string;
-  iconKey: ProductUpNextIconKey;
+  iconKey: ProductNoteIconKey;
 };
 
 export type ProductUpNextGroup = {
   heading: string;
   note: string;
-  items: ProductUpNextItem[];
+  items: ProductNote[];
 };
 
 export type ProductPageTheme = {
@@ -78,41 +90,43 @@ type FeatureBlueprint = {
   isNew?: boolean;
 };
 
+/** The public version the features, highlights and screenshots describe. */
+export const PRODUCT_VERSION = '1.4.3';
+
 const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
-  {
-    title: 'Yearbooks',
-    description: (app) =>
-      `Turn a child’s year, or the whole family’s, into a hardcover book. Choose Storybook to tell the year in your own words, or Picture book for mostly photos, in a Scrapbook or Classic look. Flip through it, swap photos, edit the text, and add pages until it feels right. Making the book is free: ${app} gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, and AI features turned on.`,
-    file: '01-yearbook-book',
-    alt: (app) => `${app} yearbook preview, with a taped cover photo of a baby in a bear suit titled Leo’s 2025`,
-    iconKey: 'yearbook',
-    isNew: true,
-  },
-  {
-    title: (parent) => `${parent} Stats`,
-    description: () =>
-      'Your year in numbers, every December and January once you’ve journaled on 14 days that year: the days you showed up, your longest streak, the words you wrote, your top mood, your photos, your firsts, and your crew. Share any card as an image.',
-    file: '02-year-stats-photos',
-    alt: (app, parent) => `${app} ${parent} Stats card counting 486 photos saved this year, shown as a pile of taped polaroids`,
-    iconKey: 'stats',
-    isNew: true,
-  },
-  {
-    title: 'Yearbooks, made together',
-    description: () =>
-      'Share a book with your partner so they can view it or edit it with you, and change your mind any time. Books your partner shares with you sit on your shelf, too.',
-    file: '03-yearbooks-list',
-    alt: (app) => `${app} yearbooks shelf with a book shared with a partner who can edit it, and one shared by the partner`,
-    iconKey: 'together',
-    isNew: true,
-  },
   {
     title: 'A scrapbook family timeline',
     description: () =>
       'Your days, gathered into monthly chapters on a paper scrapbook, with taped polaroids of your kids up top. Link with your partner to share one family timeline, keep any entry private, and pick Compact, Standard, or Large cards.',
-    file: '04-home-feed',
-    alt: (app) => `${app} home timeline with taped polaroids of two children, a yearly recap cover, and the December chapter`,
+    file: '01-home-feed',
+    alt: (app) => `${app} home timeline with taped polaroids of two children and a December entry with a photo of string lights`,
     iconKey: 'timeline',
+  },
+  {
+    title: 'Yearbooks',
+    description: (app) =>
+      `Turn a child’s year, or the whole family’s, into a hardcover book. Choose Storybook to tell the year in your own words, or Picture book for mostly photos, in a Scrapbook or Classic look. Flip through it, swap photos, edit the text, and add pages until it feels right. Making the book is free: ${app} gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, and AI features turned on.`,
+    file: '02-yearbook-book',
+    alt: (app) => `${app} yearbook preview, with a taped cover photo of a baby in a bear suit titled Leo’s 2025`,
+    iconKey: 'yearbook',
+  },
+  {
+    title: 'A composer built for busy hands',
+    description: () =>
+      'Write on lined paper, or tap the mic and dictate while you hold your kid. Photos, mood, people, and milestones now sit in one bar right above the keyboard, and “Add something they said” keeps a quote word for word.',
+    file: '03-journal-composer',
+    alt: (app) => `${app} entry composer with lined paper, a microphone button, an “Add something they said” link, and a bar for photos, mood, people, and milestones`,
+    iconKey: 'composer',
+    isNew: true,
+  },
+  {
+    title: 'Stickers & margin notes',
+    description: () =>
+      'Get a notification when your partner shares a new entry, then react with any of 24 illustrated stickers, or leave a note in the margin in one of four handwriting fonts.',
+    file: '04-partner-entry',
+    alt: (app) => `${app} partner’s entry with sticker reactions on the photo and a handwritten margin note`,
+    iconKey: 'stickers',
+    isNew: true,
   },
   {
     title: 'Milestone Tracker',
@@ -131,28 +145,28 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
     iconKey: 'entry',
   },
   {
-    title: 'A composer built for busy hands',
-    description: () =>
-      'Write on lined paper, or tap the mic and dictate while you hold your kid. Add up to five taped photos, pick a mood, and choose who it’s for. Anyone you name gets tagged for you when you finish.',
-    file: '07-journal-composer',
-    alt: (app) => `${app} entry composer with lined paper, a microphone button, a child picker, and a taped photo`,
-    iconKey: 'composer',
-  },
-  {
     title: 'Monthly recaps',
     description: (app) =>
-      `Each month, ${app} writes a scrapbook recap of your journaling: a taped photo collage, stat stamps, the month’s moods, and the story told in order, plus a card you can share.`,
-    file: '08-monthly-recap',
+      `Each month, ${app} writes a scrapbook recap of your journaling: a taped photo collage, stat stamps, the month’s moods, and the story told in order, plus a card you can share. It needs AI features turned on and at least five entries that month.`,
+    file: '07-monthly-recap',
     alt: (app) => `${app} monthly recap with a taped photo collage, the month’s theme, and stat stamps`,
     iconKey: 'recap',
   },
   {
-    title: 'Stickers & margin notes',
+    title: (parent) => `${parent} Stats`,
     description: () =>
-      'React to your partner’s entries with illustrated stickers, or leave a note in the margin in one of four handwriting fonts.',
-    file: '09-partner-entry',
-    alt: (app) => `${app} partner’s entry with sticker reactions on the photo and a handwritten margin note`,
-    iconKey: 'stickers',
+      'Your year in numbers, every December and January once you’ve journaled on 14 days that year: the days you showed up, your longest streak, the words you wrote, your top mood, your photos, your firsts, and your crew. Share any card as an image.',
+    file: '08-year-stats-photos',
+    alt: (app, parent) => `${app} ${parent} Stats card counting 486 photos saved this year, shown as a pile of taped polaroids`,
+    iconKey: 'stats',
+  },
+  {
+    title: 'Yearbooks, made together',
+    description: () =>
+      'Share a book with your partner so they can view it or edit it with you, and change your mind any time. Books your partner shares with you show up in your list, too.',
+    file: '09-yearbooks-list',
+    alt: (app) => `${app} yearbooks list with a book shared with a partner who can edit it, and one shared by the partner`,
+    iconKey: 'together',
   },
   {
     title: 'Streaks, freezes & celebrations',
@@ -179,6 +193,38 @@ export const DADTRACK_FEATURES: ProductFeature[] = buildFeatures('DadTrack', 'Da
 
 export const MOMTRACK_FEATURES: ProductFeature[] = buildFeatures('MomTrack', 'Mom', 'momtrack');
 
+function buildHighlights(app: string): ProductNote[] {
+  return [
+    {
+      title: 'A door-frame height chart',
+      description:
+        'Add a height, a weight, or both, and watch each kid’s pencil marks climb a door frame. Put everyone on one frame to compare them at the same age. Link with your partner and you see each other’s marks, too. It’s a keepsake, not a growth chart.',
+      iconKey: 'ruler',
+    },
+    {
+      title: 'Things they said',
+      description:
+        'Save the funny and sweet things your kids say, word for word. Each quote sits on the entry as a handwritten slip, and your recaps and yearbooks can use them, too.',
+      iconKey: 'quote',
+    },
+    {
+      title: `Share photos into ${app}`,
+      description: `Pick photos in your camera roll or another app, tap Share, and choose ${app}. An entry opens on the day they were taken, ready for a few words.`,
+      iconKey: 'share',
+    },
+    {
+      title: 'Your year, told back to you',
+      description: `Every January, ${app} writes a recap of the year you just had and pins it to the top of your timeline. It needs AI features turned on and at least 20 entries across four months.`,
+      iconKey: 'recap',
+    },
+  ];
+}
+
+/** What the latest release added, for the section under the hero. */
+export const DADTRACK_HIGHLIGHTS: ProductNote[] = buildHighlights('DadTrack');
+
+export const MOMTRACK_HIGHLIGHTS: ProductNote[] = buildHighlights('MomTrack');
+
 export const PRODUCT_EXTRAS: ProductExtra[] = [
   {
     label: 'Voice-to-text',
@@ -187,7 +233,7 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Up to 5 photos an entry',
-    detail: 'Drag to reorder, high quality by default, and save any of them full size to your camera roll.',
+    detail: 'Tap one to see it full screen, hold and drag to reorder, and save any of them full size to your camera roll.',
     iconKey: 'images',
   },
   {
@@ -197,9 +243,8 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Home screen widgets',
-    detail: 'A photo from this day in an earlier year and your streak, now on paper with handwritten dates.',
+    detail: 'A photo from this day in an earlier year and your streak, on paper with handwritten dates.',
     iconKey: 'widgets',
-    isNew: true,
   },
   {
     label: 'Daily tips',
@@ -222,9 +267,10 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
     iconKey: 'bell',
   },
   {
-    label: 'Made for iPad, too',
-    detail: 'Roomier two-column layouts on iPad and tablets.',
+    label: 'Tablets & foldables',
+    detail: 'Roomier two-column layouts on iPad, tablets, and unfolded foldables.',
     iconKey: 'tablet',
+    isNew: true,
   },
   {
     label: 'Cloud backup & sync',
@@ -276,55 +322,61 @@ export const MOMTRACK_KEY_POINTS: ProductKeyPoint[] = [
   },
 ];
 
-function buildUpNext(app: string): ProductUpNextGroup[] {
-  return [
-    {
-      heading: 'Coming in the next update',
-      note: 'Built, reviewed, and in testing now.',
-      items: [
-        {
-          title: 'Things they said',
-          description:
-            'Save the funny and sweet things your kids say, word for word. Each quote sits on its own slip with who said it and how old they were, and the best ones find their way into your monthly recaps and yearbooks.',
-          iconKey: 'quote',
-        },
-        {
-          title: 'A door-frame height chart',
-          description:
-            'Log a height or weight when you measure, and watch each kid’s pencil marks climb a door frame. Line siblings up at the same age and see the marks your partner adds. It’s a keepsake, not a growth chart.',
-          iconKey: 'ruler',
-        },
-        {
-          title: `Share photos into ${app}`,
-          description: `Pick photos in your camera roll or another app, tap Share, and choose ${app}. They land in that day’s entry, or a new one, ready for a few words.`,
-          iconKey: 'share',
-        },
-      ],
-    },
-    {
-      heading: 'On the workbench',
-      note: 'Being built right now.',
-      items: [
-        {
-          title: 'A quicker composer',
-          description:
-            'The composer’s fold-out cards become one toolbar along the bottom, with your usual moods a tap away and roomy sheets for people, photos, and milestones.',
-          iconKey: 'composer',
-        },
-        {
-          title: 'A first look around Home',
-          description:
-            'A short tour on your first day points out your kids’ photos, search, filters, milestones, and where to write your first entry.',
-          iconKey: 'tour',
-        },
-      ],
-    },
-  ];
-}
-
-export const DADTRACK_UP_NEXT: ProductUpNextGroup[] = buildUpNext('DadTrack');
-
-export const MOMTRACK_UP_NEXT: ProductUpNextGroup[] = buildUpNext('MomTrack');
+/** Unreleased work, the same in both apps. */
+export const PRODUCT_UP_NEXT: ProductUpNextGroup[] = [
+  {
+    heading: 'Coming in 1.5',
+    note: 'Built and in testing now.',
+    items: [
+      {
+        title: 'Tabs along the bottom',
+        description:
+          'Journal, Growing, Books, and Me each get a tab, with New entry in the middle wherever you are. The height chart and milestones move in together under Growing.',
+        iconKey: 'tabs',
+      },
+      {
+        title: 'A shelf for your books',
+        description: 'Your yearbooks stand on a wooden shelf, with your recaps right underneath.',
+        iconKey: 'shelf',
+      },
+      {
+        title: 'Big days on the timeline',
+        description:
+          'Birthdays stretch across the page as a stitched ribbon. Smaller pennants mark ages, your 100th entry, and each year of journaling.',
+        iconKey: 'cake',
+      },
+      {
+        title: 'Drafts that save themselves',
+        description:
+          'If you get pulled away from a new entry, your words and photos are waiting the next time you tap New entry.',
+        iconKey: 'draft',
+      },
+    ],
+  },
+  {
+    heading: 'On the workbench',
+    note: 'Just built, and getting a last polish.',
+    items: [
+      {
+        title: 'Birthday mornings',
+        description:
+          'On your child’s birthday, Journal hangs bunting, puts a party hat on their photo, and brings back an entry from around their last birthday, if you wrote one.',
+        iconKey: 'party',
+      },
+      {
+        title: 'Surprise me',
+        description: 'Once your journal has some history, roll the die and an older memory drops onto the page.',
+        iconKey: 'dice',
+      },
+      {
+        title: 'A welcome for a new baby',
+        description:
+          'Add a newborn and get quick ways to write the first entry, note their weight and length, and mark who just became a big brother or sister.',
+        iconKey: 'baby',
+      },
+    ],
+  },
+];
 
 export const DADTRACK_PAGE_THEME: ProductPageTheme = {
   brand: 'dadtrack',
