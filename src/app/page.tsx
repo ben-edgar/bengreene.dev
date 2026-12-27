@@ -90,7 +90,7 @@ export default function Home() {
                 name="DadTrack"
                 href="/dadtrack"
                 availability="Live on iOS &amp; Android"
-                description="A dad-focused parenting journal with a shared family timeline, partner sharing, voice journaling, monthly recaps, a door-frame height chart, and a hardcover yearbook of your year, with cloud-backed memories that are easy to revisit."
+                description="A parenting journal for dads. Jot down a few lines, add a photo, share it with your partner, and turn the year into a hardcover book."
                 screenshot="/images/dadtrack/01-home-feed.webp"
                 screenshotAlt="DadTrack home timeline, with taped polaroids of two children"
               >
@@ -108,7 +108,7 @@ export default function Home() {
                 name="MomTrack"
                 href="/momtrack"
                 availability="Live on iOS"
-                description="A mom-focused companion with the same shared family timeline, partner sharing, voice journaling, height chart, yearbooks, and memory-keeping foundation."
+                description="The same journal, made for moms. Keep the little things, share them with your partner, and turn the year into a hardcover book."
                 screenshot="/images/momtrack/01-home-feed.webp"
                 screenshotAlt="MomTrack home timeline, with taped polaroids of two children"
                 tone="momtrack"

@@ -162,6 +162,20 @@ describe('MomTrack product route', () => {
 
     for (const file of [
       '01-home-feed',
+      '02-journal-entry-detail-magazine',
+      '03-monthly-recap',
+      '04-yearbook-book',
+      '05-partner-entry',
+      '06-milestone-tracker',
+      '07-year-stats-streak',
+      '08-journal-composer',
+      '09-height-chart',
+      '10-cloud-all-synced',
+    ]) {
+      expect(markup).toContain(`/images/momtrack/${file}.webp`);
+    }
+    expect(markup).not.toContain('/images/momtrack/07-cloud-pending.png');
+    for (const file of [
       '02-yearbook-book',
       '03-journal-composer',
       '04-partner-entry',
@@ -172,25 +186,12 @@ describe('MomTrack product route', () => {
       '09-yearbooks-list',
       '10-streak',
     ]) {
-      expect(markup).toContain(`/images/momtrack/${file}.webp`);
-    }
-    expect(markup).not.toContain('/images/momtrack/07-cloud-pending.png');
-    for (const file of [
-      '01-yearbook-book',
-      '02-year-stats-photos',
-      '03-yearbooks-list',
-      '04-home-feed',
-      '07-journal-composer',
-      '08-monthly-recap',
-      '09-partner-entry',
-    ]) {
       expect(markup).not.toContain(`/images/momtrack/${file}.webp`);
     }
 
-    expect(markup).toContain(
-      'A journal that remembers the moments, the moods, and who you spent them with.',
-    );
-    expect(markup).toContain('MomTrack helps moms capture everyday moments');
+    expect(markup).toContain('Their childhood, one day at a time.');
+    expect(markup).toContain('MomTrack is the mom journal for the days you don’t want to forget.');
+    expect(markup).toContain('/images/momtrack/books-shelf.webp');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open A scrapbook family timeline screenshot"');
     expect(markup).toContain('Why MomTrack is different');
@@ -211,7 +212,7 @@ describe('MomTrack product route', () => {
     );
   });
 
-  it('renders the paper sheet, the extras and the up-next list', () => {
+  it('renders the paper sheet, the extras and what is coming soon', () => {
     const markup = renderToStaticMarkup(<MomTrack />);
 
     expect(markup).toContain('page-sheet');
@@ -221,10 +222,11 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('Find a memory');
     expect(markup).toContain('Mom Stats');
     expect(markup).not.toContain('Dad Stats');
-    expect(markup).toContain('Up next');
-    expect(markup).toContain('What I’m building for MomTrack right now.');
-    expect(markup).toContain('Share photos into MomTrack');
-    expect(markup).not.toContain('Share photos into DadTrack');
+    expect(markup).toContain('New in 1.5');
+    expect(markup).toContain('Coming soon');
+    expect(markup).toContain('Your journal, on the web');
+    expect(markup).not.toContain('Up next');
+    expect(markup).not.toContain('/images/dadtrack/');
     expect(markup).not.toContain('/images/shared/yearbook-cover-photo.webp');
     expect(markup).not.toContain('Smarter recaps');
     expect(markup).not.toContain('A refreshed look');

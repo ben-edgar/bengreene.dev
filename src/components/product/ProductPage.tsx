@@ -2,20 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import {
-  Baby,
-  Cake,
-  CalendarHeart,
-  Dices,
-  FilePen,
-  Library,
-  PanelBottom,
-  PartyPopper,
-  Quote,
-  Ruler,
-  Share,
-  type LucideIcon,
-} from 'lucide-react';
+import { Cake, Dices, FilePen, Laptop, Library, PanelBottom, Ruler, type LucideIcon } from 'lucide-react';
 
 import { Header } from '@/components/Header';
 import { ImageLightbox } from '@/components/ImageLightbox';
@@ -30,7 +17,7 @@ import {
   type ProductNote,
   type ProductNoteIconKey,
   type ProductPageTheme,
-  type ProductUpNextGroup,
+  type ProductScreenshot,
 } from '@/lib/productContent';
 import { FeatureExplorer } from './FeatureExplorer';
 import { PhoneFrame } from './PhoneFrame';
@@ -44,10 +31,12 @@ export type ProductPageConfig = {
   lead: string;
   /** What the latest release added, shown under the hero. */
   highlights: ProductNote[];
+  /** Shown beside the highlights. */
+  highlightScreenshot: ProductScreenshot;
   features: ProductFeature[];
   extras: ProductExtra[];
   keyPoints: ProductKeyPoint[];
-  upNext: ProductUpNextGroup[];
+  comingSoon: ProductNote;
   faq: ProductFaqItem[];
   /** The other app, linked from the download section. */
   sisterApp: { prompt: string; name: string; href: string };
@@ -70,10 +59,11 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     tagline,
     lead,
     highlights,
+    highlightScreenshot,
     features,
     extras,
     keyPoints,
-    upNext,
+    comingSoon,
     faq,
     sisterApp,
     feedbackHref,
@@ -101,7 +91,11 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     setCurrentImageIndex((prev) => (prev - 1 + features.length) % features.length);
   };
 
-  const [heroFront, heroBackLeft, , , heroBackRight] = features;
+  // The timeline, flanked by the yearbook and the height chart.
+  const heroFront = features[0];
+  const heroBackLeft = features[3];
+  const heroBackRight = features[8];
+  const ComingSoonIcon = NOTE_ICONS[comingSoon.iconKey];
 
   return (
     <div data-brand={theme.brand} className="flex min-h-screen flex-col">
@@ -155,13 +149,18 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           </div>
         </section>
 
-        {/* New in this release, led by the height chart's door frame */}
+        {/* New in this release, led by the book shelf */}
         <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
-          <div className="grid items-center gap-12 md:grid-cols-[minmax(0,220px)_1fr] md:gap-16">
-            <DoorFrame />
+          <div className="grid items-center gap-12 md:grid-cols-[minmax(0,260px)_1fr] md:gap-16">
+            <PhoneFrame
+              src={getAssetPath(highlightScreenshot.image)}
+              alt={highlightScreenshot.alt}
+              sizes="260px"
+              className="order-last mx-auto w-full max-w-[240px] md:order-none md:max-w-none"
+            />
             <div>
               <h2 className="font-display text-4xl md:text-5xl">New in {PRODUCT_VERSION}</h2>
-              <p className="mt-2 text-on-cloth-muted">For the little things you’ll want back later.</p>
+              <p className="mt-2 text-on-cloth-muted">Everything in your journal gets a place of its own.</p>
               <NoteList notes={highlights} className="mt-8 grid gap-x-12 gap-y-7 lg:grid-cols-2" />
             </div>
           </div>
@@ -186,18 +185,19 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           </div>
         </section>
 
-        {/* Up next */}
-        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
-          <h2 className="font-display text-4xl md:text-5xl">Up next</h2>
-          <p className="mt-2 text-on-cloth-muted">What I’m building for {name} right now.</p>
-          <div className="mt-10 grid gap-12 md:grid-cols-2">
-            {upNext.map((group) => (
-              <div key={group.heading} className="border-t border-on-cloth/20 pt-5">
-                <h3 className="font-display text-3xl">{group.heading}</h3>
-                <p className="mt-1 text-sm text-on-cloth-faint">{group.note}</p>
-                <NoteList notes={group.items} className="mt-5 space-y-5" />
-              </div>
-            ))}
+        {/* Coming soon */}
+        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8" aria-labelledby="coming-soon">
+          <div className="grid gap-x-12 gap-y-6 border-t border-on-cloth/20 pt-8 md:grid-cols-[1fr_2fr]">
+            <h2 id="coming-soon" className="font-display text-4xl md:text-5xl">
+              Coming soon
+            </h2>
+            <div>
+              <h3 className="flex items-start gap-3 font-display text-3xl leading-tight">
+                <ComingSoonIcon className="mt-1.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
+                {comingSoon.title}
+              </h3>
+              <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-on-cloth-muted">{comingSoon.description}</p>
+            </div>
           </div>
         </section>
 
@@ -260,17 +260,13 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
 }
 
 const NOTE_ICONS: Record<ProductNoteIconKey, LucideIcon> = {
-  quote: Quote,
-  ruler: Ruler,
-  share: Share,
-  recap: CalendarHeart,
   tabs: PanelBottom,
   shelf: Library,
+  ruler: Ruler,
   cake: Cake,
-  draft: FilePen,
-  party: PartyPopper,
   dice: Dices,
-  baby: Baby,
+  draft: FilePen,
+  laptop: Laptop,
 };
 
 function NoteList({ notes, className }: { notes: ProductNote[]; className: string }) {
@@ -290,48 +286,5 @@ function NoteList({ notes, className }: { notes: ProductNote[]; className: strin
         );
       })}
     </ul>
-  );
-}
-
-const PENCIL_MARKS = [
-  { top: '24%', label: 'Mia, 3' },
-  { top: '37%', label: 'Mia, 2' },
-  { top: '58%', label: 'Leo, 1' },
-  { top: '70%', label: 'Leo, 6 mo' },
-];
-
-/**
- * A door frame drawn in CSS, with pencil marks climbing the trim, to stand in
- * for the height chart.
- */
-function DoorFrame() {
-  return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-[200px] md:max-w-none">
-      <div className="relative aspect-[3/5] rotate-[-2deg] overflow-hidden rounded-sm bg-paper shadow-[0_30px_50px_-20px_rgba(0,0,0,0.8)]">
-        {/* Painted wall */}
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.018)_0px,rgba(0,0,0,0.018)_1px,transparent_1px,transparent_4px)]" />
-
-        {/* Door trim, with grain and a shadow where it meets the wall */}
-        <div className="absolute inset-y-0 left-[10%] w-[24%] bg-[linear-gradient(90deg,#b8956a_0%,#dcc197_30%,#e6cfa6_55%,#cfb184_85%,#a98559_100%)] shadow-[4px_0_8px_-4px_rgba(0,0,0,0.35)]">
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(120,80,40,0.08)_0px,rgba(120,80,40,0.08)_1px,transparent_1px,transparent_5px)]" />
-        </div>
-
-        {/* Baseboard */}
-        <div className="absolute inset-x-0 bottom-0 h-[6%] bg-[linear-gradient(180deg,#e6cfa6,#c4a577)] shadow-[0_-2px_6px_-3px_rgba(0,0,0,0.35)]" />
-
-        {PENCIL_MARKS.map((mark, index) => (
-          <div key={mark.label} className="absolute left-[8%] right-[6%] flex items-center" style={{ top: mark.top }}>
-            <span className={`h-[2px] rounded-full bg-[#3d3a36]/75 ${index % 2 === 0 ? 'w-[34%]' : 'w-[31%]'}`} />
-            <span
-              className={`ml-[6%] whitespace-nowrap font-hand text-[clamp(1.1rem,2.2vw,1.5rem)] leading-none text-ink ${
-                index % 2 === 0 ? 'rotate-[-3deg]' : 'rotate-[2deg]'
-              }`}
-            >
-              {mark.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

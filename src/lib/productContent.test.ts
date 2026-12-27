@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -7,29 +9,46 @@ import {
   MOMTRACK_FEATURES,
   MOMTRACK_KEY_POINTS,
   MOMTRACK_PAGE_THEME,
-  DADTRACK_HIGHLIGHTS,
-  MOMTRACK_HIGHLIGHTS,
-  PRODUCT_UP_NEXT,
+  DADTRACK_HIGHLIGHT_SCREENSHOT,
+  MOMTRACK_HIGHLIGHT_SCREENSHOT,
+  DADTRACK_FAQ,
+  MOMTRACK_FAQ,
+  PRODUCT_COMING_SOON,
   PRODUCT_EXTRAS,
+  PRODUCT_HIGHLIGHTS,
 } from './productContent';
 import * as constants from './constants';
 import * as productContent from './productContent';
 
 const featureTitles = (parent: string) => [
   'A scrapbook family timeline',
+  'Scrapbook entry pages',
+  'Monthly & yearly recaps',
   'Yearbooks',
-  'A composer built for busy hands',
   'Stickers & margin notes',
   'Milestone Tracker',
-  'Scrapbook entry pages',
-  'Monthly recaps',
   `${parent} Stats`,
-  'Yearbooks, made together',
-  'Streaks, freezes & celebrations',
+  'A composer built for busy hands',
+  'A door-frame height chart',
+  'Safe, private, and yours',
 ];
 
+// The App Store's order for 1.5.
 const SCREENSHOT_FILES = [
   '01-home-feed',
+  '02-journal-entry-detail-magazine',
+  '03-monthly-recap',
+  '04-yearbook-book',
+  '05-partner-entry',
+  '06-milestone-tracker',
+  '07-year-stats-streak',
+  '08-journal-composer',
+  '09-height-chart',
+  '10-cloud-all-synced',
+];
+
+// The 1.4.3 names, whose numbering this release replaced.
+const RETIRED_SCREENSHOT_FILES = [
   '02-yearbook-book',
   '03-journal-composer',
   '04-partner-entry',
@@ -41,17 +60,6 @@ const SCREENSHOT_FILES = [
   '10-streak',
 ];
 
-// The 1.4.2 names, whose numbering this release replaced.
-const RETIRED_SCREENSHOT_FILES = [
-  '01-yearbook-book',
-  '02-year-stats-photos',
-  '03-yearbooks-list',
-  '04-home-feed',
-  '07-journal-composer',
-  '08-monthly-recap',
-  '09-partner-entry',
-];
-
 describe('product content', () => {
   it('defines the MomTrack App Store URL', () => {
     expect(constants.MOMTRACK_APP_STORE_URL).toBe(
@@ -59,41 +67,73 @@ describe('product content', () => {
     );
   });
 
-  it('uses ten DadTrack features with the 1.4.3 webp screenshots', () => {
+  it('uses ten DadTrack features with the 1.5 webp screenshots', () => {
     expect(DADTRACK_FEATURES.map((feature) => feature.title)).toEqual(featureTitles('Dad'));
     expect(DADTRACK_FEATURES.map((feature) => feature.image)).toEqual(
       SCREENSHOT_FILES.map((file) => `/images/dadtrack/${file}.webp`),
     );
-    expect(DADTRACK_FEATURES[6].description).toContain('DadTrack writes a scrapbook recap');
-    expect(DADTRACK_FEATURES[1].description).toContain('DadTrack gives you print-ready files');
+    expect(DADTRACK_FEATURES[2].description).toContain('DadTrack tells your month back to you');
+    expect(DADTRACK_FAQ[3].answer).toContain('Make your book in DadTrack');
   });
 
-  it('only claims what every user of the public 1.4.3 build can see', () => {
-    for (const features of [DADTRACK_FEATURES, MOMTRACK_FEATURES]) {
-      const recap = features.find((feature) => feature.image.endsWith('07-monthly-recap.webp'));
-      const stickers = features.find((feature) => feature.image.endsWith('04-partner-entry.webp'));
-      const yearbook = features.find((feature) => feature.image.endsWith('02-yearbook-book.webp'));
-      const stats = features.find((feature) => feature.image.endsWith('08-year-stats-photos.webp'));
-      expect(`${recap?.title} ${recap?.description}`).not.toMatch(/yearly/i);
-      // Partner notifications for new entries arrived in 1.4.3.
-      expect(stickers?.description).toContain('Get a notification when your partner shares a new entry');
+  it('keeps the short copy honest about what turns a feature on', () => {
+    for (const [features, faq] of [
+      [DADTRACK_FEATURES, DADTRACK_FAQ],
+      [MOMTRACK_FEATURES, MOMTRACK_FAQ],
+    ] as const) {
+      const byFile = (file: string) => features.find((feature) => feature.image.endsWith(`${file}.webp`));
+      const recap = byFile('03-monthly-recap');
+      const yearbook = byFile('04-yearbook-book');
+      const stats = byFile('07-year-stats-streak');
+      const heights = byFile('09-height-chart');
+      const printing = faq.find((item) => item.question === 'How do I print a yearbook?');
+      // Recaps need AI on, and the yearly one only appears in January.
+      expect(recap?.description).toContain('Turn on AI features');
+      expect(recap?.description).toContain('Every January');
       // The app makes print files and points to Lulu; it does not sell or ship a book.
-      expect(yearbook?.description).toContain('order a copy from Lulu');
+      expect(yearbook?.description).toContain('order a printed copy from Lulu');
       expect(yearbook?.description).not.toMatch(/order (it )?in the app|we ship/i);
+      expect(printing?.answer).toContain('cloud backup and AI features turned on');
       // Stats are only in the app in December and January.
       expect(stats?.description).toContain('every December and January');
-      expect(stats?.description).toContain('14 days');
+      // The height chart is a keepsake, never medical advice.
+      expect(heights?.description).not.toMatch(/percentile|healthy|growth curve/i);
     }
   });
 
-  it('flags the features 1.4.3 changed as new', () => {
+  it('stays short enough to skim', () => {
+    const words = (text: string) => text.split(/\s+/).length;
+    const tooLong = (texts: string[], limit: number) => texts.filter((text) => words(text) > limit);
+
+    for (const features of [DADTRACK_FEATURES, MOMTRACK_FEATURES]) {
+      expect(tooLong(features.map((feature) => feature.description), 40)).toEqual([]);
+    }
+    expect(tooLong([...PRODUCT_HIGHLIGHTS, PRODUCT_COMING_SOON].map((note) => note.description), 22)).toEqual([]);
+    expect(tooLong(PRODUCT_EXTRAS.map((extra) => extra.detail), 12)).toEqual([]);
+    expect(tooLong([...DADTRACK_KEY_POINTS, ...MOMTRACK_KEY_POINTS].map((point) => point.description), 22)).toEqual([]);
+    expect(tooLong([...DADTRACK_FAQ, ...MOMTRACK_FAQ].map((item) => item.answer), 32)).toEqual([]);
+  });
+
+  it('flags the features 1.5 changed as new', () => {
     const newTitles = (features: typeof DADTRACK_FEATURES) =>
       features.filter((feature) => feature.isNew).map((feature) => feature.title);
+    const expected = ['A scrapbook family timeline', 'Monthly & yearly recaps', 'A composer built for busy hands'];
 
-    expect(newTitles(DADTRACK_FEATURES)).toEqual(['A composer built for busy hands', 'Stickers & margin notes']);
-    expect(newTitles(MOMTRACK_FEATURES)).toEqual(['A composer built for busy hands', 'Stickers & margin notes']);
+    expect(newTitles(DADTRACK_FEATURES)).toEqual(expected);
+    expect(newTitles(MOMTRACK_FEATURES)).toEqual(expected);
     // Non-new features omit the key entirely.
     expect('isNew' in DADTRACK_FEATURES[9]).toBe(false);
+  });
+
+  it('ships a file for every screenshot', () => {
+    const images = [
+      ...DADTRACK_FEATURES,
+      ...MOMTRACK_FEATURES,
+      DADTRACK_HIGHLIGHT_SCREENSHOT,
+      MOMTRACK_HIGHLIGHT_SCREENSHOT,
+    ].map((entry) => entry.image);
+
+    expect(images.filter((image) => !existsSync(join(process.cwd(), 'public', image)))).toEqual([]);
   });
 
   it('gives every feature descriptive alt text', () => {
@@ -112,8 +152,8 @@ describe('product content', () => {
       SCREENSHOT_FILES.map((file) => `/images/momtrack/${file}.webp`),
     );
     expect(MOMTRACK_FEATURES.map((feature) => feature.title)).toEqual(featureTitles('Mom'));
-    expect(MOMTRACK_FEATURES[6].description).toContain('MomTrack writes a scrapbook recap');
-    expect(MOMTRACK_FEATURES[7].alt).toContain('MomTrack Mom Stats');
+    expect(MOMTRACK_FEATURES[2].description).toContain('MomTrack tells your month back to you');
+    expect(MOMTRACK_FEATURES[6].alt).toContain('MomTrack Mom Stats');
     expect(MOMTRACK_FEATURES.some((feature) => /DadTrack|Dad Stats/.test(`${feature.title} ${feature.description} ${feature.alt}`))).toBe(false);
   });
 
@@ -124,7 +164,7 @@ describe('product content', () => {
     expect(allImages.some((image) => image.includes('cloud-pending'))).toBe(false);
   });
 
-  it('does not reference the retired 1.4.2 screenshot files', () => {
+  it('does not reference the retired 1.4.3 screenshot files', () => {
     const allImages = [
       ...DADTRACK_FEATURES,
       ...MOMTRACK_FEATURES,
@@ -147,7 +187,7 @@ describe('product content', () => {
       'Multiple kids',
       'Smart reminders',
       'Tablets & foldables',
-      'Cloud backup & sync',
+      'Streaks & freezes',
       'Find a memory',
       'Export anytime',
     ]);
@@ -156,36 +196,40 @@ describe('product content', () => {
     expect(PRODUCT_EXTRAS.filter((extra) => extra.isNew).map((extra) => extra.iconKey)).toEqual(['tablet']);
   });
 
-  it('highlights what 1.4.3 added, in each app’s own name', () => {
-    for (const [highlights, app, other] of [
-      [DADTRACK_HIGHLIGHTS, 'DadTrack', 'MomTrack'],
-      [MOMTRACK_HIGHLIGHTS, 'MomTrack', 'DadTrack'],
-    ] as const) {
-      expect(highlights.map((note) => note.title)).toEqual([
-        'A door-frame height chart',
-        'Things they said',
-        `Share photos into ${app}`,
-        'Your year, told back to you',
-      ]);
-      expect(JSON.stringify(highlights)).not.toContain(other);
-      // The height chart is a keepsake, never medical advice.
-      expect(highlights[0].description).not.toMatch(/percentile|healthy|growth curve/i);
-      // The yearly recap only appears in January, and only with AI on and enough entries.
-      expect(highlights[3].description).toContain('Every January');
-      expect(highlights[3].description).toContain('AI features turned on and at least 20 entries');
-    }
+  it('highlights what 1.5 added, beside each app’s own book shelf', () => {
+    expect(PRODUCT_HIGHLIGHTS.map((note) => note.title)).toEqual([
+      'Four tabs',
+      'Books on a shelf',
+      'Growing',
+      'Big days',
+      'Surprise me',
+      'Drafts that wait for you',
+    ]);
+    // One list serves both pages, so it names neither app.
+    expect(JSON.stringify(PRODUCT_HIGHLIGHTS)).not.toMatch(/DadTrack|MomTrack/);
+    expect(DADTRACK_HIGHLIGHT_SCREENSHOT).toMatchObject({
+      image: '/images/dadtrack/books-shelf.webp',
+      alt: expect.stringContaining('DadTrack Books tab'),
+    });
+    expect(MOMTRACK_HIGHLIGHT_SCREENSHOT).toMatchObject({
+      image: '/images/momtrack/books-shelf.webp',
+      alt: expect.stringContaining('MomTrack Books tab'),
+    });
   });
 
-  it('lists only unreleased work as up next', () => {
-    expect(PRODUCT_UP_NEXT.map((group) => group.heading)).toEqual(['Coming in 1.5', 'On the workbench']);
+  it('teases the web version as the one thing coming soon, without an address', () => {
+    expect(PRODUCT_COMING_SOON.description).toMatch(/web version of your journal/);
+    expect(PRODUCT_COMING_SOON.description).toContain('add entries and edit your yearbooks from anywhere');
+    expect(JSON.stringify(PRODUCT_COMING_SOON)).not.toMatch(/https?:|\.dev|\.com|DadTrack|MomTrack/);
 
-    const items = PRODUCT_UP_NEXT.flatMap((group) => group.items);
-    expect(new Set(items.map((item) => item.iconKey)).size).toBe(items.length);
+    const shipped = [...PRODUCT_HIGHLIGHTS, ...DADTRACK_FEATURES].map((entry) => entry.title);
+    expect(shipped).not.toContain(PRODUCT_COMING_SOON.title);
+  });
 
-    const shipped = [...DADTRACK_HIGHLIGHTS, ...DADTRACK_FEATURES].map((entry) => entry.title);
-    expect(items.filter((item) => shipped.includes(item.title))).toEqual([]);
-    // One list serves both pages, so it names neither app.
-    expect(JSON.stringify(items)).not.toMatch(/DadTrack|MomTrack/);
+  it('no longer promises no tracking, now that 1.5 counts which features get used', () => {
+    expect(
+      JSON.stringify([DADTRACK_KEY_POINTS, MOMTRACK_KEY_POINTS, DADTRACK_FAQ, MOMTRACK_FAQ]),
+    ).not.toMatch(/no tracking/i);
   });
 
   it('defines DadTrack key points with the private-by-default copy', () => {
@@ -193,7 +237,7 @@ describe('product content', () => {
       expect.arrayContaining([
         expect.objectContaining({
           title: 'Private by default',
-          description: expect.stringContaining('Local-first with no ads and no tracking'),
+          description: expect.stringContaining('Your journal stays on your phone until you choose'),
         }),
       ]),
     );
@@ -207,7 +251,7 @@ describe('product content', () => {
         }),
         expect.objectContaining({
           title: 'Private by default',
-          description: expect.stringContaining('sees your photos only to make a yearbook, and only if you say yes'),
+          description: expect.stringContaining('back it up, share it, or use AI features'),
         }),
       ]),
     );
@@ -218,9 +262,9 @@ describe('product content', () => {
     expect(MOMTRACK_PAGE_THEME.brand).toBe('momtrack');
   });
 
-  it('no longer claims AI never sees photos, now that yearbooks can send them', () => {
+  it('never promises AI sees your photos only with your say, since a partner’s yearbook can include them', () => {
     for (const point of [...DADTRACK_KEY_POINTS, ...MOMTRACK_KEY_POINTS]) {
-      expect(point.description).not.toContain('never your photos');
+      expect(point.description).not.toMatch(/never your photos|only if you say yes/);
     }
   });
 

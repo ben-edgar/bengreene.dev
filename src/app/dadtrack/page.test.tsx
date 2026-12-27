@@ -82,16 +82,29 @@ describe('DadTrack page', () => {
     const markup = renderToStaticMarkup(<DadTrack />);
 
     expect(markup).toContain('The dad journaling app');
-    expect(markup).toContain(
-      'A journal that remembers the moments, the moods, and who you spent them with.',
-    );
-    expect(markup).toContain('DadTrack helps dads capture everyday moments');
+    expect(markup).toContain('Their childhood, one day at a time.');
+    expect(markup).toContain('DadTrack is the dad journal for the days you don’t want to forget.');
+    expect(markup).toContain('/images/dadtrack/books-shelf.webp');
     expect(markup).not.toContain(
       'Voice journaling, daily tips, monthly recaps, cloud backup, and streak celebrations',
     );
 
     for (const file of [
       '01-home-feed',
+      '02-journal-entry-detail-magazine',
+      '03-monthly-recap',
+      '04-yearbook-book',
+      '05-partner-entry',
+      '06-milestone-tracker',
+      '07-year-stats-streak',
+      '08-journal-composer',
+      '09-height-chart',
+      '10-cloud-all-synced',
+    ]) {
+      expect(markup).toContain(`/images/dadtrack/${file}.webp`);
+    }
+    expect(markup).not.toContain('/images/dadtrack/07-cloud-pending.png');
+    for (const file of [
       '02-yearbook-book',
       '03-journal-composer',
       '04-partner-entry',
@@ -102,18 +115,6 @@ describe('DadTrack page', () => {
       '09-yearbooks-list',
       '10-streak',
     ]) {
-      expect(markup).toContain(`/images/dadtrack/${file}.webp`);
-    }
-    expect(markup).not.toContain('/images/dadtrack/07-cloud-pending.png');
-    for (const file of [
-      '01-yearbook-book',
-      '02-year-stats-photos',
-      '03-yearbooks-list',
-      '04-home-feed',
-      '07-journal-composer',
-      '08-monthly-recap',
-      '09-partner-entry',
-    ]) {
       expect(markup).not.toContain(`/images/dadtrack/${file}.webp`);
     }
     expect(markup).not.toContain('/images/dadtrack/05-search.png');
@@ -122,9 +123,10 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Milestone Tracker');
     expect(markup).toContain('Find a memory');
     expect(markup).toContain('Dad Stats');
-    expect(markup).toContain('Yearbooks, made together');
+    expect(markup).toContain('A door-frame height chart');
     expect(markup).toContain('a hardcover yearbook you can hold');
-    expect(markup).toContain('Local-first with no ads and no tracking');
+    expect(markup).toContain('Your journal stays on your phone until you choose');
+    expect(markup).not.toContain('no tracking');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).toContain('href="/feedback"');
     expect(markup).toContain('Share your thoughts');
@@ -135,7 +137,7 @@ describe('DadTrack page', () => {
 
     expect(markup).toContain('page-sheet');
     expect(markup).toContain('What’s included');
-    expect(markup).toContain('Ten screens from version 1.4.3, as they look on an iPhone today.');
+    expect(markup).toContain('A look inside version 1.5.');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open Yearbooks screenshot"');
     expect(markup).toContain('Tap to enlarge');
@@ -145,7 +147,7 @@ describe('DadTrack page', () => {
     expect(markup).not.toContain('md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]');
   });
 
-  it('renders the extras, the differentiators, the up-next list and the download CTA', () => {
+  it('renders the extras, the differentiators, what is coming soon and the download CTA', () => {
     const markup = renderToStaticMarkup(<DadTrack />);
 
     expect(markup).toContain('Also in the box');
@@ -154,13 +156,11 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Export anytime');
 
     expect(markup).toContain('Why DadTrack is different');
-    expect(markup).not.toContain('Coming soon');
-    expect(markup).toContain('Up next');
-    expect(markup).toContain('What I’m building for DadTrack right now.');
-    expect(markup).toContain('Coming in 1.5');
-    expect(markup).toContain('On the workbench');
-    expect(markup).toContain('Tabs along the bottom');
-    expect(markup).toContain('Surprise me');
+    expect(markup).toContain('Coming soon');
+    expect(markup).toContain('Your journal, on the web');
+    expect(markup).not.toContain('Up next');
+    expect(markup).not.toContain('Coming in 1.5');
+    expect(markup).not.toContain('On the workbench');
     expect(markup).not.toContain('Turn a year of your journal into a printed hardcover book.');
     expect(markup).not.toContain('/images/shared/yearbook-cover-photo.webp');
     expect(markup).not.toContain('Smarter recaps');
@@ -177,14 +177,14 @@ describe('DadTrack page', () => {
     expect(markup).toContain('"@type":"FAQPage"');
   });
 
-  it('leads with what 1.4.3 added, ahead of the full feature list', () => {
+  it('leads with what 1.5 added, ahead of the full feature list', () => {
     const markup = renderToStaticMarkup(<DadTrack />);
-    const highlights = markup.slice(markup.indexOf('New in 1.4.3'), markup.indexOf('What’s included'));
+    const highlights = markup.slice(markup.indexOf('New in 1.5'), markup.indexOf('What’s included'));
 
-    expect(highlights).toContain('A door-frame height chart');
-    expect(highlights).toContain('Things they said');
-    expect(highlights).toContain('Share photos into DadTrack');
-    expect(highlights).toContain('Your year, told back to you');
+    expect(highlights).toContain('Four tabs');
+    expect(highlights).toContain('Books on a shelf');
+    expect(highlights).toContain('Big days');
+    expect(highlights).toContain('Surprise me');
   });
 
   it('answers common questions and links to MomTrack', () => {
