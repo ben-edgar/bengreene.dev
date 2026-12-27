@@ -111,7 +111,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Yearbooks',
     description: (app) =>
-      `Turn a child’s year, or the whole family’s, into a hardcover book you can print. Choose Storybook or Picture book, in a Scrapbook or Classic look, then flip through it, swap photos, edit the text, and add pages. Share it with your partner to view or edit together. Making the book is free: ${app} gives you print-ready files and step-by-step instructions to order a copy from Lulu, a book printing site. Yearbooks need an account, cloud backup, and AI features turned on.`,
+      `Turn a child’s year, or the whole family’s, into a hardcover book you can print. Choose Storybook or Picture book, in a Scrapbook or Classic look, then flip through it, swap photos, edit the text, and add pages. Share it with your partner to view or edit together. Making the book is free: ${app} gives you print-ready files and step-by-step instructions to order a copy from Lulu, a book printing site. Yearbooks need an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos.`,
     file: '04-yearbook-book',
     alt: (app) => `${app} yearbook preview, with a taped cover photo of a baby in a bear suit titled Leo’s 2025`,
     iconKey: 'yearbook',
@@ -160,7 +160,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Safe, private, and yours',
     description: () =>
-      'Your journal lives on your phone. Turn on cloud backup to keep a copy, photos and all, and bring everything back on a new phone. Or skip the cloud and export a full backup file whenever you want.',
+      'Your journal lives on your phone. Turn on cloud backup to keep a copy, photos and all, and bring your entries and photos back on a new phone. Or skip the cloud and export a full backup file whenever you want.',
     file: '10-cloud-all-synced',
     alt: (app) => `${app} Me tab with cloud backup showing everything is backed up, above a card for sharing with a partner`,
     iconKey: 'cloud',
@@ -204,18 +204,18 @@ export const PRODUCT_HIGHLIGHTS: ProductNote[] = [
   {
     title: 'Big days',
     description:
-      'Birthdays and ages are marked on your timeline. On a birthday morning, there’s bunting at the top of the page and a party hat on their photo. When a new baby joins the family, a welcome helps you write the first entry.',
+      'Birthdays and ages are marked on your timeline. On a birthday morning, there’s bunting at the top of the page and a party hat on their photo. Add a newborn, and a welcome helps you write their first entry.',
     iconKey: 'cake',
   },
   {
     title: 'Surprise me',
-    description: 'Once your journal has some history, tap the die and an older memory drops onto the page.',
+    description: 'Once you have ten entries, tap the die and an older memory drops onto the page.',
     iconKey: 'dice',
   },
   {
     title: 'Drafts that wait for you',
     description:
-      'If you get pulled away from a new entry, your words and photos are there the next time you tap New entry.',
+      'If you get pulled away from a new entry, your words and photos are still on your phone the next time you tap New entry.',
     iconKey: 'draft',
   },
 ];
@@ -245,7 +245,7 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'People & groups',
-    detail: 'Tag who was there. Anyone you name gets tagged automatically.',
+    detail: 'Tag who was there. People you’ve added get tagged when you name them.',
     iconKey: 'users',
   },
   {
@@ -281,7 +281,7 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Streaks & freezes',
-    detail: 'Every seven days you journal earns a freeze, so one missed day doesn’t end your streak.',
+    detail: 'Every seven days you journal earns a freeze, up to three, so one missed day doesn’t end your streak.',
     iconKey: 'flame',
   },
   {
@@ -291,7 +291,7 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Export anytime',
-    detail: 'Complete backups to portable .dtb files.',
+    detail: 'Save your whole journal to a portable .dtb file.',
     iconKey: 'fileArchive',
   },
 ];
@@ -308,7 +308,7 @@ export const DADTRACK_KEY_POINTS: ProductKeyPoint[] = [
   {
     title: 'Private by default',
     description:
-      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees your photos only to make a yearbook, and only if you say yes. Usage counts never include what you write, and you can turn them off.',
+      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees photos only for yearbooks, and only when the person making the book says yes. If your partner uses AI, it can read the entries you share with them. Usage counts never include what you write, and you can turn them off.',
   },
 ];
 
@@ -325,7 +325,7 @@ export const MOMTRACK_KEY_POINTS: ProductKeyPoint[] = [
   {
     title: 'Private by default',
     description:
-      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees your photos only to make a yearbook, and only if you say yes. Usage counts never include what you write, and you can turn them off.',
+      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees photos only for yearbooks, and only when the person making the book says yes. If your partner uses AI, it can read the entries you share with them. Usage counts never include what you write, and you can turn them off.',
   },
 ];
 
@@ -376,11 +376,11 @@ function buildFaq(app: string, sister: { question: string; answer: string }): Pr
     },
     {
       question: `Is my ${app} journal private?`,
-      answer: `Yes, by default. ${app} is local-first, with no ads. AI stays off until you turn it on, and cloud backup and partner sharing are there only when you want them. The app can count which features get used, never what you write, and you can turn that off in Settings.`,
+      answer: `Yes, by default. ${app} is local-first, with no ads. AI stays off until you turn it on, and cloud backup and partner sharing are there only when you want them. If your partner uses AI, it can read the entries you share with them, and see their photos if your partner allows that for a yearbook. The app can count which features get used, never what you write, and you can turn that off in Settings.`,
     },
     {
       question: 'How do I print a yearbook?',
-      answer: `${app} turns a child’s year, or the whole family’s, into a hardcover book you can flip through and edit. It gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, and AI features turned on.`,
+      answer: `${app} turns a child’s year, or the whole family’s, into a hardcover book you can flip through and edit. It gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos.`,
     },
     {
       question: 'Does it work with more than one kid?',

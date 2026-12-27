@@ -90,7 +90,9 @@ describe('product content', () => {
       // The app makes print files and points to Lulu; it does not sell or ship a book.
       expect(yearbook?.description).toContain('order a copy from Lulu');
       expect(yearbook?.description).not.toMatch(/order (it )?in the app|we ship/i);
-      expect(yearbook?.description).toContain('an account, cloud backup, and AI features turned on');
+      expect(yearbook?.description).toContain(
+        'an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos',
+      );
       // Stats are only in the app in December and January.
       expect(stats?.description).toContain('every December and January');
       expect(stats?.description).toContain('14 days');
@@ -211,6 +213,17 @@ describe('product content', () => {
     expect(shipped).not.toContain(PRODUCT_COMING_SOON.title);
   });
 
+  it('says a partner’s AI can read shared entries, so consent is not only yours', () => {
+    for (const [points, faq] of [
+      [DADTRACK_KEY_POINTS, DADTRACK_FAQ],
+      [MOMTRACK_KEY_POINTS, MOMTRACK_FAQ],
+    ] as const) {
+      const privacy = faq.find((item) => item.question.endsWith('journal private?'));
+      expect(points[2].description).toContain('If your partner uses AI, it can read the entries you share with them.');
+      expect(privacy?.answer).toContain('If your partner uses AI, it can read the entries you share with them');
+    }
+  });
+
   it('no longer promises no tracking, now that 1.5 counts which features get used', () => {
     expect(
       JSON.stringify([DADTRACK_KEY_POINTS, MOMTRACK_KEY_POINTS, DADTRACK_FAQ, MOMTRACK_FAQ]),
@@ -239,7 +252,7 @@ describe('product content', () => {
         }),
         expect.objectContaining({
           title: 'Private by default',
-          description: expect.stringContaining('sees your photos only to make a yearbook, and only if you say yes'),
+          description: expect.stringContaining('only when the person making the book says yes'),
         }),
       ]),
     );
