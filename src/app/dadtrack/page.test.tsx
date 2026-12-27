@@ -125,7 +125,7 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Dad Stats');
     expect(markup).toContain('A door-frame height chart');
     expect(markup).toContain('a hardcover yearbook you can hold');
-    expect(markup).toContain('Local-first with no ads.');
+    expect(markup).toContain('Your journal stays on your phone until you choose');
     expect(markup).not.toContain('no tracking');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).toContain('href="/feedback"');
@@ -137,7 +137,7 @@ describe('DadTrack page', () => {
 
     expect(markup).toContain('page-sheet');
     expect(markup).toContain('What’s included');
-    expect(markup).toContain('Ten screens from version 1.5, as they look on an iPhone today.');
+    expect(markup).toContain('A look inside version 1.5.');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open Yearbooks screenshot"');
     expect(markup).toContain('Tap to enlarge');

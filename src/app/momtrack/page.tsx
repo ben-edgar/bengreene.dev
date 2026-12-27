@@ -27,7 +27,7 @@ export default function MomTrack() {
     availability: 'Available now on the App Store.',
     tagline: 'Their childhood, one day at a time.',
     lead:
-      'MomTrack is the mom journal for the days you don’t want to forget. Jot down a few lines, add a photo, and keep who was there, what they said, and the firsts. Share one family timeline with your partner, keep any entry just for you, and at the end of the year, turn it all into a hardcover yearbook you can hold.',
+      'MomTrack is the mom journal for the days you don’t want to forget. Jot down a few lines, add a photo, and keep who was there, what they said, and the firsts. At the end of the year, turn it all into a hardcover yearbook you can hold.',
     highlights: PRODUCT_HIGHLIGHTS,
     highlightScreenshot: MOMTRACK_HIGHLIGHT_SCREENSHOT,
     features: MOMTRACK_FEATURES,

@@ -85,7 +85,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'A scrapbook family timeline',
     description: () =>
-      'Your days, gathered into monthly chapters on a paper scrapbook, with birthdays, ages, and your 100th entry marked along the way. Link with your partner to share one family timeline, keep any entry private, and pick Compact, Standard, or Large cards.',
+      'Your days, gathered into monthly scrapbook chapters, with birthdays marked along the way. Link with your partner to share one family timeline.',
     file: '01-home-feed',
     alt: (app) => `${app} Journal tab with taped polaroids of two children and a December entry with a photo of string lights`,
     iconKey: 'timeline',
@@ -94,7 +94,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Scrapbook entry pages',
     description: () =>
-      'Every memory gets its own page, with photos taped up as polaroids and your words on ruled paper. Then scroll down to look back at what you wrote a month, three months, or a year ago.',
+      'Every memory gets its own page, with taped-up photos and your words on ruled paper. Scroll down to see what you wrote a month or a year ago.',
     file: '02-journal-entry-detail-magazine',
     alt: (app) => `${app} journal entry shown as a taped polaroid above a ruled note card`,
     iconKey: 'entry',
@@ -102,7 +102,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Monthly & yearly recaps',
     description: (app) =>
-      `Each month, ${app} tells your month back to you as one story, hard days included, with a taped photo collage and a card you can share. Every January, it does the same for the whole year. Recaps need AI features turned on, plus at least five entries for a month, or 20 across four months for a year.`,
+      `Turn on AI features, and ${app} tells your month back to you as a story, with your photos and a card to share. Every January, it tells the whole year.`,
     file: '03-monthly-recap',
     alt: (app) => `${app} monthly recap with a taped photo collage, the month’s theme, and stat stamps`,
     iconKey: 'recap',
@@ -110,8 +110,8 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   },
   {
     title: 'Yearbooks',
-    description: (app) =>
-      `Turn a child’s year, or the whole family’s, into a hardcover book you can print. Choose Storybook or Picture book, in a Scrapbook or Classic look, then flip through it, swap photos, edit the text, and add pages. Share it with your partner to view or edit together. Making the book is free: ${app} gives you print-ready files and step-by-step instructions to order a copy from Lulu, a book printing site. Yearbooks need an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos.`,
+    description: () =>
+      'Turn a child’s year, or the whole family’s, into a hardcover book. Pick a style, swap photos, edit the words, and work on it with your partner. It’s free to make, and you can order a printed copy from Lulu.',
     file: '04-yearbook-book',
     alt: (app) => `${app} yearbook preview, with a taped cover photo of a baby in a bear suit titled Leo’s 2025`,
     iconKey: 'yearbook',
@@ -119,7 +119,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Stickers & margin notes',
     description: () =>
-      'Get a notification when your partner shares a new entry, then react with any of 24 illustrated stickers, or leave a note in the margin in one of four handwriting fonts.',
+      'React to your partner’s entries with a sticker, or leave a handwritten note in the margin.',
     file: '05-partner-entry',
     alt: (app) => `${app} partner’s entry with sticker reactions on the photo and a handwritten margin note`,
     iconKey: 'stickers',
@@ -127,7 +127,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Milestone Tracker',
     description: () =>
-      'Keep first steps, first snow, and whatever else matters to your family as a wall of polaroids. It’s a keepsake, not a checklist: nothing expires or goes overdue. Add your own, or let AI find milestones you already wrote about.',
+      'First steps, first snow, whatever matters to your family. It’s a keepsake, not a checklist, so nothing is ever overdue.',
     file: '06-milestone-tracker',
     alt: (app) => `${app} Milestone Tracker showing kept moments as captioned polaroids`,
     iconKey: 'milestone',
@@ -135,7 +135,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: (parent) => `${parent} Stats`,
     description: () =>
-      'Your year in numbers, every December and January once you’ve journaled on 14 days that year: the days you showed up, your longest streak, the words you wrote, your top mood, your photos, your firsts, and your crew. Share any card as an image.',
+      'Your year in numbers, every December and January: your longest streak, your top mood, your crew, and more. Share any card you like.',
     file: '07-year-stats-streak',
     alt: (app, parent) => `${app} ${parent} Stats card for a longest streak of 112 days in a row, with a flame above a winding trail of dots`,
     iconKey: 'stats',
@@ -143,7 +143,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'A composer built for busy hands',
     description: () =>
-      'Write on lined paper, or tap the mic and dictate while you hold your kid. “Add something they said” keeps a quote word for word, and you can add a new person or mood without leaving the page. Get pulled away, and your draft waits for you.',
+      'Jot a few lines, or tap the mic and talk while you hold your kid. Save the funny things they say, word for word. If you get pulled away, your draft waits for you.',
     file: '08-journal-composer',
     alt: (app) => `${app} entry composer with lined paper, a microphone button, an “Add something they said” link, and a bar for photos, mood, people, and milestones`,
     iconKey: 'composer',
@@ -152,7 +152,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'A door-frame height chart',
     description: () =>
-      'Add a height, a weight, or both, and watch each kid’s pencil marks climb a door frame that moves with you. Put everyone on one frame to compare them at the same age. Link with your partner and you see each other’s marks, too. It’s a keepsake, not a growth chart.',
+      'Mark each kid’s height on a door frame that moves with you, and see how they compare at the same age.',
     file: '09-height-chart',
     alt: (app) => `${app} height chart with pencil marks climbing a door frame, from newborn to 3 years old`,
     iconKey: 'ruler',
@@ -160,7 +160,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'Safe, private, and yours',
     description: () =>
-      'Your journal lives on your phone. Turn on cloud backup to keep a copy, photos and all, and bring your entries and photos back on a new phone. Or skip the cloud and export a full backup file whenever you want.',
+      'Your journal lives on your phone. Turn on cloud backup to keep it safe, photos and all, and bring it back on a new phone.',
     file: '10-cloud-all-synced',
     alt: (app) => `${app} Me tab with cloud backup showing everything is backed up, above a card for sharing with a partner`,
     iconKey: 'cloud',
@@ -186,36 +186,36 @@ export const MOMTRACK_FEATURES: ProductFeature[] = buildFeatures('MomTrack', 'Mo
 export const PRODUCT_HIGHLIGHTS: ProductNote[] = [
   {
     title: 'Four tabs',
-    description: 'Journal, Growing, Books, and Me are each one tap away, with New entry in the middle.',
+    description: 'Journal, Growing, Books, and Me are each one tap away.',
     iconKey: 'tabs',
   },
   {
     title: 'Books on a shelf',
     description:
-      'Your yearbooks stand on a wooden shelf. Tap a cover and it swings open. Your recaps are right below, a year to a page.',
+      'Your yearbooks stand on a wooden shelf, with your recaps right below. Tap a cover and it swings open.',
     iconKey: 'shelf',
   },
   {
     title: 'Growing',
     description:
-      'The height chart and milestones share one tab. With more than one kid, tap Everyone to see them all together.',
+      'The height chart and milestones live together, for one kid or all of them.',
     iconKey: 'ruler',
   },
   {
     title: 'Big days',
     description:
-      'Birthdays and ages are marked on your timeline. On a birthday morning, there’s bunting at the top of the page and a party hat on their photo. Add a newborn, and a welcome helps you write their first entry.',
+      'Birthdays get bunting, a party hat, and a ribbon on your timeline. New babies get a welcome, too.',
     iconKey: 'cake',
   },
   {
     title: 'Surprise me',
-    description: 'Once you have ten entries, tap the die and an older memory drops onto the page.',
+    description: 'Tap the die and an older memory drops onto the page.',
     iconKey: 'dice',
   },
   {
     title: 'Drafts that wait for you',
     description:
-      'If you get pulled away from a new entry, your words and photos are still on your phone the next time you tap New entry.',
+      'Get pulled away mid-entry? Your words and photos will be waiting.',
     iconKey: 'draft',
   },
 ];
@@ -240,58 +240,58 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Up to 5 photos an entry',
-    detail: 'Share them in from your camera roll or another app, drag to reorder, and save any of them full size.',
+    detail: 'Share them straight in from your camera roll.',
     iconKey: 'images',
   },
   {
     label: 'People & groups',
-    detail: 'Tag who was there. People you’ve added get tagged when you name them.',
+    detail: 'Tag who was there, one by one or all at once.',
     iconKey: 'users',
   },
   {
     label: 'Home screen widgets',
-    detail: 'A photo from this day in an earlier year and your streak, on paper with handwritten dates.',
+    detail: 'Your streak, and a photo from this day in an earlier year.',
     iconKey: 'widgets',
   },
   {
     label: 'Daily tips',
-    detail: 'Personalized to your own entries, with history and favorites.',
+    detail: 'Parenting ideas based on what you write.',
     iconKey: 'sparkles',
   },
   {
     label: 'Custom moods',
-    detail: 'Track how you’re feeling with tags you define.',
+    detail: 'Track how you’re feeling, in your own words.',
     iconKey: 'smile',
   },
   {
     label: 'Multiple kids',
-    detail: 'Per-child and family streaks and timelines.',
+    detail: 'A timeline and streak for each, and one for the family.',
     iconKey: 'baby',
   },
   {
     label: 'Smart reminders',
-    detail: 'Photo prompts during your together-time windows.',
+    detail: 'Photo prompts for when you’re with your kids.',
     iconKey: 'bell',
   },
   {
     label: 'Tablets & foldables',
-    detail: 'Two-column layouts on iPad, tablets, and unfolded foldables, now for New entry, too.',
+    detail: 'Roomy two-column layouts that use the whole screen.',
     iconKey: 'tablet',
     isNew: true,
   },
   {
     label: 'Streaks & freezes',
-    detail: 'Every seven days you journal earns a freeze, up to three, so one missed day doesn’t end your streak.',
+    detail: 'Keep your streak going, with freezes for the days you miss.',
     iconKey: 'flame',
   },
   {
     label: 'Find a memory',
-    detail: 'Search your words, then narrow by child, mood, person, or date.',
+    detail: 'Search by word, child, mood, person, or date.',
     iconKey: 'search',
   },
   {
     label: 'Export anytime',
-    detail: 'Save your whole journal to a portable .dtb file.',
+    detail: 'Save your whole journal to a file you keep.',
     iconKey: 'fileArchive',
   },
 ];
@@ -299,16 +299,16 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
 export const DADTRACK_KEY_POINTS: ProductKeyPoint[] = [
   {
     title: 'Dad-focused',
-    description: 'Built for dads, by a dad. Speaks in your voice and emphasizes bonding and memory-keeping.',
+    description: 'Built by a dad, for dads who don’t want to forget the little things.',
   },
   {
-    title: 'Low effort, high impact',
-    description: 'Snap a photo, dictate with voice, jot a feeling. Over time, build a rich memory archive effortlessly.',
+    title: 'A few lines is plenty',
+    description: 'Snap a photo, say a few words, and you’re done. Years from now, you’ll be glad you wrote it.',
   },
   {
     title: 'Private by default',
     description:
-      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees photos only for yearbooks, and only when the person making the book says yes. If your partner uses AI, it can read the entries you share with them. Usage counts never include what you write, and you can turn them off.',
+      'No ads. Your journal stays on your phone until you choose to back it up, share it, or use AI features.',
   },
 ];
 
@@ -316,16 +316,16 @@ export const MOMTRACK_KEY_POINTS: ProductKeyPoint[] = [
   {
     title: 'Mom-focused',
     description:
-      'Built by a dad for his wife, and for moms everywhere. Speaks in your voice and emphasizes bonding and memory-keeping.',
+      'Built by a dad for his wife, and for every mom who doesn’t want to forget the little things.',
   },
   {
-    title: 'Low effort, high impact',
-    description: 'Snap a photo, dictate with voice, jot a feeling. Over time, build a rich memory archive effortlessly.',
+    title: 'A few lines is plenty',
+    description: 'Snap a photo, say a few words, and you’re done. Years from now, you’ll be glad you wrote it.',
   },
   {
     title: 'Private by default',
     description:
-      'Local-first with no ads. AI stays off until you turn it on. It reads your text, and sees photos only for yearbooks, and only when the person making the book says yes. If your partner uses AI, it can read the entries you share with them. Usage counts never include what you write, and you can turn them off.',
+      'No ads. Your journal stays on your phone until you choose to back it up, share it, or use AI features.',
   },
 ];
 
@@ -333,7 +333,7 @@ export const MOMTRACK_KEY_POINTS: ProductKeyPoint[] = [
 export const PRODUCT_COMING_SOON: ProductNote = {
   title: 'Your journal, on the web',
   description:
-    'I’m building a web version of the journal, so you can add entries and edit your yearbooks from anywhere.',
+    'A web version of your journal is on the way, so you can add entries and edit your yearbooks from anywhere.',
   iconKey: 'laptop',
 };
 
@@ -367,25 +367,25 @@ function buildFaq(app: string, sister: { question: string; answer: string }): Pr
   return [
     {
       question: `Is ${app} free?`,
-      answer: `Yes. ${app} is free to download, with no ads. Making a yearbook is free too. You only pay Lulu if you order a printed copy.`,
+      answer: `Yes. ${app} is free, with no ads. Yearbooks are free to make, too. You only pay if you order a printed copy.`,
     },
     {
       question: 'Can my partner and I share one journal?',
       answer:
-        'Yes. Link with your partner to share one family timeline, react to each other’s entries with stickers and margin notes, and keep any entry private. You can make a yearbook together, too.',
+        'Yes. Link with your partner to share one family timeline and make yearbooks together. You can still keep any entry just for you.',
     },
     {
       question: `Is my ${app} journal private?`,
-      answer: `Yes, by default. ${app} is local-first, with no ads. AI stays off until you turn it on, and cloud backup and partner sharing are there only when you want them. If your partner uses AI, it can read the entries you share with them, and see their photos if your partner allows that for a yearbook. The app can count which features get used, never what you write, and you can turn that off in Settings.`,
+      answer: 'Yes. Your journal stays on your phone until you choose to back it up, share it, or use AI features. There are no ads.',
     },
     {
       question: 'How do I print a yearbook?',
-      answer: `${app} turns a child’s year, or the whole family’s, into a hardcover book you can flip through and edit. It gives you print-ready files and step-by-step instructions to order a copy from Lulu. Yearbooks need an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos.`,
+      answer: `Make your book in ${app}, then follow the steps to order a hardcover copy from Lulu, a book printing site. You’ll need cloud backup and AI features turned on.`,
     },
     {
       question: 'Does it work with more than one kid?',
       answer:
-        'Yes. Each child gets their own timeline and streak alongside the family’s, and a yearbook can cover one child or the whole family.',
+        'Yes. Each child gets their own timeline, and a yearbook can cover one child or the whole family.',
     },
     sister,
   ];
@@ -393,10 +393,10 @@ function buildFaq(app: string, sister: { question: string; answer: string }): Pr
 
 export const DADTRACK_FAQ: ProductFaqItem[] = buildFaq('DadTrack', {
   question: 'Is there a version for moms?',
-  answer: 'Yes. MomTrack has the same features, written for moms, and it’s on the App Store.',
+  answer: 'Yes. MomTrack has the same features, made for moms. It’s on the App Store.',
 });
 
 export const MOMTRACK_FAQ: ProductFaqItem[] = buildFaq('MomTrack', {
   question: 'Is MomTrack on Android?',
-  answer: 'MomTrack is on the App Store for iPhone and iPad. Its sister app, DadTrack, is on both iOS and Android.',
+  answer: 'MomTrack is for iPhone and iPad. Its sister app, DadTrack, is on Android, too.',
 });

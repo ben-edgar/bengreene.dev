@@ -73,32 +73,45 @@ describe('product content', () => {
       SCREENSHOT_FILES.map((file) => `/images/dadtrack/${file}.webp`),
     );
     expect(DADTRACK_FEATURES[2].description).toContain('DadTrack tells your month back to you');
-    expect(DADTRACK_FEATURES[3].description).toContain('DadTrack gives you print-ready files');
+    expect(DADTRACK_FAQ[3].answer).toContain('Make your book in DadTrack');
   });
 
-  it('states the conditions on what 1.5 does', () => {
-    for (const features of [DADTRACK_FEATURES, MOMTRACK_FEATURES]) {
+  it('keeps the short copy honest about what turns a feature on', () => {
+    for (const [features, faq] of [
+      [DADTRACK_FEATURES, DADTRACK_FAQ],
+      [MOMTRACK_FEATURES, MOMTRACK_FAQ],
+    ] as const) {
       const byFile = (file: string) => features.find((feature) => feature.image.endsWith(`${file}.webp`));
       const recap = byFile('03-monthly-recap');
       const yearbook = byFile('04-yearbook-book');
       const stats = byFile('07-year-stats-streak');
       const heights = byFile('09-height-chart');
-      // Recaps need AI on and enough entries; the yearly one only appears in January.
+      const printing = faq.find((item) => item.question === 'How do I print a yearbook?');
+      // Recaps need AI on, and the yearly one only appears in January.
+      expect(recap?.description).toContain('Turn on AI features');
       expect(recap?.description).toContain('Every January');
-      expect(recap?.description).toContain('AI features turned on');
-      expect(recap?.description).toContain('five entries for a month, or 20 across four months');
       // The app makes print files and points to Lulu; it does not sell or ship a book.
-      expect(yearbook?.description).toContain('order a copy from Lulu');
+      expect(yearbook?.description).toContain('order a printed copy from Lulu');
       expect(yearbook?.description).not.toMatch(/order (it )?in the app|we ship/i);
-      expect(yearbook?.description).toContain(
-        'an account, cloud backup, AI features turned on, and a year with entries in at least three months and 20 photos',
-      );
+      expect(printing?.answer).toContain('cloud backup and AI features turned on');
       // Stats are only in the app in December and January.
       expect(stats?.description).toContain('every December and January');
-      expect(stats?.description).toContain('14 days');
       // The height chart is a keepsake, never medical advice.
       expect(heights?.description).not.toMatch(/percentile|healthy|growth curve/i);
     }
+  });
+
+  it('stays short enough to skim', () => {
+    const words = (text: string) => text.split(/\s+/).length;
+    const tooLong = (texts: string[], limit: number) => texts.filter((text) => words(text) > limit);
+
+    for (const features of [DADTRACK_FEATURES, MOMTRACK_FEATURES]) {
+      expect(tooLong(features.map((feature) => feature.description), 40)).toEqual([]);
+    }
+    expect(tooLong([...PRODUCT_HIGHLIGHTS, PRODUCT_COMING_SOON].map((note) => note.description), 22)).toEqual([]);
+    expect(tooLong(PRODUCT_EXTRAS.map((extra) => extra.detail), 12)).toEqual([]);
+    expect(tooLong([...DADTRACK_KEY_POINTS, ...MOMTRACK_KEY_POINTS].map((point) => point.description), 22)).toEqual([]);
+    expect(tooLong([...DADTRACK_FAQ, ...MOMTRACK_FAQ].map((item) => item.answer), 32)).toEqual([]);
   });
 
   it('flags the features 1.5 changed as new', () => {
@@ -205,7 +218,7 @@ describe('product content', () => {
   });
 
   it('teases the web version as the one thing coming soon, without an address', () => {
-    expect(PRODUCT_COMING_SOON.description).toContain('a web version of the journal');
+    expect(PRODUCT_COMING_SOON.description).toMatch(/web version of your journal/);
     expect(PRODUCT_COMING_SOON.description).toContain('add entries and edit your yearbooks from anywhere');
     expect(JSON.stringify(PRODUCT_COMING_SOON)).not.toMatch(/https?:|\.dev|\.com|DadTrack|MomTrack/);
 
@@ -213,24 +226,10 @@ describe('product content', () => {
     expect(shipped).not.toContain(PRODUCT_COMING_SOON.title);
   });
 
-  it('says a partner’s AI can read shared entries, so consent is not only yours', () => {
-    for (const [points, faq] of [
-      [DADTRACK_KEY_POINTS, DADTRACK_FAQ],
-      [MOMTRACK_KEY_POINTS, MOMTRACK_FAQ],
-    ] as const) {
-      const privacy = faq.find((item) => item.question.endsWith('journal private?'));
-      expect(points[2].description).toContain('If your partner uses AI, it can read the entries you share with them.');
-      expect(privacy?.answer).toContain('If your partner uses AI, it can read the entries you share with them');
-    }
-  });
-
   it('no longer promises no tracking, now that 1.5 counts which features get used', () => {
     expect(
       JSON.stringify([DADTRACK_KEY_POINTS, MOMTRACK_KEY_POINTS, DADTRACK_FAQ, MOMTRACK_FAQ]),
     ).not.toMatch(/no tracking/i);
-    for (const points of [DADTRACK_KEY_POINTS, MOMTRACK_KEY_POINTS]) {
-      expect(points[2].description).toContain('Usage counts never include what you write, and you can turn them off.');
-    }
   });
 
   it('defines DadTrack key points with the private-by-default copy', () => {
@@ -238,7 +237,7 @@ describe('product content', () => {
       expect.arrayContaining([
         expect.objectContaining({
           title: 'Private by default',
-          description: expect.stringContaining('Local-first with no ads.'),
+          description: expect.stringContaining('Your journal stays on your phone until you choose'),
         }),
       ]),
     );
@@ -252,7 +251,7 @@ describe('product content', () => {
         }),
         expect.objectContaining({
           title: 'Private by default',
-          description: expect.stringContaining('only when the person making the book says yes'),
+          description: expect.stringContaining('back it up, share it, or use AI features'),
         }),
       ]),
     );
@@ -263,9 +262,9 @@ describe('product content', () => {
     expect(MOMTRACK_PAGE_THEME.brand).toBe('momtrack');
   });
 
-  it('no longer claims AI never sees photos, now that yearbooks can send them', () => {
+  it('never promises AI sees your photos only with your say, since a partner’s yearbook can include them', () => {
     for (const point of [...DADTRACK_KEY_POINTS, ...MOMTRACK_KEY_POINTS]) {
-      expect(point.description).not.toContain('never your photos');
+      expect(point.description).not.toMatch(/never your photos|only if you say yes/);
     }
   });
 

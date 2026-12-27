@@ -119,6 +119,6 @@ describe('FeatureExplorer', () => {
     expect(markup).not.toMatch(/Find a memory<span[^>]*>New</);
     expect(markup).not.toMatch(/height chart<span[^>]*>New</);
     expect(markup).not.toMatch(/Voice-to-text<span[^>]*>New</);
-    expect(markup).toContain('Ten screens from version 1.5, as they look on an iPhone today.');
+    expect(markup).toContain('A look inside version 1.5.');
   });
 });
