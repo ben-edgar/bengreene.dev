@@ -96,7 +96,7 @@ describe('FeatureExplorer', () => {
   });
 
   it('draws feature icons as lucide glyphs, once per layout', () => {
-    expect(render().match(/lucide-flame/g)).toHaveLength(2);
+    expect(render().match(/lucide-ruler/g)).toHaveLength(2);
   });
 
   it('shows the "New" tag exactly for the isNew features and extras', () => {
@@ -104,7 +104,7 @@ describe('FeatureExplorer', () => {
     const newFeatures = DADTRACK_FEATURES.filter((feature) => feature.isNew);
     const newExtras = PRODUCT_EXTRAS.filter((extra) => extra.isNew);
 
-    expect(newFeatures).toHaveLength(2);
+    expect(newFeatures).toHaveLength(3);
     expect(newExtras).toHaveLength(1);
 
     // Each new feature is tagged in the desktop list and the mobile rail; each new extra once.
@@ -117,8 +117,8 @@ describe('FeatureExplorer', () => {
 
     // Features and extras that are not new never carry the tag.
     expect(markup).not.toMatch(/Find a memory<span[^>]*>New</);
-    expect(markup).not.toMatch(/Monthly recaps<span[^>]*>New</);
+    expect(markup).not.toMatch(/height chart<span[^>]*>New</);
     expect(markup).not.toMatch(/Voice-to-text<span[^>]*>New</);
-    expect(markup).toContain('Ten screens from version 1.4.3, as they look on an iPhone today.');
+    expect(markup).toContain('Ten screens from version 1.5, as they look on an iPhone today.');
   });
 });

@@ -19,6 +19,7 @@ import {
   Mic,
   NotebookPen,
   PenLine,
+  Ruler,
   Search,
   Sparkles,
   SmilePlus,
@@ -26,7 +27,6 @@ import {
   Sticker,
   Tablet,
   Users,
-  UsersRound,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -43,15 +43,14 @@ import { PHONE_OUTLINE_RADIUS, PhoneFrame } from './PhoneFrame';
 const FEATURE_ICONS: Record<ProductFeatureIconKey, LucideIcon> = {
   yearbook: BookOpen,
   stats: ChartColumn,
-  together: UsersRound,
   timeline: BookHeart,
   milestone: Star,
   entry: NotebookPen,
   composer: PenLine,
   recap: CalendarHeart,
   stickers: Sticker,
-  streak: Flame,
-  search: Search,
+  ruler: Ruler,
+  cloud: Cloud,
 };
 
 const EXTRA_ICONS: Record<ProductExtraIconKey, LucideIcon> = {
@@ -64,7 +63,7 @@ const EXTRA_ICONS: Record<ProductExtraIconKey, LucideIcon> = {
   baby: Baby,
   bell: BellRing,
   tablet: Tablet,
-  cloud: Cloud,
+  flame: Flame,
   search: Search,
   fileArchive: FileArchive,
 };

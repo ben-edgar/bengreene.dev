@@ -217,7 +217,7 @@ export const PRINT_GUIDE_TROUBLE: { question: string; answer: string }[] = [
   {
     question: 'The links don’t open anymore',
     answer:
-      'Download links work for up to 7 days. For new ones, open the yearbook in the app, tap Order from Lulu, then Send to my computer. The app keeps the print files for 30 days. After that, the yearbook preview shows Rebuild files. Rebuilding is free.',
+      'Download links work for up to 7 days. For new ones, open the yearbook in the app, tap Print, then Send to my computer. The app keeps the print files for 30 days. After that, the yearbook preview shows Rebuild files. Rebuilding is free.',
   },
   {
     question: 'Lulu shows a warning',
