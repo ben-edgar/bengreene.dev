@@ -76,6 +76,7 @@ vi.mock('@/lib/storeLinks', async () => {
 });
 
 import DadTrack from './page';
+import { DADTRACK_FAQ } from '@/lib/productContent';
 
 describe('DadTrack page', () => {
   it('renders the refreshed product story and every screenshot', () => {
@@ -200,5 +201,13 @@ describe('DadTrack page', () => {
     expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Let me know<\/a>/);
     expect(markup).toContain('Free, private, no ads. On iOS and Android.');
     expect(markup).toMatch(/<a [^>]*href="\/momtrack"[^>]*>MomTrack<\/a>/);
+  });
+
+  it('shows every FAQ answer in full, matching the structured data', () => {
+    const markup = renderToStaticMarkup(<DadTrack />);
+    const questions = markup.slice(markup.indexOf('Common questions'));
+    const visible = [...questions.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map((match) => match[1].replace(/<[^>]+>/g, ''));
+
+    expect(visible).toEqual(DADTRACK_FAQ.map((item) => item.answer));
   });
 });

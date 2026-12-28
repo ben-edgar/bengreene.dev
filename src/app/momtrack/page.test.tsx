@@ -68,6 +68,7 @@ vi.mock('@/components/Header', () => ({
 
 import MomTrackLayout, { metadata } from './layout';
 import MomTrack from './page';
+import { MOMTRACK_FAQ } from '@/lib/productContent';
 import {
   MOMTRACK_APP_STORE_URL,
   MOMTRACK_SHARE_IMAGE,
@@ -241,5 +242,13 @@ describe('MomTrack product route', () => {
 
     expect(markup).not.toContain('polaroid-even');
     expect(markup).not.toContain('min-w-0 truncate');
+  });
+
+  it('shows every FAQ answer in full, matching the structured data', () => {
+    const markup = renderToStaticMarkup(<MomTrack />);
+    const questions = markup.slice(markup.indexOf('Common questions'));
+    const visible = [...questions.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map((match) => match[1].replace(/<[^>]+>/g, ''));
+
+    expect(visible).toEqual(MOMTRACK_FAQ.map((item) => item.answer));
   });
 });
