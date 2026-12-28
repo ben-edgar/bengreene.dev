@@ -50,7 +50,7 @@ export default function DadTrack() {
     name: 'DadTrack',
     theme: DADTRACK_PAGE_THEME,
     eyebrow: 'The dad journaling app',
-    availability: 'Available now on iOS and Android.',
+    availability: 'Free, private, no ads. On iOS and Android.',
     tagline: 'Their childhood, one day at a time.',
     lead:
       'DadTrack is the dad journal for the days you don’t want to forget. Jot down a few lines, add a photo, and keep who was there, what they said, and the firsts. At the end of the year, turn it all into a hardcover yearbook you can hold.',

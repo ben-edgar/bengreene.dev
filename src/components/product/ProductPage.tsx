@@ -14,6 +14,7 @@ import {
   type ProductFaqItem,
   type ProductFeature,
   type ProductKeyPoint,
+  type ProductLink,
   type ProductNote,
   type ProductNoteIconKey,
   type ProductPageTheme,
@@ -22,11 +23,15 @@ import {
 import { FeatureExplorer } from './FeatureExplorer';
 import { PhoneFrame } from './PhoneFrame';
 
+const TEXT_LINK = 'text-accent underline underline-offset-4 hover:text-on-cloth';
+
 export type ProductPageConfig = {
   name: string;
   theme: ProductPageTheme;
   eyebrow: string;
   availability: string;
+  /** A link under the availability line, such as a way to ask for another platform. */
+  request?: ProductLink;
   tagline: string;
   lead: string;
   /** What the latest release added, shown under the hero. */
@@ -56,6 +61,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     theme,
     eyebrow,
     availability,
+    request,
     tagline,
     lead,
     highlights,
@@ -120,6 +126,13 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
               <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-on-cloth-muted">{lead}</p>
               <div className="mt-8 flex flex-wrap gap-3">{renderStoreCtas('hero-')}</div>
               <p className="mt-4 text-sm text-on-cloth-faint">{availability}</p>
+              {request ? (
+                <p className="mt-2 text-sm">
+                  <Link href={request.href} className={TEXT_LINK}>
+                    {request.label}
+                  </Link>
+                </p>
+              ) : null}
             </div>
 
             <div className="relative mx-auto h-[430px] w-full max-w-[380px] sm:h-[500px] sm:max-w-[440px] lg:h-[620px] lg:max-w-[540px]">
@@ -210,7 +223,14 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
             {faq.map((item) => (
               <div key={item.question} className="border-t border-on-cloth/20 pt-5">
                 <dt className="font-display text-[1.75rem] leading-tight">{item.question}</dt>
-                <dd className="mt-3 max-w-[60ch] leading-relaxed text-on-cloth-muted">{item.answer}</dd>
+                <dd className="mt-3 max-w-[60ch] leading-relaxed text-on-cloth-muted">
+                  {item.answer}
+                  {item.link ? (
+                    <Link href={item.link.href} className={`mt-2 block w-fit ${TEXT_LINK}`}>
+                      {item.link.label}
+                    </Link>
+                  ) : null}
+                </dd>
               </div>
             ))}
           </dl>
@@ -224,13 +244,13 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
               <p className="mt-3 text-lg text-on-cloth-muted">{downloadLine}</p>
               <p className="mt-3 text-on-cloth-muted">
                 {feedbackPrefix ? `${feedbackPrefix} ` : null}
-                <Link href={feedbackHref} className="text-accent underline underline-offset-4 hover:text-on-cloth">
+                <Link href={feedbackHref} className={TEXT_LINK}>
                   {feedbackLinkLabel}
                 </Link>
               </p>
               <p className="mt-2 text-on-cloth-muted">
                 {sisterApp.prompt}{' '}
-                <Link href={sisterApp.href} className="text-accent underline underline-offset-4 hover:text-on-cloth">
+                <Link href={sisterApp.href} className={TEXT_LINK}>
                   {sisterApp.name}
                 </Link>
                 .
@@ -253,7 +273,6 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
         onClose={() => setLightboxOpen(false)}
         onNext={goToNext}
         onPrevious={goToPrevious}
-        imageAspect="1080 / 2347"
       />
     </div>
   );

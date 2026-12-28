@@ -10,7 +10,7 @@ import HeroSection from '@/components/HeroSection';
 import { PhoneFrame } from '@/components/product/PhoneFrame';
 import { StoreButton } from '@/components/StoreButton';
 import { getAssetPath } from '@/lib/basePath';
-import { MOMTRACK_STORE_CTA } from '@/lib/productContent';
+import { MOMTRACK_ANDROID_REQUEST, MOMTRACK_STORE_CTA } from '@/lib/productContent';
 import { getTrackedStoreCtas, useDetectedStorePlatform } from '@/lib/storeLinks';
 
 const TEXT_LINK =
@@ -114,6 +114,9 @@ export default function Home() {
                 tone="momtrack"
               >
                 <StoreButton cta={MOMTRACK_STORE_CTA} surface="paper" tone="momtrack" />
+                <Link href={MOMTRACK_ANDROID_REQUEST.href} className={`self-center py-2 sm:ml-2 ${TEXT_LINK}`}>
+                  {MOMTRACK_ANDROID_REQUEST.label}
+                </Link>
               </Project>
             </div>
 

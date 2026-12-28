@@ -114,13 +114,16 @@ describe('ImageLightbox', () => {
     expect(markup).toContain(`id="${controls}"`);
   });
 
-  it('sizes the photo box to the image aspect on wide screens when one is given', () => {
-    const withAspect = photoSection(render({ imageAspect: '1080 / 2347' }));
-    const withoutAspect = photoSection(render());
+  it('shows the screenshot inside the phone frame, sized to fit both ways', () => {
+    const photo = photoSection(render());
+    const frame = photo.indexOf('aspect-[1320/2868]');
 
-    expect(withAspect).toMatch(/aspect-ratio:\s*1080 \/ 2347/);
-    expect(withAspect).toContain('lg:w-auto');
-    expect(withoutAspect).not.toContain('aspect-ratio');
+    // The screenshot fills the frame's screen instead of floating on its own.
+    expect(frame).toBeGreaterThan(-1);
+    expect(photo.indexOf('src="/images/dadtrack/04-home-feed.webp"')).toBeGreaterThan(frame);
+    expect(photo).not.toContain('object-contain');
+    // Whichever of the width and the height runs out first sets the size.
+    expect(photo).toMatch(/width:\s*min\(100cqw, calc\(100cqh \/ 2\.093\)\)/);
   });
 
   it('hides the arrows and counter for a single image', () => {

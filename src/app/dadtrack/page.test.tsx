@@ -193,6 +193,8 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Common questions');
     expect(markup).toContain('Is DadTrack free?');
     expect(markup).toContain('Is there a version for moms?');
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Want MomTrack on Android\? Let me know<\/a>/);
+    expect(markup).toContain('Free, private, no ads. On iOS and Android.');
     expect(markup).toMatch(/<a [^>]*href="\/momtrack"[^>]*>MomTrack<\/a>/);
   });
 });

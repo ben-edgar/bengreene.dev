@@ -13,6 +13,7 @@ import {
   MOMTRACK_HIGHLIGHT_SCREENSHOT,
   DADTRACK_FAQ,
   MOMTRACK_FAQ,
+  MOMTRACK_ANDROID_REQUEST,
   PRODUCT_COMING_SOON,
   PRODUCT_EXTRAS,
   PRODUCT_HIGHLIGHTS,
@@ -28,7 +29,7 @@ const featureTitles = (parent: string) => [
   'Stickers & margin notes',
   'Milestone Tracker',
   `${parent} Stats`,
-  'A composer built for busy hands',
+  'Built for busy hands',
   'A door-frame height chart',
   'Safe, private, and yours',
 ];
@@ -72,7 +73,7 @@ describe('product content', () => {
     expect(DADTRACK_FEATURES.map((feature) => feature.image)).toEqual(
       SCREENSHOT_FILES.map((file) => `/images/dadtrack/${file}.webp`),
     );
-    expect(DADTRACK_FEATURES[2].description).toContain('DadTrack tells your month back to you');
+    expect(DADTRACK_FEATURES[2].description).toContain('Your month, told back to you');
     expect(DADTRACK_FAQ[3].answer).toContain('Make your book in DadTrack');
   });
 
@@ -88,7 +89,7 @@ describe('product content', () => {
       const heights = byFile('09-height-chart');
       const printing = faq.find((item) => item.question === 'How do I print a yearbook?');
       // Recaps need AI on, and the yearly one only appears in January.
-      expect(recap?.description).toContain('Turn on AI features');
+      expect(recap?.description).toContain('turn on AI features');
       expect(recap?.description).toContain('Every January');
       // The app makes print files and points to Lulu; it does not sell or ship a book.
       expect(yearbook?.description).toContain('order a printed copy from Lulu');
@@ -117,7 +118,7 @@ describe('product content', () => {
   it('flags the features 1.5 changed as new', () => {
     const newTitles = (features: typeof DADTRACK_FEATURES) =>
       features.filter((feature) => feature.isNew).map((feature) => feature.title);
-    const expected = ['A scrapbook family timeline', 'Monthly & yearly recaps', 'A composer built for busy hands'];
+    const expected = ['A scrapbook family timeline', 'Monthly & yearly recaps', 'Built for busy hands'];
 
     expect(newTitles(DADTRACK_FEATURES)).toEqual(expected);
     expect(newTitles(MOMTRACK_FEATURES)).toEqual(expected);
@@ -152,7 +153,7 @@ describe('product content', () => {
       SCREENSHOT_FILES.map((file) => `/images/momtrack/${file}.webp`),
     );
     expect(MOMTRACK_FEATURES.map((feature) => feature.title)).toEqual(featureTitles('Mom'));
-    expect(MOMTRACK_FEATURES[2].description).toContain('MomTrack tells your month back to you');
+    expect(MOMTRACK_FEATURES[2].description).toContain('Your month, told back to you');
     expect(MOMTRACK_FEATURES[6].alt).toContain('MomTrack Mom Stats');
     expect(MOMTRACK_FEATURES.some((feature) => /DadTrack|Dad Stats/.test(`${feature.title} ${feature.description} ${feature.alt}`))).toBe(false);
   });
@@ -270,6 +271,17 @@ describe('product content', () => {
 
   it('no longer exports the retired odd-grid helper', () => {
     expect('getOddFinalGridItemClass' in productContent).toBe(false);
+  });
+
+  it('invites requests for MomTrack on Android instead of sending moms to DadTrack', () => {
+    const android = MOMTRACK_FAQ.find((item) => item.question === 'Is MomTrack on Android?');
+    const forMoms = DADTRACK_FAQ.find((item) => item.question === 'Is there a version for moms?');
+
+    expect(MOMTRACK_ANDROID_REQUEST.href).toBe('/feedback?app=momtrack');
+    expect(android?.answer).toMatch(/^Not yet\./);
+    expect(android?.answer).not.toContain('DadTrack');
+    expect(android?.link?.href).toBe(MOMTRACK_ANDROID_REQUEST.href);
+    expect(forMoms?.link).toEqual(MOMTRACK_ANDROID_REQUEST);
   });
 
   it('defines the MomTrack store CTA using the App Store URL', () => {

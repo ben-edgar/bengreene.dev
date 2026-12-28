@@ -12,6 +12,7 @@ DadTrack (for dads, on iOS and Android) and MomTrack (for moms, on iOS) are pare
 - [DadTrack on Google Play](https://play.google.com/store/apps/details?id=dev.bengreene.dadtrack)
 - [MomTrack on the App Store](https://apps.apple.com/us/app/momtrack-parenting-journal/id6758920295)
 - [Feedback](https://bengreene.dev/feedback): send feedback on either app
+- [Ask for MomTrack on Android](https://bengreene.dev/feedback?app=momtrack): MomTrack is not on Android yet; requests help decide whether to build it
 
 ## Huebreaker
 

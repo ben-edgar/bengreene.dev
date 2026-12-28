@@ -109,7 +109,7 @@ describe('FeatureExplorer', () => {
 
     // Each new feature is tagged in the desktop list and the mobile rail; each new extra once.
     expect(markup.match(/>New</g)).toHaveLength(newFeatures.length * 2 + newExtras.length);
-    expect(markup.match(/>A composer built for busy hands<span[^>]*>New</g)).toHaveLength(2);
+    expect(markup.match(/>Built for busy hands<span[^>]*>New</g)).toHaveLength(2);
     expect(markup).toMatch(/Tablets &amp; foldables<span[^>]*>New</);
     expect(markup).not.toMatch(/>Yearbooks<span[^>]*>New</);
     expect(markup).not.toMatch(/Home screen widgets<span[^>]*>New</);

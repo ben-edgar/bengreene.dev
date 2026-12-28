@@ -76,7 +76,7 @@ import {
 
 const metadataTitle = 'MomTrack: Parenting Journal App for Moms (iOS)';
 const metadataDescription =
-  'MomTrack is a free parenting journal for moms. Capture photos, voice notes, moods and milestones, share a family timeline, and make a hardcover yearbook.';
+  'MomTrack is a free parenting journal for moms. Capture photos, moods and milestones, share a family timeline, and make a hardcover yearbook.';
 const shareDescription =
   'A free parenting journal for moms, on the App Store. Capture everyday moments and turn the year into a hardcover yearbook.';
 
@@ -151,7 +151,7 @@ describe('MomTrack product route', () => {
     const markup = renderToStaticMarkup(<MomTrack />);
 
     expect(markup).toContain('The mom journaling app');
-    expect(markup).toContain('Available now on the App Store.');
+    expect(markup).toContain('Free, private, no ads. On iPhone and iPad.');
     expect(markup).toContain('aria-label="Download on the App Store: MomTrack"');
     expect(markup).toContain('data-brand="momtrack"');
     expect(markup).toContain('data-tone="momtrack"');
@@ -197,7 +197,9 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('Why MomTrack is different');
     expect(markup).toContain('Mom-focused');
     expect(markup).toContain('/feedback?app=momtrack');
-    expect(markup).toContain('Have feedback?');
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Want MomTrack on Android\? Let me know<\/a>/);
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Ask for MomTrack on Android<\/a>/);
+    expect(markup).not.toContain('and on Android, there’s');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).not.toContain('md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]');
     expect(markup).toContain('"@type":"MobileApplication"');
