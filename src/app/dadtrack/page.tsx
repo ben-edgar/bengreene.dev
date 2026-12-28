@@ -52,8 +52,9 @@ export default function DadTrack() {
     eyebrow: 'The dad journaling app',
     availability: 'Free, private, no ads. On iOS and Android.',
     tagline: 'Their childhood, one day at a time.',
+    builtBy: 'Built by a dad, for dads.',
     lead:
-      'DadTrack is the dad journal for the days you don’t want to forget. Jot down a few lines, add a photo, and keep who was there, what they said, and the firsts. At the end of the year, turn it all into a hardcover yearbook you can hold.',
+      'A few lines and a photo are enough to keep a day you don’t want to forget. At the end of the year, turn it all into a hardcover yearbook you can hold.',
     highlights: PRODUCT_HIGHLIGHTS,
     highlightScreenshot: DADTRACK_HIGHLIGHT_SCREENSHOT,
     features: DADTRACK_FEATURES,

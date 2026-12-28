@@ -14,7 +14,6 @@ import {
   type ProductFaqItem,
   type ProductFeature,
   type ProductKeyPoint,
-  type ProductLink,
   type ProductNote,
   type ProductNoteIconKey,
   type ProductPageTheme,
@@ -30,11 +29,11 @@ export type ProductPageConfig = {
   theme: ProductPageTheme;
   eyebrow: string;
   availability: string;
-  /** A link under the availability line, such as a way to ask for another platform. */
-  request?: ProductLink;
   tagline: string;
+  /** Who made the app and for whom, in one short line under the tagline. */
+  builtBy: string;
   lead: string;
-  /** What the latest release added, shown under the hero. */
+  /** What the latest release added, shown after the features. */
   highlights: ProductNote[];
   /** Shown beside the highlights. */
   highlightScreenshot: ProductScreenshot;
@@ -61,8 +60,8 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
     theme,
     eyebrow,
     availability,
-    request,
     tagline,
+    builtBy,
     lead,
     highlights,
     highlightScreenshot,
@@ -123,16 +122,10 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
               <p className="mt-5 max-w-[32rem] font-display text-[1.75rem] italic leading-tight md:text-[2rem]">
                 {tagline}
               </p>
+              <p className="mt-3 text-lg font-medium">{builtBy}</p>
               <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-on-cloth-muted">{lead}</p>
               <div className="mt-8 flex flex-wrap gap-3">{renderStoreCtas('hero-')}</div>
               <p className="mt-4 text-sm text-on-cloth-faint">{availability}</p>
-              {request ? (
-                <p className="mt-2 text-sm">
-                  <Link href={request.href} className={TEXT_LINK}>
-                    {request.label}
-                  </Link>
-                </p>
-              ) : null}
             </div>
 
             <div className="relative mx-auto h-[430px] w-full max-w-[380px] sm:h-[500px] sm:max-w-[440px] lg:h-[620px] lg:max-w-[540px]">
@@ -162,8 +155,14 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           </div>
         </section>
 
+        <FeatureExplorer
+          features={features}
+          extras={extras}
+          onOpenLightbox={openLightbox}
+        />
+
         {/* New in this release, led by the book shelf */}
-        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
           <div className="grid items-center gap-12 md:grid-cols-[minmax(0,260px)_1fr] md:gap-16">
             <PhoneFrame
               src={getAssetPath(highlightScreenshot.image)}
@@ -178,12 +177,6 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
             </div>
           </div>
         </section>
-
-        <FeatureExplorer
-          features={features}
-          extras={extras}
-          onOpenLightbox={openLightbox}
-        />
 
         {/* Why it's different */}
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
@@ -224,12 +217,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
               <div key={item.question} className="border-t border-on-cloth/20 pt-5">
                 <dt className="font-display text-[1.75rem] leading-tight">{item.question}</dt>
                 <dd className="mt-3 max-w-[60ch] leading-relaxed text-on-cloth-muted">
-                  {item.answer}
-                  {item.link ? (
-                    <Link href={item.link.href} className={`mt-2 block w-fit ${TEXT_LINK}`}>
-                      {item.link.label}
-                    </Link>
-                  ) : null}
+                  <FaqAnswer item={item} />
                 </dd>
               </div>
             ))}
@@ -247,6 +235,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
                 <Link href={feedbackHref} className={TEXT_LINK}>
                   {feedbackLinkLabel}
                 </Link>
+                .
               </p>
               <p className="mt-2 text-on-cloth-muted">
                 {sisterApp.prompt}{' '}
@@ -287,6 +276,22 @@ const NOTE_ICONS: Record<ProductNoteIconKey, LucideIcon> = {
   draft: FilePen,
   laptop: Laptop,
 };
+
+/** The answer as written, with its link phrase, if it has one, made a link in place. */
+function FaqAnswer({ item: { answer, link } }: { item: ProductFaqItem }) {
+  const start = link ? answer.indexOf(link.phrase) : -1;
+  if (!link || start === -1) return answer;
+
+  return (
+    <>
+      {answer.slice(0, start)}
+      <Link href={link.href} className={TEXT_LINK}>
+        {link.phrase}
+      </Link>
+      {answer.slice(start + link.phrase.length)}
+    </>
+  );
+}
 
 function NoteList({ notes, className }: { notes: ProductNote[]; className: string }) {
   return (

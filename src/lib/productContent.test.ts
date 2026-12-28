@@ -279,9 +279,19 @@ describe('product content', () => {
 
     expect(MOMTRACK_ANDROID_REQUEST.href).toBe('/feedback?app=momtrack');
     expect(android?.answer).toMatch(/^Not yet\./);
+    expect(android?.answer).toContain('If enough moms ask, I’ll build it.');
     expect(android?.answer).not.toContain('DadTrack');
     expect(android?.link?.href).toBe(MOMTRACK_ANDROID_REQUEST.href);
-    expect(forMoms?.link).toEqual(MOMTRACK_ANDROID_REQUEST);
+    expect(forMoms?.link?.href).toBe(MOMTRACK_ANDROID_REQUEST.href);
+  });
+
+  it('links a phrase that appears once in its answer', () => {
+    const linked = [...DADTRACK_FAQ, ...MOMTRACK_FAQ].filter((item) => item.link);
+
+    expect(linked).toHaveLength(2);
+    for (const item of linked) {
+      expect(item.answer.split(item.link!.phrase)).toHaveLength(2);
+    }
   });
 
   it('defines the MomTrack store CTA using the App Store URL', () => {

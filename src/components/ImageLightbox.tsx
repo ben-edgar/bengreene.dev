@@ -168,9 +168,12 @@ export function ImageLightbox({
               // On wide screens it takes the phone's shape, so the caption sits beside it.
               style={{ aspectRatio: `1 / ${PHONE_HEIGHT_PER_WIDTH}` }}
               className="relative flex h-full w-full cursor-grab items-center justify-center [container-type:size] active:cursor-grabbing lg:w-auto lg:max-w-full"
-              onClick={(e) => e.stopPropagation()}
             >
-              <div style={{ width: `min(100cqw, calc(100cqh / ${PHONE_HEIGHT_PER_WIDTH}))` }}>
+              {/* Only the phone keeps the viewer open: a tap on the space beside it closes it. */}
+              <div
+                style={{ width: `min(100cqw, calc(100cqh / ${PHONE_HEIGHT_PER_WIDTH}))` }}
+                onClick={(e) => e.stopPropagation()}
+              >
                 <PhoneFrame shadowClassName="">
                   <Image
                     src={currentImage.src}

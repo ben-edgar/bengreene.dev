@@ -182,7 +182,7 @@ export const DADTRACK_FEATURES: ProductFeature[] = buildFeatures('DadTrack', 'Da
 
 export const MOMTRACK_FEATURES: ProductFeature[] = buildFeatures('MomTrack', 'Mom', 'momtrack');
 
-/** What the latest release added, for the section under the hero. The same in both apps. */
+/** What the latest release added, for the section after the features. The same in both apps. */
 export const PRODUCT_HIGHLIGHTS: ProductNote[] = [
   {
     title: 'Four tabs',
@@ -362,8 +362,8 @@ export type ProductLink = {
 export type ProductFaqItem = {
   question: string;
   answer: string;
-  /** Shown under the answer. The structured data carries the answer alone. */
-  link?: ProductLink;
+  /** A phrase in the answer to show as a link. It must appear in the answer once. */
+  link?: { phrase: string; href: string };
 };
 
 /** MomTrack has no Android app. Requests go through the feedback form, to gauge demand. */
@@ -389,7 +389,7 @@ function buildFaq(app: string, sister: ProductFaqItem): ProductFaqItem[] {
     },
     {
       question: `Is my ${app} journal private?`,
-      answer: 'Yes. Your journal stays on your phone until you choose to back it up, share it, or use AI features. There are no ads.',
+      answer: 'Yes. Your journal stays on your phone until you choose to back it up, share it, or use AI features. There are no ads, and we don’t sell your data.',
     },
     {
       question: 'How do I print a yearbook?',
@@ -406,12 +406,14 @@ function buildFaq(app: string, sister: ProductFaqItem): ProductFaqItem[] {
 
 export const DADTRACK_FAQ: ProductFaqItem[] = buildFaq('DadTrack', {
   question: 'Is there a version for moms?',
-  answer: 'Yes. MomTrack has the same features, made for moms. It’s on the App Store for iPhone and iPad.',
-  link: MOMTRACK_ANDROID_REQUEST,
+  answer:
+    'Yes. MomTrack has the same features, made for moms. It’s on the App Store for iPhone and iPad. Want it on Android? Let me know.',
+  link: { phrase: 'Let me know', href: MOMTRACK_ANDROID_REQUEST.href },
 });
 
 export const MOMTRACK_FAQ: ProductFaqItem[] = buildFaq('MomTrack', {
   question: 'Is MomTrack on Android?',
-  answer: 'Not yet. It’s on iPhone and iPad for now. If enough people ask for Android, I’d love to build it.',
-  link: { ...MOMTRACK_ANDROID_REQUEST, label: 'Ask for MomTrack on Android' },
+  answer:
+    'Not yet. It’s on iPhone and iPad today. If you’d like it on Android, tell me. If enough moms ask, I’ll build it.',
+  link: { phrase: 'tell me', href: MOMTRACK_ANDROID_REQUEST.href },
 });

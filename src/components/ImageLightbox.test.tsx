@@ -122,7 +122,9 @@ describe('ImageLightbox', () => {
     expect(frame).toBeGreaterThan(-1);
     expect(photo.indexOf('src="/images/dadtrack/04-home-feed.webp"')).toBeGreaterThan(frame);
     expect(photo).not.toContain('object-contain');
-    // Whichever of the width and the height runs out first sets the size.
+    // Whichever of the width and the height runs out first sets the size. The units need
+    // the photo area to be a size container, or they would measure the whole window.
+    expect(photo).toContain('[container-type:size]');
     expect(photo).toMatch(/width:\s*min\(100cqw, calc\(100cqh \/ 2\.093\)\)/);
   });
 

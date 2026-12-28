@@ -190,15 +190,18 @@ describe('MomTrack product route', () => {
     }
 
     expect(markup).toContain('Their childhood, one day at a time.');
-    expect(markup).toContain('MomTrack is the mom journal for the days you don’t want to forget.');
+    expect(markup).toContain('>Built by a dad for his wife.<');
+    expect(markup).toContain('A few lines and a photo are enough to keep a day you don’t want to forget.');
+    // New visitors learn what the app does before what changed in it.
+    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5'));
     expect(markup).toContain('/images/momtrack/books-shelf.webp');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open A scrapbook family timeline screenshot"');
     expect(markup).toContain('Why MomTrack is different');
     expect(markup).toContain('Mom-focused');
     expect(markup).toContain('/feedback?app=momtrack');
-    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Want MomTrack on Android\? Let me know<\/a>/);
-    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Ask for MomTrack on Android<\/a>/);
+    expect(markup).toMatch(/Want MomTrack on Android\? <a [^>]*href="\/feedback\?app=momtrack"[^>]*>Let me know<\/a>/);
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>tell me<\/a>/);
     expect(markup).not.toContain('and on Android, there’s');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).not.toContain('md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]');
