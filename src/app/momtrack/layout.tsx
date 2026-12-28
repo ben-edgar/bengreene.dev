@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: 'MomTrack: Parenting Journal App for Moms (iOS)',
     description:
-      'MomTrack is a free parenting journal for moms. Capture photos, voice notes, moods and milestones, share a family timeline, and make a hardcover yearbook.',
+      'MomTrack is a free parenting journal for moms. Capture photos, moods and milestones, share a family timeline, and make a hardcover yearbook.',
     shareDescription:
       'A free parenting journal for moms, on the App Store. Capture everyday moments and turn the year into a hardcover yearbook.',
     path: '/momtrack',

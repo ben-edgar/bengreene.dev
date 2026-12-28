@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
+import { PHONE_HEIGHT_PER_WIDTH, PhoneFrame } from '@/components/product/PhoneFrame';
+
 interface ImageLightboxProps {
   images: Array<{
     src: string;
@@ -17,11 +19,6 @@ interface ImageLightboxProps {
   onClose: () => void;
   onNext: () => void;
   onPrevious: () => void;
-  /**
-   * Width / height of the images, e.g. "1080 / 2347". On wide screens the
-   * photo box then hugs the image, so the caption can sit right beside it.
-   */
-  imageAspect?: string;
 }
 
 /** How far (px) or how fast (px/s) a horizontal drag must go to change photo. */
@@ -32,7 +29,8 @@ const ROUND_BUTTON =
   'flex items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80';
 
 /**
- * Full-screen viewer for the product screenshots (tall phone captures).
+ * Full-screen viewer for the product screenshots, each inside the same phone
+ * frame the page uses.
  *
  * The caption never sits on top of the photo. On phones it's a panel under
  * the photo: collapsed it shows the title and a two-line preview; expanded it
@@ -47,7 +45,6 @@ export function ImageLightbox({
   onClose,
   onNext,
   onPrevious,
-  imageAspect,
 }: ImageLightboxProps) {
   const currentImage = images[currentIndex];
   const hasMultipleImages = images.length > 1;
@@ -131,13 +128,9 @@ export function ImageLightbox({
 
           {/* Photo */}
           <div
-            className={`relative flex min-h-0 flex-1 items-center justify-center px-12 py-2 lg:static lg:p-0 ${
-              // Leave room for the caption panel (22rem / 24rem) and the gap, so
-              // a tall, narrow window shrinks the photo instead of overflowing.
-              imageAspect
-                ? 'lg:h-full lg:min-w-0 lg:max-w-[calc(100%-25rem)] lg:flex-none xl:max-w-[calc(100%-27rem)]'
-                : 'lg:self-stretch'
-            }`}
+            // On wide screens, leave room for the caption panel (22rem / 24rem) and the
+            // gap, so a tall, narrow window shrinks the phone instead of overflowing.
+            className="relative flex min-h-0 flex-1 items-center justify-center px-12 py-2 lg:static lg:h-full lg:min-w-0 lg:max-w-[calc(100%-25rem)] lg:flex-none lg:p-0 xl:max-w-[calc(100%-27rem)]"
           >
             {hasMultipleImages && (
               <button
@@ -171,19 +164,28 @@ export function ImageLightbox({
                   onPrevious();
                 }
               }}
-              style={imageAspect ? { aspectRatio: imageAspect } : undefined}
-              className={`relative h-full w-full cursor-grab active:cursor-grabbing ${imageAspect ? 'lg:w-auto lg:max-w-full' : ''}`}
-              onClick={(e) => e.stopPropagation()}
+              // A size container, so the phone below can fit both its width and its height.
+              // On wide screens it takes the phone's shape, so the caption sits beside it.
+              style={{ aspectRatio: `1 / ${PHONE_HEIGHT_PER_WIDTH}` }}
+              className="relative flex h-full w-full cursor-grab items-center justify-center [container-type:size] active:cursor-grabbing lg:w-auto lg:max-w-full"
             >
-              <Image
-                src={currentImage.src}
-                alt={currentImage.alt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                draggable={false}
-                className="pointer-events-none select-none object-contain"
-                priority
-              />
+              {/* Only the phone keeps the viewer open: a tap on the space beside it closes it. */}
+              <div
+                style={{ width: `min(100cqw, calc(100cqh / ${PHONE_HEIGHT_PER_WIDTH}))` }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <PhoneFrame shadowClassName="">
+                  <Image
+                    src={currentImage.src}
+                    alt={currentImage.alt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 80vw"
+                    draggable={false}
+                    className="pointer-events-none select-none object-cover object-top"
+                    priority
+                  />
+                </PhoneFrame>
+              </div>
             </motion.div>
 
             {hasMultipleImages && (

@@ -76,6 +76,7 @@ vi.mock('@/lib/storeLinks', async () => {
 });
 
 import DadTrack from './page';
+import { DADTRACK_FAQ } from '@/lib/productContent';
 
 describe('DadTrack page', () => {
   it('renders the refreshed product story and every screenshot', () => {
@@ -83,7 +84,8 @@ describe('DadTrack page', () => {
 
     expect(markup).toContain('The dad journaling app');
     expect(markup).toContain('Their childhood, one day at a time.');
-    expect(markup).toContain('DadTrack is the dad journal for the days you don’t want to forget.');
+    expect(markup).toContain('>Built by a dad, for dads.<');
+    expect(markup).toContain('A few lines and a photo are enough to keep a day you don’t want to forget.');
     expect(markup).toContain('/images/dadtrack/books-shelf.webp');
     expect(markup).not.toContain(
       'Voice journaling, daily tips, monthly recaps, cloud backup, and streak celebrations',
@@ -177,9 +179,12 @@ describe('DadTrack page', () => {
     expect(markup).toContain('"@type":"FAQPage"');
   });
 
-  it('leads with what 1.5 added, ahead of the full feature list', () => {
+  it('shows what is included first, then what 1.5 added', () => {
     const markup = renderToStaticMarkup(<DadTrack />);
-    const highlights = markup.slice(markup.indexOf('New in 1.5'), markup.indexOf('What’s included'));
+    const highlights = markup.slice(markup.indexOf('New in 1.5'), markup.indexOf('Why DadTrack is different'));
+
+    // New visitors learn what the app does before what changed in it.
+    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5'));
 
     expect(highlights).toContain('Four tabs');
     expect(highlights).toContain('Books on a shelf');
@@ -193,6 +198,16 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Common questions');
     expect(markup).toContain('Is DadTrack free?');
     expect(markup).toContain('Is there a version for moms?');
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>Let me know<\/a>/);
+    expect(markup).toContain('Free, private, no ads. On iOS and Android.');
     expect(markup).toMatch(/<a [^>]*href="\/momtrack"[^>]*>MomTrack<\/a>/);
+  });
+
+  it('shows every FAQ answer in full, matching the structured data', () => {
+    const markup = renderToStaticMarkup(<DadTrack />);
+    const questions = markup.slice(markup.indexOf('Common questions'));
+    const visible = [...questions.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map((match) => match[1].replace(/<[^>]+>/g, ''));
+
+    expect(visible).toEqual(DADTRACK_FAQ.map((item) => item.answer));
   });
 });

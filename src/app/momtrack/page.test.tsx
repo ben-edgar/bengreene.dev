@@ -68,6 +68,7 @@ vi.mock('@/components/Header', () => ({
 
 import MomTrackLayout, { metadata } from './layout';
 import MomTrack from './page';
+import { MOMTRACK_FAQ } from '@/lib/productContent';
 import {
   MOMTRACK_APP_STORE_URL,
   MOMTRACK_SHARE_IMAGE,
@@ -76,7 +77,7 @@ import {
 
 const metadataTitle = 'MomTrack: Parenting Journal App for Moms (iOS)';
 const metadataDescription =
-  'MomTrack is a free parenting journal for moms. Capture photos, voice notes, moods and milestones, share a family timeline, and make a hardcover yearbook.';
+  'MomTrack is a free parenting journal for moms. Capture photos, moods and milestones, share a family timeline, and make a hardcover yearbook.';
 const shareDescription =
   'A free parenting journal for moms, on the App Store. Capture everyday moments and turn the year into a hardcover yearbook.';
 
@@ -151,7 +152,7 @@ describe('MomTrack product route', () => {
     const markup = renderToStaticMarkup(<MomTrack />);
 
     expect(markup).toContain('The mom journaling app');
-    expect(markup).toContain('Available now on the App Store.');
+    expect(markup).toContain('Free, private, no ads. On iPhone and iPad.');
     expect(markup).toContain('aria-label="Download on the App Store: MomTrack"');
     expect(markup).toContain('data-brand="momtrack"');
     expect(markup).toContain('data-tone="momtrack"');
@@ -190,14 +191,19 @@ describe('MomTrack product route', () => {
     }
 
     expect(markup).toContain('Their childhood, one day at a time.');
-    expect(markup).toContain('MomTrack is the mom journal for the days you don’t want to forget.');
+    expect(markup).toContain('>Built by a dad for his wife.<');
+    expect(markup).toContain('A few lines and a photo are enough to keep a day you don’t want to forget.');
+    // New visitors learn what the app does before what changed in it.
+    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5'));
     expect(markup).toContain('/images/momtrack/books-shelf.webp');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open A scrapbook family timeline screenshot"');
     expect(markup).toContain('Why MomTrack is different');
     expect(markup).toContain('Mom-focused');
     expect(markup).toContain('/feedback?app=momtrack');
-    expect(markup).toContain('Have feedback?');
+    expect(markup).toMatch(/Want MomTrack on Android\? <a [^>]*href="\/feedback\?app=momtrack"[^>]*>Let me know<\/a>/);
+    expect(markup).toMatch(/<a [^>]*href="\/feedback\?app=momtrack"[^>]*>tell me<\/a>/);
+    expect(markup).not.toContain('and on Android, there’s');
     expect(markup).toContain('data-next-link="true"');
     expect(markup).not.toContain('md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]');
     expect(markup).toContain('"@type":"MobileApplication"');
@@ -236,5 +242,13 @@ describe('MomTrack product route', () => {
 
     expect(markup).not.toContain('polaroid-even');
     expect(markup).not.toContain('min-w-0 truncate');
+  });
+
+  it('shows every FAQ answer in full, matching the structured data', () => {
+    const markup = renderToStaticMarkup(<MomTrack />);
+    const questions = markup.slice(markup.indexOf('Common questions'));
+    const visible = [...questions.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map((match) => match[1].replace(/<[^>]+>/g, ''));
+
+    expect(visible).toEqual(MOMTRACK_FAQ.map((item) => item.answer));
   });
 });

@@ -101,8 +101,8 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   },
   {
     title: 'Monthly & yearly recaps',
-    description: (app) =>
-      `Turn on AI features, and ${app} tells your month back to you as a story, with your photos and a card to share. Every January, it tells the whole year.`,
+    description: () =>
+      'Your month, told back to you as a story, with your photos and a card to share. Every January, you get the whole year. Just turn on AI features.',
     file: '03-monthly-recap',
     alt: (app) => `${app} monthly recap with a taped photo collage, the month’s theme, and stat stamps`,
     iconKey: 'recap',
@@ -141,7 +141,7 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
     iconKey: 'stats',
   },
   {
-    title: 'A composer built for busy hands',
+    title: 'Built for busy hands',
     description: () =>
       'Jot a few lines, or tap the mic and talk while you hold your kid. Save the funny things they say, word for word. If you get pulled away, your draft waits for you.',
     file: '08-journal-composer',
@@ -182,7 +182,7 @@ export const DADTRACK_FEATURES: ProductFeature[] = buildFeatures('DadTrack', 'Da
 
 export const MOMTRACK_FEATURES: ProductFeature[] = buildFeatures('MomTrack', 'Mom', 'momtrack');
 
-/** What the latest release added, for the section under the hero. The same in both apps. */
+/** What the latest release added, for the section after the features. The same in both apps. */
 export const PRODUCT_HIGHLIGHTS: ProductNote[] = [
   {
     title: 'Four tabs',
@@ -255,7 +255,7 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Daily tips',
-    detail: 'Parenting ideas based on what you write.',
+    detail: 'AI parenting ideas based on what you write, if you want them.',
     iconKey: 'sparkles',
   },
   {
@@ -354,16 +354,29 @@ export const MOMTRACK_STORE_CTA = {
   badgeName: 'App Store',
 } as const;
 
+export type ProductLink = {
+  label: string;
+  href: string;
+};
+
 export type ProductFaqItem = {
   question: string;
   answer: string;
+  /** A phrase in the answer to show as a link. It must appear in the answer once. */
+  link?: { phrase: string; href: string };
+};
+
+/** MomTrack has no Android app. Requests go through the feedback form, to gauge demand. */
+export const MOMTRACK_ANDROID_REQUEST: ProductLink = {
+  label: 'Want MomTrack on Android? Let me know',
+  href: '/feedback?app=momtrack',
 };
 
 /**
  * Plain questions people search for and ask AI assistants, answered on the page and in
  * FAQPage structured data. Every answer restates what the feature copy above already says.
  */
-function buildFaq(app: string, sister: { question: string; answer: string }): ProductFaqItem[] {
+function buildFaq(app: string, sister: ProductFaqItem): ProductFaqItem[] {
   return [
     {
       question: `Is ${app} free?`,
@@ -376,7 +389,7 @@ function buildFaq(app: string, sister: { question: string; answer: string }): Pr
     },
     {
       question: `Is my ${app} journal private?`,
-      answer: 'Yes. Your journal stays on your phone until you choose to back it up, share it, or use AI features. There are no ads.',
+      answer: 'Yes. Your journal stays on your phone until you choose to back it up, share it, or use AI features. There are no ads, and we don’t sell your data.',
     },
     {
       question: 'How do I print a yearbook?',
@@ -393,10 +406,14 @@ function buildFaq(app: string, sister: { question: string; answer: string }): Pr
 
 export const DADTRACK_FAQ: ProductFaqItem[] = buildFaq('DadTrack', {
   question: 'Is there a version for moms?',
-  answer: 'Yes. MomTrack has the same features, made for moms. It’s on the App Store.',
+  answer:
+    'Yes. MomTrack has the same features, made for moms. It’s on the App Store for iPhone and iPad. Want it on Android? Let me know.',
+  link: { phrase: 'Let me know', href: MOMTRACK_ANDROID_REQUEST.href },
 });
 
 export const MOMTRACK_FAQ: ProductFaqItem[] = buildFaq('MomTrack', {
   question: 'Is MomTrack on Android?',
-  answer: 'MomTrack is for iPhone and iPad. Its sister app, DadTrack, is on Android, too.',
+  answer:
+    'Not yet. It’s on iPhone and iPad today. If you’d like it on Android, tell me. If enough moms ask, I’ll build it.',
+  link: { phrase: 'tell me', href: MOMTRACK_ANDROID_REQUEST.href },
 });

@@ -21,6 +21,12 @@ interface PhoneFrameProps {
  */
 export const PHONE_OUTLINE_RADIUS = 'rounded-[16.5%_/_7.9%]';
 
+/**
+ * The device's height for a width of 1: a 1320 x 2868 screen inside 3.4cqw of band and
+ * bezel on every side. Lets a caller fit the whole phone into a box by height.
+ */
+export const PHONE_HEIGHT_PER_WIDTH = 2.093;
+
 const SIDE_BUTTON =
   'absolute w-[0.9cqw] bg-gradient-to-r from-[#3a3a3e] via-[#55555a] to-[#2b2b2f] shadow-[0_0_0_0.5px_rgba(0,0,0,0.6)]';
 
