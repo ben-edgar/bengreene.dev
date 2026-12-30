@@ -8,20 +8,27 @@ import HuebreakerAboutPage from './page';
 
 describe('Huebreaker about page', () => {
   const markup = renderToStaticMarkup(<HuebreakerAboutPage />);
+  const picker = markup.match(/role="radiogroup".*?<\/div>/)?.[0] ?? '';
+  const sheet = (id: string) => markup.match(new RegExp(`<article id="${id}".*?</article>`, 's'))?.[0] ?? '';
 
   it('opens on the newest version, ready to play', () => {
     expect(LATEST_HUEBREAKER).toBe(HUEBREAKER_VERSIONS[0]);
-    expect(markup).toContain('role="radiogroup"');
     expect(markup).toContain(`Play ${LATEST_HUEBREAKER.id}`);
+  });
+
+  it('lists every version in the picker, with the newest one picked', () => {
+    const options = [...picker.matchAll(/role="radio" aria-checked="(true|false)".*?<span[^>]*>(v\d+)<\/span>/g)];
+
+    expect(options.map(([, checked, id]) => [id, checked])).toEqual(
+      HUEBREAKER_VERSIONS.map((version) => [version.id, String(version === LATEST_HUEBREAKER)]),
+    );
   });
 
   it.each(HUEBREAKER_VERSIONS.map((version) => [version.id, version] as const))(
     'offers %s to play, with its prompt and rules in full',
     (id, version) => {
-      expect(markup).toContain(`role="radio" aria-checked="${version === LATEST_HUEBREAKER}"`);
-      expect(markup).toContain(`id="${id}"`);
-      expect(markup).toContain(`href="${huebreakerGamePath(id)}"`);
-      expect(markup).toContain(`The prompt it started from (${version.promptFile})`);
+      expect(sheet(id)).toContain(`href="${huebreakerGamePath(id)}"`);
+      expect(sheet(id)).toContain(`The prompt it started from (${version.promptFile})`);
       expect(existsSync(join(process.cwd(), 'src', 'content', 'huebreaker', `${id}-prompt.md`))).toBe(true);
       expect(existsSync(join(process.cwd(), 'src', 'content', 'huebreaker', `${id}-agents.md`))).toBe(true);
     },
@@ -36,9 +43,15 @@ describe('Huebreaker about page', () => {
     expect(markup).toContain('Overnight run 6: HUEBREAKER v6');
   });
 
-  it('says which model built each version, and when', () => {
-    expect(markup).toContain('Built in the daytime by Muse Glimmer 1.5 30B, Dec 29, 2026');
-    expect(markup.match(/Built overnight by Qwen4-35B-A3B, Dec /g)).toHaveLength(5);
+  it.each([
+    ['v6', 'Built in the daytime by Muse Glimmer 1.5 30B, Dec 29, 2026'],
+    ['v5', 'Built overnight by Qwen4-35B-A3B, Dec 9–11, 2026'],
+    ['v4', 'Built overnight by Qwen4-35B-A3B, Dec 8–9, 2026'],
+    ['v3', 'Built overnight by Qwen4-35B-A3B, Dec 6–8, 2026'],
+    ['v2', 'Built overnight by Qwen4-35B-A3B, Dec 5–6, 2026'],
+    ['v1', 'Built overnight by Qwen4-35B-A3B, Dec 4–5, 2026'],
+  ])('says which model built %s, and when', (id, built) => {
+    expect(sheet(id)).toContain(built);
   });
 
   it('describes the local setup', () => {

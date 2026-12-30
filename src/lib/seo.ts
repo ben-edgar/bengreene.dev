@@ -214,7 +214,7 @@ export function huebreakerSchema(latestVersion: string) {
     name: 'HUEBREAKER',
     alternateName: 'Huebreaker',
     description:
-      'A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Every line of the game was written by local AI models, Qwen (v1 to v5) and Muse Glimmer (v6), in unattended overnight runs on a laptop.',
+      'A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Every line of the game was written by local AI models in unattended runs on a laptop: Qwen wrote v1 to v5, and Muse Glimmer wrote v6.',
     url: absoluteUrl('/huebreaker'),
     image: absoluteUrl('/games/huebreaker/preview.png'),
     genre: ['Arcade', 'Shoot ’em up'],
