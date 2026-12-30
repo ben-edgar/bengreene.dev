@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 
 const TITLE = "Ben Greene – Engineering Leader and Maker of DadTrack & MomTrack";
 const DESCRIPTION =
-  "Ben Greene is an engineering leader and the dad behind DadTrack and MomTrack, free parenting journal apps, and Huebreaker, a game written by a local AI.";
+  "Ben Greene is an engineering leader and the dad behind DadTrack and MomTrack, free parenting journal apps, and Huebreaker, a game written by local AI models.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/' }),

@@ -1,6 +1,6 @@
 # Ben Greene
 
-> Personal site of Ben Greene, an engineering leader and dad. He builds DadTrack and MomTrack, free parenting journal apps, and runs Huebreaker, a browser space shooter that a local AI model wrote in unattended overnight runs.
+> Personal site of Ben Greene, an engineering leader and dad. He builds DadTrack and MomTrack, free parenting journal apps, and runs Huebreaker, a browser space shooter that local AI models wrote in unattended overnight runs.
 
 ## DadTrack and MomTrack
 
@@ -16,7 +16,7 @@ DadTrack (for dads, on iOS and Android) and MomTrack (for moms, on iOS) are pare
 
 ## Huebreaker
 
-A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Ben set the goals and wrote the prompts with Claude's help; Qwen, a local model running on his laptop, wrote every line of the game, one unattended run per version.
+A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Ben set the goals and wrote the prompts with Claude's help; local AI models running on his laptop wrote every line of the game, one unattended run per version: Qwen wrote v1 to v5, and Muse Glimmer wrote v6.
 
 - [Play Huebreaker](https://bengreene.dev/huebreaker): the latest version
 - [How Huebreaker was built](https://bengreene.dev/huebreaker/about): every version, the exact prompts and the local setup

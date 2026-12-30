@@ -17,15 +17,15 @@ function readContent(version: HuebreakerVersion, kind: 'prompt' | 'agents'): str
 const SETUP: { label: string; body: string }[] = [
   {
     label: 'Model',
-    body: 'Qwen4-35B-A3B, a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF, with high thinking.',
+    body: 'Muse Glimmer 1.5 30B wrote v6, as Meta’s 4-bit GGUF. Qwen4-35B-A3B wrote v1 to v5: a mixture-of-experts model with 3B parameters active per token, as Unsloth’s Q5_K_XL GGUF. Both ran with high thinking.',
   },
   {
     label: 'Machine',
-    body: 'A 64 GB M5 Pro MacBook Pro, served by Splash, a local inference engine for Apple silicon with speculative decoding. About 110 tokens a second with reasoning on.',
+    body: 'A 64 GB M5 Pro MacBook Pro, served by Splash, a local inference engine for Apple silicon with speculative decoding. With reasoning on, Qwen wrote about 110 tokens a second and Muse Glimmer about 56 for a single request.',
   },
   {
     label: 'Harness',
-    body: 'The pi coding agent. The main agent ran the milestones in order and handed each one to subagents on the same model: a worker built it, a reviewer checked it, and a worker fixed what the reviewer found.',
+    body: 'The pi coding agent. The main agent ran the milestones in order and handed each one to subagents on the same model: a worker built it, a reviewer checked it, and a worker fixed what the reviewer found. In v6, only the first two of the seven milestones got a reviewer.',
   },
   {
     label: 'Unattended',
@@ -60,7 +60,9 @@ function VersionSheet({ version }: { version: HuebreakerVersion }) {
     <article id={version.id} className="page-sheet scroll-mt-24 p-6 sm:p-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h3 className="font-display text-5xl text-ink">{version.id}</h3>
-        <p className="text-ink-muted">Built overnight, {version.builtOn}</p>
+        <p className="text-ink-muted">
+          Built {version.ran} by {version.model}, {version.builtOn}
+        </p>
       </div>
 
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink">{version.summary}</p>
@@ -110,7 +112,7 @@ export default function HuebreakerAboutPage() {
               Huebreaker
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-on-cloth-muted">
-              A neon arcade shooter built by an AI model running on my laptop, overnight, with nobody watching. I set the goals, and Claude helped me write the prompts and the test tools. Qwen, running locally, wrote every line of the game.
+              A neon arcade shooter built by AI models running on my laptop, overnight, with nobody watching. I set the goals, and Claude helped me write the prompts and the test tools. Two local models wrote every line of the game: Qwen wrote v1 to v5, and Muse Glimmer wrote v6.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-on-cloth-muted">
               The one rule: your shots are magenta or cyan, and only a matching shot breaks a drone. Every run is a version below, so you can play how it grew.

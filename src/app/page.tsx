@@ -125,7 +125,7 @@ export default function Home() {
               <div className="max-w-2xl">
                 <h3 className="font-display text-3xl text-ink md:text-4xl">Huebreaker</h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">
-                  A neon arcade space shooter you play in your browser. A local AI model on my
+                  A neon arcade space shooter you play in your browser. Local AI models on my
                   laptop wrote every line of it, one unattended overnight run per version.
                 </p>
               </div>
