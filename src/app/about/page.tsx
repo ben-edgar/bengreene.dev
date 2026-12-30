@@ -51,7 +51,7 @@ export default function About() {
               Beyond work, I&apos;m a dad building{' '}
               <Link href="/dadtrack" className={TEXT_LINK}>DadTrack</Link> and{' '}
               <Link href="/momtrack" className={TEXT_LINK}>MomTrack</Link>, journaling apps for parents. They let me stay hands-on with product, UX, and AI-driven development while creating something meaningful for other families. I also run{' '}
-              <Link href="/huebreaker/about" className={TEXT_LINK}>Huebreaker</Link>, a game that a local AI model on my laptop builds overnight.
+              <Link href="/huebreaker/about" className={TEXT_LINK}>Huebreaker</Link>, a game that local AI models on my laptop build overnight.
             </p>
           </div>
         </section>

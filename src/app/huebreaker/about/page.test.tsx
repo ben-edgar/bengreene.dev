@@ -33,10 +33,17 @@ describe('Huebreaker about page', () => {
     expect(markup).toContain('Overnight run 3: HUEBREAKER v3');
     expect(markup).toContain('Overnight run 4: HUEBREAKER v4');
     expect(markup).toContain('Overnight run 5: HUEBREAKER v5');
+    expect(markup).toContain('Overnight run 6: HUEBREAKER v6');
+  });
+
+  it('says which model built each version, and when', () => {
+    expect(markup).toContain('Built in the daytime by Muse Glimmer 1.5 30B, Dec 29, 2026');
+    expect(markup.match(/Built overnight by Qwen4-35B-A3B, Dec /g)).toHaveLength(5);
   });
 
   it('describes the local setup', () => {
-    expect(markup).toContain('Qwen4-35B-A3B');
+    expect(markup).toContain('Muse Glimmer 1.5 30B wrote v6');
+    expect(markup).toContain('Qwen4-35B-A3B wrote v1 to v5');
     expect(markup).toContain('Splash');
     expect(markup).toContain('The pi coding agent');
     expect(markup).toContain('Claude wrote none of the game.');

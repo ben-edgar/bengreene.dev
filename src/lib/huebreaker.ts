@@ -11,8 +11,12 @@ import { getAssetPath } from '@/lib/basePath';
 export type HuebreakerVersion = {
   /** Folder under public/games/huebreaker and file prefix in src/content/huebreaker. */
   id: `v${number}`;
-  /** When the overnight run happened, as shown on the page. */
+  /** The date of the run, as shown on the page. */
   builtOn: string;
+  /** The time of day it ran, as the page says it: "Built overnight by …". */
+  ran: 'overnight' | 'in the daytime';
+  /** The local model that wrote it. */
+  model: string;
   /** One sentence on what this version is. */
   summary: string;
   /** What the run produced, a few short lines. */
@@ -25,10 +29,33 @@ export type HuebreakerVersion = {
   touch: boolean;
 };
 
+const QWEN = 'Qwen4-35B-A3B';
+const MUSE_GLIMMER = 'Muse Glimmer 1.5 30B';
+
 export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
+  {
+    id: 'v6',
+    builtOn: 'Dec 29, 2026',
+    ran: 'in the daytime',
+    model: MUSE_GLIMMER,
+    summary:
+      'The sixth run fixed what playing v5 turned up, made moving, flipping and abilities feel better, then made your save safer.',
+    highlights: [
+      'Fixed a bug where a BINARY enemy shot while flying in could get stuck and stall the run.',
+      'On touch, lifting your finger flips your hue.',
+      'Smoother keyboard movement, and fairer gaps in the bosses’ bullet walls.',
+      'Your ability is ready at the start of every wave, and picking up shards recharges it faster.',
+      'A backup copy of your save, so playing an older version can’t wipe newer progress.',
+    ],
+    stats: ['4 hr 45 min', '7 milestones', '873 unit tests', '351 browser tests'],
+    promptFile: 'OVERNIGHT-v6.md',
+    touch: true,
+  },
   {
     id: 'v5',
     builtOn: 'Dec 9–11, 2026',
+    ran: 'overnight',
+    model: QWEN,
     summary:
       'The fifth run fixed what v4 turned up, then made the game harder and deeper: a real difficulty curve, five new bosses, five new ships and a codex.',
     highlights: [
@@ -45,6 +72,8 @@ export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
     id: 'v4',
     builtOn: 'Dec 8–9, 2026',
+    ran: 'overnight',
+    model: QWEN,
     summary:
       'The fourth run fixed what v3 turned up, made the game easier to learn and gave every sector and boss its own music.',
     highlights: [
@@ -61,6 +90,8 @@ export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
     id: 'v3',
     builtOn: 'Dec 6–8, 2026',
+    ran: 'overnight',
+    model: QWEN,
     summary:
       'The third run fixed what playing v2 turned up, then went deep: bosses, a real upgrade build, ship abilities and music.',
     highlights: [
@@ -77,6 +108,8 @@ export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
     id: 'v2',
     builtOn: 'Dec 5–6, 2026',
+    ran: 'overnight',
+    model: QWEN,
     summary:
       'The second night turned it into a game you come back to: any screen size, touch controls, a Hangar shop and an upgrade draft after every wave.',
     highlights: [
@@ -92,6 +125,8 @@ export const HUEBREAKER_VERSIONS: HuebreakerVersion[] = [
   {
     id: 'v1',
     builtOn: 'Dec 4–5, 2026',
+    ran: 'overnight',
+    model: QWEN,
     summary:
       'The first night: the model invented the hue-matching twist, named the game and built a complete arcade loop.',
     highlights: [

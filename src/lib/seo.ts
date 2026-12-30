@@ -72,7 +72,7 @@ export const PERSON_SCHEMA = {
   worksFor: { '@type': 'Organization', name: 'Arcadia' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Virginia' },
   description:
-    'Engineering leader and dad who builds DadTrack and MomTrack, journaling apps for parents, and Huebreaker, a browser game built by a local AI model.',
+    'Engineering leader and dad who builds DadTrack and MomTrack, journaling apps for parents, and Huebreaker, a browser game built by local AI models.',
   knowsAbout: [
     'Engineering leadership',
     'Mentoring engineers',
@@ -96,7 +96,7 @@ export const SITE_SCHEMA = {
       url: `${SITE_CANONICAL_URL}/`,
       name: 'Ben Greene',
       description:
-        'Ben Greene’s site: DadTrack and MomTrack, parenting journal apps, and Huebreaker, a game a local AI model built overnight.',
+        'Ben Greene’s site: DadTrack and MomTrack, parenting journal apps, and Huebreaker, a game local AI models built overnight.',
       inLanguage: 'en-US',
       publisher: { '@id': PERSON_ID },
     },
@@ -214,7 +214,7 @@ export function huebreakerSchema(latestVersion: string) {
     name: 'HUEBREAKER',
     alternateName: 'Huebreaker',
     description:
-      'A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Every line of the game was written by Qwen, a local AI model, in unattended overnight runs on a laptop.',
+      'A free neon arcade space shooter you play in the browser. Your shots are magenta or cyan, and only a matching shot breaks a drone. Every line of the game was written by local AI models, Qwen (v1 to v5) and Muse Glimmer (v6), in unattended overnight runs on a laptop.',
     url: absoluteUrl('/huebreaker'),
     image: absoluteUrl('/games/huebreaker/preview.png'),
     genre: ['Arcade', 'Shoot ’em up'],
