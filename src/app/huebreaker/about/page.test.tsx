@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -6,14 +6,21 @@ import { describe, expect, it } from 'vitest';
 import { HUEBREAKER_VERSIONS, LATEST_HUEBREAKER, huebreakerGamePath } from '@/lib/huebreaker';
 import HuebreakerAboutPage from './page';
 
+const ENTITIES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'" };
+const unescapeHtml = (html: string) => html.replace(/&(?:amp|lt|gt|quot|#x27);/g, (entity) => ENTITIES[entity]);
+const content = (file: string) => readFileSync(join(process.cwd(), 'src', 'content', 'huebreaker', file), 'utf8');
+
 describe('Huebreaker about page', () => {
   const markup = renderToStaticMarkup(<HuebreakerAboutPage />);
+  const arcade = markup.match(/class="arcade-screen.*?<\/section>/)?.[0] ?? '';
   const picker = markup.match(/role="radiogroup".*?<\/div>/)?.[0] ?? '';
-  const sheet = (id: string) => markup.match(new RegExp(`<article id="${id}".*?</article>`, 's'))?.[0] ?? '';
+  const sheet = (id: string) => markup.match(new RegExp(`<article id="${id}"[\\s\\S]*?</article>`))?.[0] ?? '';
 
   it('opens on the newest version, ready to play', () => {
     expect(LATEST_HUEBREAKER).toBe(HUEBREAKER_VERSIONS[0]);
-    expect(markup).toContain(`Play ${LATEST_HUEBREAKER.id}`);
+    expect(arcade).toMatch(
+      new RegExp(`<a href="${huebreakerGamePath(LATEST_HUEBREAKER.id)}"[^>]*>(?:(?!</a>).)*Play ${LATEST_HUEBREAKER.id}</a>`),
+    );
   });
 
   it('lists every version in the picker, with the newest one picked', () => {
@@ -29,8 +36,9 @@ describe('Huebreaker about page', () => {
     (id, version) => {
       expect(sheet(id)).toContain(`href="${huebreakerGamePath(id)}"`);
       expect(sheet(id)).toContain(`The prompt it started from (${version.promptFile})`);
-      expect(existsSync(join(process.cwd(), 'src', 'content', 'huebreaker', `${id}-prompt.md`))).toBe(true);
-      expect(existsSync(join(process.cwd(), 'src', 'content', 'huebreaker', `${id}-agents.md`))).toBe(true);
+
+      const shown = [...sheet(id).matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].map(([, text]) => unescapeHtml(text));
+      expect(shown).toEqual([content(`${id}-prompt.md`), content(`${id}-agents.md`)]);
     },
   );
 
