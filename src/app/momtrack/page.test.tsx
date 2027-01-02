@@ -228,7 +228,9 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('Find a memory');
     expect(markup).toContain('Mom Stats');
     expect(markup).not.toContain('Dad Stats');
-    expect(markup).toContain('New in 1.5.1');
+    const highlights = markup.slice(markup.lastIndexOf('<section', markup.indexOf('New in 1.5.1')), markup.indexOf('Why MomTrack is different'));
+    expect(highlights).toContain('New in 1.5.1');
+    expect(highlights).toContain('/images/momtrack/09-height-chart.webp');
     expect(markup).toContain('Coming soon');
     expect(markup).toContain('Your journal, on the web');
     expect(markup).not.toContain('Up next');
