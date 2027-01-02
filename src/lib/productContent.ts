@@ -49,7 +49,7 @@ export type ProductKeyPoint = {
   description: string;
 };
 
-export type ProductNoteIconKey = 'tabs' | 'shelf' | 'ruler' | 'cake' | 'dice' | 'draft' | 'laptop';
+export type ProductNoteIconKey = 'palette' | 'siblings' | 'bell' | 'quote' | 'cake' | 'moon' | 'laptop';
 
 /** An icon, a title and a few words: a highlight of this release, or what's coming. */
 export type ProductNote = {
@@ -78,14 +78,14 @@ type FeatureBlueprint = {
 };
 
 /** The public version the features, highlights and screenshots describe. */
-export const PRODUCT_VERSION = '1.5';
+export const PRODUCT_VERSION = '1.5.1';
 
 /** The App Store's ten screenshots, in the App Store's order. */
 const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
   {
     title: 'A scrapbook family timeline',
     description: () =>
-      'Your days, gathered into monthly scrapbook chapters, with birthdays marked along the way. Link with your partner to share one family timeline.',
+      'Your days, gathered into monthly scrapbook chapters, with a color for each kid and birthdays marked along the way. Link with your partner to share one family timeline.',
     file: '01-home-feed',
     alt: (app) => `${app} Journal tab with taped polaroids of two children and a December entry with a photo of string lights`,
     iconKey: 'timeline',
@@ -106,7 +106,6 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
     file: '03-monthly-recap',
     alt: (app) => `${app} monthly recap with a taped photo collage, the month’s theme, and stat stamps`,
     iconKey: 'recap',
-    isNew: true,
   },
   {
     title: 'Yearbooks',
@@ -147,15 +146,15 @@ const FEATURE_BLUEPRINTS: FeatureBlueprint[] = [
     file: '08-journal-composer',
     alt: (app) => `${app} entry composer with lined paper, a microphone button, an “Add something they said” link, and a bar for photos, mood, people, and milestones`,
     iconKey: 'composer',
-    isNew: true,
   },
   {
     title: 'A door-frame height chart',
     description: () =>
-      'Mark each kid’s height on a door frame that moves with you, and see how they compare at the same age.',
+      'Mark every kid’s height on a door frame that moves with you, each in their own color. See how they compare at the same age.',
     file: '09-height-chart',
-    alt: (app) => `${app} height chart with pencil marks climbing a door frame, from newborn to 3 years old`,
+    alt: (app) => `${app} height chart with pencil marks for two children climbing one door frame, each child in their own color`,
     iconKey: 'ruler',
+    isNew: true,
   },
   {
     title: 'Safe, private, and yours',
@@ -185,52 +184,47 @@ export const MOMTRACK_FEATURES: ProductFeature[] = buildFeatures('MomTrack', 'Mo
 /** What the latest release added, for the section after the features. The same in both apps. */
 export const PRODUCT_HIGHLIGHTS: ProductNote[] = [
   {
-    title: 'Four tabs',
-    description: 'Journal, Growing, Books, and Me are each one tap away.',
-    iconKey: 'tabs',
+    title: 'A color for each child',
+    description: 'Pick a color for each kid. You’ll see it on your timeline, your entries, and the height chart.',
+    iconKey: 'palette',
   },
   {
-    title: 'Books on a shelf',
-    description:
-      'Your yearbooks stand on a wooden shelf, with your recaps right below. Tap a cover and it swings open.',
-    iconKey: 'shelf',
+    title: 'Siblings at the same age',
+    description: 'See what an older brother or sister was up to when they were this little, right on your timeline.',
+    iconKey: 'siblings',
   },
   {
-    title: 'Growing',
-    description:
-      'The height chart and milestones live together, for one kid or all of them.',
-    iconKey: 'ruler',
+    title: 'Nobody left out',
+    description: 'The bedtime streak reminder says which kid you haven’t written about yet today.',
+    iconKey: 'bell',
   },
   {
-    title: 'Big days',
-    description:
-      'Birthdays get bunting, a party hat, and a ribbon on your timeline. New babies get a welcome, too.',
+    title: 'Find what they said',
+    description: 'Search now finds the funny things they said, the people who were there, and their milestones.',
+    iconKey: 'quote',
+  },
+  {
+    title: 'Birthday heads-up',
+    description: 'The day before each birthday, a nudge asks what you want to remember about this year.',
     iconKey: 'cake',
   },
   {
-    title: 'Surprise me',
-    description: 'Tap the die and an older memory drops onto the page.',
-    iconKey: 'dice',
-  },
-  {
-    title: 'Drafts that wait for you',
-    description:
-      'Get pulled away mid-entry? Your words and photos will be waiting.',
-    iconKey: 'draft',
+    title: 'Late-night entries',
+    description: 'Still up past midnight? A new entry starts on last night if you missed it.',
+    iconKey: 'moon',
   },
 ];
 
-/** The book shelf, shown beside the highlights. It is not one of the ten feature screenshots. */
-function buildHighlightScreenshot(app: string, directory: string): ProductScreenshot {
-  return {
-    image: `/images/${directory}/books-shelf.webp`,
-    alt: `${app} Books tab with three yearbooks standing on a shelf above a year of monthly recaps`,
-  };
+/** The height chart, shown beside the highlights: both kids on one door frame, each in their own color. */
+function findHighlightScreenshot(features: ProductFeature[]): ProductScreenshot {
+  const { image, alt } = features.find((feature) => feature.iconKey === 'ruler')!;
+
+  return { image, alt };
 }
 
-export const DADTRACK_HIGHLIGHT_SCREENSHOT = buildHighlightScreenshot('DadTrack', 'dadtrack');
+export const DADTRACK_HIGHLIGHT_SCREENSHOT = findHighlightScreenshot(DADTRACK_FEATURES);
 
-export const MOMTRACK_HIGHLIGHT_SCREENSHOT = buildHighlightScreenshot('MomTrack', 'momtrack');
+export const MOMTRACK_HIGHLIGHT_SCREENSHOT = findHighlightScreenshot(MOMTRACK_FEATURES);
 
 export const PRODUCT_EXTRAS: ProductExtra[] = [
   {
@@ -265,19 +259,20 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Multiple kids',
-    detail: 'A timeline and streak for each, and one for the family.',
+    detail: 'A color, timeline, and streak for each, plus one family timeline.',
     iconKey: 'baby',
+    isNew: true,
   },
   {
     label: 'Smart reminders',
-    detail: 'Photo prompts for when you’re with your kids.',
+    detail: 'Photo prompts when you’re with your kids, and a nudge before birthdays.',
     iconKey: 'bell',
+    isNew: true,
   },
   {
     label: 'Tablets & foldables',
     detail: 'Roomy two-column layouts that use the whole screen.',
     iconKey: 'tablet',
-    isNew: true,
   },
   {
     label: 'Streaks & freezes',
@@ -286,13 +281,15 @@ export const PRODUCT_EXTRAS: ProductExtra[] = [
   },
   {
     label: 'Find a memory',
-    detail: 'Search by word, child, mood, person, or date.',
+    detail: 'Search by quote, person, mood, or date, or tap Surprise me.',
     iconKey: 'search',
+    isNew: true,
   },
   {
     label: 'Export anytime',
-    detail: 'Save your whole journal to a file you keep.',
+    detail: 'Save your whole journal, or just some days, to a file.',
     iconKey: 'fileArchive',
+    isNew: true,
   },
 ];
 
@@ -398,7 +395,7 @@ function buildFaq(app: string, sister: ProductFaqItem): ProductFaqItem[] {
     {
       question: 'Does it work with more than one kid?',
       answer:
-        'Yes. Each child gets their own timeline, and a yearbook can cover one child or the whole family.',
+        'Yes. Each child gets their own timeline and color, and a yearbook can cover one child or the whole family.',
     },
     sister,
   ];

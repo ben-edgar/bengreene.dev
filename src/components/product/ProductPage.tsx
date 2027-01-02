@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Cake, Dices, FilePen, Laptop, Library, PanelBottom, Ruler, type LucideIcon } from 'lucide-react';
+import { BellRing, Cake, Laptop, MessageSquareQuote, Moon, Palette, Users, type LucideIcon } from 'lucide-react';
 
 import { Header } from '@/components/Header';
 import { ImageLightbox } from '@/components/ImageLightbox';
@@ -161,7 +161,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
           onOpenLightbox={openLightbox}
         />
 
-        {/* New in this release, led by the book shelf */}
+        {/* New in this release, beside the height chart */}
         <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
           <div className="grid items-center gap-12 md:grid-cols-[minmax(0,260px)_1fr] md:gap-16">
             <PhoneFrame
@@ -172,7 +172,7 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
             />
             <div>
               <h2 className="font-display text-4xl md:text-5xl">New in {PRODUCT_VERSION}</h2>
-              <p className="mt-2 text-on-cloth-muted">Everything in your journal gets a place of its own.</p>
+              <p className="mt-2 text-on-cloth-muted">A big one for families with more than one kid.</p>
               <NoteList notes={highlights} className="mt-8 grid gap-x-12 gap-y-7 lg:grid-cols-2" />
             </div>
           </div>
@@ -268,12 +268,12 @@ export function ProductPage({ config }: { config: ProductPageConfig }) {
 }
 
 const NOTE_ICONS: Record<ProductNoteIconKey, LucideIcon> = {
-  tabs: PanelBottom,
-  shelf: Library,
-  ruler: Ruler,
+  palette: Palette,
+  siblings: Users,
+  bell: BellRing,
+  quote: MessageSquareQuote,
   cake: Cake,
-  dice: Dices,
-  draft: FilePen,
+  moon: Moon,
   laptop: Laptop,
 };
 
