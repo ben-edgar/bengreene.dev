@@ -86,7 +86,6 @@ describe('DadTrack page', () => {
     expect(markup).toContain('Their childhood, one day at a time.');
     expect(markup).toContain('>Built by a dad, for dads.<');
     expect(markup).toContain('A few lines and a photo are enough to keep a day you don’t want to forget.');
-    expect(markup).toContain('/images/dadtrack/books-shelf.webp');
     expect(markup).not.toContain(
       'Voice journaling, daily tips, monthly recaps, cloud backup, and streak celebrations',
     );
@@ -116,6 +115,7 @@ describe('DadTrack page', () => {
       '08-year-stats-photos',
       '09-yearbooks-list',
       '10-streak',
+      'books-shelf',
     ]) {
       expect(markup).not.toContain(`/images/dadtrack/${file}.webp`);
     }
@@ -139,7 +139,7 @@ describe('DadTrack page', () => {
 
     expect(markup).toContain('page-sheet');
     expect(markup).toContain('What’s included');
-    expect(markup).toContain('A look inside version 1.5.');
+    expect(markup).toContain('A look inside version 1.5.1.');
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open Yearbooks screenshot"');
     expect(markup).toContain('Tap to enlarge');
@@ -179,17 +179,18 @@ describe('DadTrack page', () => {
     expect(markup).toContain('"@type":"FAQPage"');
   });
 
-  it('shows what is included first, then what 1.5 added', () => {
+  it('shows what is included first, then what 1.5.1 added', () => {
     const markup = renderToStaticMarkup(<DadTrack />);
-    const highlights = markup.slice(markup.indexOf('New in 1.5'), markup.indexOf('Why DadTrack is different'));
+    const highlights = markup.slice(markup.lastIndexOf('<section', markup.indexOf('New in 1.5.1')), markup.indexOf('Why DadTrack is different'));
 
     // New visitors learn what the app does before what changed in it.
-    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5'));
+    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5.1'));
 
-    expect(highlights).toContain('Four tabs');
-    expect(highlights).toContain('Books on a shelf');
-    expect(highlights).toContain('Big days');
-    expect(highlights).toContain('Surprise me');
+    expect(highlights).toContain('/images/dadtrack/09-height-chart.webp');
+    expect(highlights).toContain('A color for each child');
+    expect(highlights).toContain('Siblings at the same age');
+    expect(highlights).toContain('Find what they said');
+    expect(highlights).toContain('Birthday heads-up');
   });
 
   it('answers common questions and links to MomTrack', () => {

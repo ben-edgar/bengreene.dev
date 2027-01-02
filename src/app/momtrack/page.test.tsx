@@ -186,6 +186,7 @@ describe('MomTrack product route', () => {
       '08-year-stats-photos',
       '09-yearbooks-list',
       '10-streak',
+      'books-shelf',
     ]) {
       expect(markup).not.toContain(`/images/momtrack/${file}.webp`);
     }
@@ -194,8 +195,7 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('>Built by a dad for his wife.<');
     expect(markup).toContain('A few lines and a photo are enough to keep a day you don’t want to forget.');
     // New visitors learn what the app does before what changed in it.
-    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5'));
-    expect(markup).toContain('/images/momtrack/books-shelf.webp');
+    expect(markup.indexOf('What’s included')).toBeLessThan(markup.indexOf('New in 1.5.1'));
     expect(markup).toContain('type="button"');
     expect(markup).toContain('aria-label="Open A scrapbook family timeline screenshot"');
     expect(markup).toContain('Why MomTrack is different');
@@ -228,7 +228,9 @@ describe('MomTrack product route', () => {
     expect(markup).toContain('Find a memory');
     expect(markup).toContain('Mom Stats');
     expect(markup).not.toContain('Dad Stats');
-    expect(markup).toContain('New in 1.5');
+    const highlights = markup.slice(markup.lastIndexOf('<section', markup.indexOf('New in 1.5.1')), markup.indexOf('Why MomTrack is different'));
+    expect(highlights).toContain('New in 1.5.1');
+    expect(highlights).toContain('/images/momtrack/09-height-chart.webp');
     expect(markup).toContain('Coming soon');
     expect(markup).toContain('Your journal, on the web');
     expect(markup).not.toContain('Up next');

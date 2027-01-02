@@ -34,7 +34,7 @@ const featureTitles = (parent: string) => [
   'Safe, private, and yours',
 ];
 
-// The App Store's order for 1.5.
+// The App Store's order for 1.5.1, the same as for 1.5.
 const SCREENSHOT_FILES = [
   '01-home-feed',
   '02-journal-entry-detail-magazine',
@@ -48,7 +48,7 @@ const SCREENSHOT_FILES = [
   '10-cloud-all-synced',
 ];
 
-// The 1.4.3 names, whose numbering this release replaced.
+// Names from earlier releases: the 1.4.3 numbering, and the book shelf that led 1.5.
 const RETIRED_SCREENSHOT_FILES = [
   '02-yearbook-book',
   '03-journal-composer',
@@ -59,6 +59,7 @@ const RETIRED_SCREENSHOT_FILES = [
   '08-year-stats-photos',
   '09-yearbooks-list',
   '10-streak',
+  'books-shelf',
 ];
 
 describe('product content', () => {
@@ -68,7 +69,7 @@ describe('product content', () => {
     );
   });
 
-  it('uses ten DadTrack features with the 1.5 webp screenshots', () => {
+  it('uses ten DadTrack features with the App Store’s webp screenshots', () => {
     expect(DADTRACK_FEATURES.map((feature) => feature.title)).toEqual(featureTitles('Dad'));
     expect(DADTRACK_FEATURES.map((feature) => feature.image)).toEqual(
       SCREENSHOT_FILES.map((file) => `/images/dadtrack/${file}.webp`),
@@ -115,10 +116,10 @@ describe('product content', () => {
     expect(tooLong([...DADTRACK_FAQ, ...MOMTRACK_FAQ].map((item) => item.answer), 32)).toEqual([]);
   });
 
-  it('flags the features 1.5 changed as new', () => {
+  it('flags the features 1.5.1 changed as new', () => {
     const newTitles = (features: typeof DADTRACK_FEATURES) =>
       features.filter((feature) => feature.isNew).map((feature) => feature.title);
-    const expected = ['A scrapbook family timeline', 'Monthly & yearly recaps', 'Built for busy hands'];
+    const expected = ['A scrapbook family timeline', 'A door-frame height chart'];
 
     expect(newTitles(DADTRACK_FEATURES)).toEqual(expected);
     expect(newTitles(MOMTRACK_FEATURES)).toEqual(expected);
@@ -165,10 +166,12 @@ describe('product content', () => {
     expect(allImages.some((image) => image.includes('cloud-pending'))).toBe(false);
   });
 
-  it('does not reference the retired 1.4.3 screenshot files', () => {
+  it('does not reference retired screenshot files', () => {
     const allImages = [
       ...DADTRACK_FEATURES,
       ...MOMTRACK_FEATURES,
+      DADTRACK_HIGHLIGHT_SCREENSHOT,
+      MOMTRACK_HIGHLIGHT_SCREENSHOT,
     ].map((entry) => entry.image);
 
     for (const file of RETIRED_SCREENSHOT_FILES) {
@@ -176,7 +179,7 @@ describe('product content', () => {
     }
   });
 
-  it('lists twelve extras, flagging only the tablet and foldable layouts as new', () => {
+  it('lists twelve extras, flagging the ones 1.5.1 changed as new', () => {
     expect(PRODUCT_EXTRAS).toHaveLength(12);
     expect(PRODUCT_EXTRAS.map((extra) => extra.label)).toEqual([
       'Voice-to-text',
@@ -194,27 +197,32 @@ describe('product content', () => {
     ]);
     expect(PRODUCT_EXTRAS.every((extra) => extra.detail.length > 0)).toBe(true);
     expect(new Set(PRODUCT_EXTRAS.map((extra) => extra.iconKey)).size).toBe(12);
-    expect(PRODUCT_EXTRAS.filter((extra) => extra.isNew).map((extra) => extra.iconKey)).toEqual(['tablet']);
+    expect(PRODUCT_EXTRAS.filter((extra) => extra.isNew).map((extra) => extra.iconKey)).toEqual([
+      'baby',
+      'bell',
+      'search',
+      'fileArchive',
+    ]);
   });
 
-  it('highlights what 1.5 added, beside each app’s own book shelf', () => {
+  it('highlights what 1.5.1 added, beside each app’s own height chart', () => {
     expect(PRODUCT_HIGHLIGHTS.map((note) => note.title)).toEqual([
-      'Four tabs',
-      'Books on a shelf',
-      'Growing',
-      'Big days',
-      'Surprise me',
-      'Drafts that wait for you',
+      'A color for each child',
+      'Siblings at the same age',
+      'Nobody left out',
+      'Find what they said',
+      'Birthday heads-up',
+      'Late-night entries',
     ]);
     // One list serves both pages, so it names neither app.
     expect(JSON.stringify(PRODUCT_HIGHLIGHTS)).not.toMatch(/DadTrack|MomTrack/);
     expect(DADTRACK_HIGHLIGHT_SCREENSHOT).toMatchObject({
-      image: '/images/dadtrack/books-shelf.webp',
-      alt: expect.stringContaining('DadTrack Books tab'),
+      image: '/images/dadtrack/09-height-chart.webp',
+      alt: expect.stringContaining('DadTrack height chart'),
     });
     expect(MOMTRACK_HIGHLIGHT_SCREENSHOT).toMatchObject({
-      image: '/images/momtrack/books-shelf.webp',
-      alt: expect.stringContaining('MomTrack Books tab'),
+      image: '/images/momtrack/09-height-chart.webp',
+      alt: expect.stringContaining('MomTrack height chart'),
     });
   });
 
